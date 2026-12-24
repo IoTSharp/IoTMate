@@ -4,9 +4,10 @@
 
 - 日期：2026-12-25 Asia/Shanghai
 - 工作目录：`D:\source\IoTMate`
-- Git 状态：初始提交后存在未提交的 AtomUI 切换
+- Git 状态：`main` 与 `origin/main` 已同步，工作树 clean
 - GitHub 公开仓库：`https://github.com/IoTSharp/IoTMate`
-- 已推送基线：`b13b4ef7ff34c9a82702d5a4e5c45b06adbe8091`
+- AtomUI 基础提交：`cd2574c9483fab39b5d8c5bc16d7597da1876f59` `feat(client): adopt AtomUI desktop foundation`
+- 初始基线：`b13b4ef7ff34c9a82702d5a4e5c45b06adbe8091`
 - 产品名称：IoTMate
 - 官网：`https://iotmate.net/`
 - 主 UI：AtomUI on Avalonia
@@ -38,7 +39,6 @@
 
 ## 下一顺序
 
-1. 取得服务器目标和凭据后，部署官网并回读公开健康状态。
-2. 完成 AtomUI/Avalonia Native AOT、输入、DPI 和 Linux/macOS UI 门禁。
+1. 完成 AtomUI/Avalonia 窗口 smoke、输入、DPI 和 Linux/macOS UI 门禁。
+2. 取得服务器目标和凭据后，部署官网并回读公开健康状态。
 3. 接入 Tomur、Couplet 和 GitCandy 的第一个本地垂直切片。
-4. 用户确认后，再提交和推送 AtomUI 切换。
