@@ -1,0 +1,93 @@
+# IoTMate
+
+IoTMate 是面向设备、协议、HMI、代码、数据和现场工程的 AI 工程客户端。
+
+```text
+代码、设备、协议、HMI 和数据，一处完成。
+```
+
+## 产品边界
+
+IoTMate Client 是主战场。它在用户本机完成项目管理、代码理解、设备配置、协议调试、HMI 设计、本地 AI、构建测试和部署。
+
+`https://iotmate.net/` 是轻量官网门户，提供产品介绍、客户端下载、文档、设备资料、同步控制和备份入口。
+
+云端不自动接管本地工程。用户选择同步后，IoTMate 使用 GitCandy 保存版本化工程资料。`/v1` 通过部署层映射到现有 `sonnet.vip` 模型网关。
+
+## 组件关系
+
+```text
+IoTMate Client
+    ├── MewUI 原生跨平台界面
+    ├── Microsoft Agent Framework
+    ├── Tomur 本地 AI runtime
+    ├── Couplet 代码知识引擎
+    ├── SonnetDB.Core 本地工程数据
+    └── GitCandy 工程同步和备份
+```
+
+## 当前初始化状态
+
+当前仓库已经建立 .NET 10 solution、契约库、核心库、MewUI 客户端骨架、ASP.NET Core Minimal API 门户、官网静态页面、品牌 SVG、协作文档和路线图。
+
+当前仍属于初始化切片。设备连接、协议适配、Couplet 接线、Tomur 接线、GitCandy 同步、生产部署和 Native AOT 发布还需要独立验收。
+
+## 项目结构
+
+```text
+IoTMate/
+├── assets/brand/                 Logo 和品牌源文件
+├── deploy/                       Caddy、容器和部署模板
+├── docs/                         架构、设计、ADR、运行和生态文档
+├── src/
+│   ├── IoTMate.Contracts/        跨层稳定合同
+│   ├── IoTMate.Core/             产品元数据和本地策略
+│   ├── IoTMate.Client/           MewUI 原生客户端
+│   ├── IoTMate.Client.Abstractions/ 平台 UI 合同
+│   └── IoTMate.Portal/           Minimal API 和静态官网
+├── tests/IoTMate.Core.Tests/     核心合同测试
+├── Directory.Build.props
+├── Directory.Packages.props
+├── IoTMate.slnx
+└── ROADMAP.md
+```
+
+## 构建和测试
+
+```text
+dotnet restore IoTMate.slnx
+dotnet build IoTMate.slnx -c Release --no-restore
+dotnet test tests/IoTMate.Core.Tests/IoTMate.Core.Tests.csproj -c Release --no-restore
+```
+
+客户端 Native AOT 发布将在 UI 垂直切片通过普通构建后执行：
+
+```text
+dotnet publish src/IoTMate.Client/IoTMate.Client.csproj -c Release -r win-x64 -p:IoTMateAot=true
+```
+
+官网 Native AOT 发布：
+
+```text
+dotnet publish src/IoTMate.Portal/IoTMate.Portal.csproj -c Release -r linux-x64
+```
+
+## 文档导航
+
+- [架构](docs/architecture.md)
+- [路线图](ROADMAP.md)
+- [桌面 UI 选型](docs/design/client-ui.md)
+- [官网和路由](docs/design/portal.md)
+- [Tomur 本地 AI](docs/design/tomur-local-ai.md)
+- [Couplet 代码知识](docs/design/couplet-code-intelligence.md)
+- [GitCandy 同步](docs/design/gitcandy-sync.md)
+- [SessionDesk 能力参考](docs/design/sessiondesk-capability-map.md)
+- [开源生态协作](docs/design/open-source-ecosystem.md)
+- [数据边界](docs/design/data-boundary.md)
+- [Native AOT 门禁](docs/design/native-aot.md)
+- [部署说明](docs/operations/deployment.md)
+- [质量门禁](docs/quality-gates.md)
+
+## 开源许可
+
+本仓库初始化阶段采用 MIT License。第三方依赖和子项目继续遵守各自许可证，详见后续 NOTICE 和依赖清单。

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>IoTMate.Client.Abstractions</AssemblyName>
+    <RootNamespace>IoTMate.Client</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IoTMate.Contracts\IoTMate.Contracts.csproj" />
+  </ItemGroup>
+</Project>

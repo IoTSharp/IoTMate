@@ -1,0 +1,13 @@
+name: iotmate-portal
+
+services:
+  iotmate-portal:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_URLS: http://0.0.0.0:8080
+      TZ: Asia/Shanghai
+    expose:
+      - "8080"

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>IoTMate.Portal</AssemblyName>
+    <RootNamespace>IoTMate.Portal</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PublishAot>true</PublishAot>
+    <SelfContained>true</SelfContained>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IoTMate.Contracts\IoTMate.Contracts.csproj" />
+    <ProjectReference Include="..\IoTMate.Core\IoTMate.Core.csproj" />
+  </ItemGroup>
+</Project>

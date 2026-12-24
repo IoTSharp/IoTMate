@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/IoTMate.Contracts/IoTMate.Contracts.csproj" />
+    <Project Path="src/IoTMate.Core/IoTMate.Core.csproj" />
+    <Project Path="src/IoTMate.Client.Abstractions/IoTMate.Client.Abstractions.csproj" />
+    <Project Path="src/IoTMate.Client/IoTMate.Client.csproj" />
+    <Project Path="src/IoTMate.Portal/IoTMate.Portal.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/IoTMate.Core.Tests/IoTMate.Core.Tests.csproj" />
+  </Folder>
+</Solution>

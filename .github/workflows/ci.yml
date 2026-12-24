@@ -1,0 +1,20 @@
+name: IoTMate CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet restore IoTMate.slnx
+      - run: dotnet build IoTMate.slnx -c Release --no-restore
+      - run: dotnet test tests/IoTMate.Core.Tests/IoTMate.Core.Tests.csproj -c Release --no-build

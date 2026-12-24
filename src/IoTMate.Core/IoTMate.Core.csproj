@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>IoTMate.Core</AssemblyName>
+    <RootNamespace>IoTMate.Core</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IoTMate.Contracts\IoTMate.Contracts.csproj" />
+  </ItemGroup>
+</Project>
