@@ -12,7 +12,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aprillz.MewUI" />
+    <PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" />
+    <PackageReference Include="AtomUI.Fonts.AlibabaSans" />
     <ProjectReference Include="..\IoTMate.Contracts\IoTMate.Contracts.csproj" />
     <ProjectReference Include="..\IoTMate.Core\IoTMate.Core.csproj" />
     <ProjectReference Include="..\IoTMate.Client.Abstractions\IoTMate.Client.Abstractions.csproj" />

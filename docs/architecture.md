@@ -4,7 +4,7 @@
 
 ```text
 IoTMate Client
-    ├── MewUI 原生跨平台 UI
+    ├── AtomUI/Avalonia 原生跨平台 UI
     ├── Agent Framework
     ├── 本地工作区和 Git
     ├── Device / Protocol / HMI tools
@@ -30,7 +30,7 @@ IoTMate Client is the primary engineering environment. The portal does not repla
 | IoTMate.Client | native UI, workspace, task UX and local execution | cloud model billing and upstream account routing |
 | IoTMate.Contracts | stable DTOs and capability contracts | persistence implementation |
 | IoTMate.Core | product policy, sync policy and local orchestration primitives | UI framework details |
-| MewUI | cross-platform native controls, window loop and C# markup | IoTMate domain logic |
+| AtomUI / Avalonia | cross-platform desktop controls, themes and native window host | IoTMate domain logic |
 | Lumina | Windows visual effects and WinForms-compatible optional layer | Linux/macOS primary UI |
 | Tomur | local model assets, local inference and runtime diagnostics | IoT device domain |
 | Couplet | code indexing, code graph, retrieval and context packs | general database implementation |
@@ -40,7 +40,7 @@ IoTMate Client is the primary engineering environment. The portal does not repla
 
 ## UI strategy
 
-MewUI is the primary UI because its current project describes a lightweight, code-first, Native AOT-oriented cross-platform GUI with Windows, Linux/X11 and macOS hosts. IoTMate uses it through C# controls and platform-specific render backends.
+AtomUI is the primary UI because its current project provides Ant Design controls, theme tokens, desktop controls and cross-platform Avalonia hosts for Windows, Linux and macOS. IoTMate uses C# UI code and does not introduce a Vue, React, Blazor or Electron frontend.
 
 Lumina is kept as a Windows-specific enhancement. Its current project is a WinForms-compatible layer targeting the Windows/native AOT path. It can provide Windows visual effects, dialogs, tray integration and a compatibility route where useful.
 

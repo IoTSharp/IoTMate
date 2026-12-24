@@ -18,7 +18,7 @@ IoTMate Client 是主战场。它在用户本机完成项目管理、代码理�
 
 ```text
 IoTMate Client
-    ├── MewUI 原生跨平台界面
+    ├── AtomUI/Avalonia 原生跨平台界面
     ├── Microsoft Agent Framework
     ├── Tomur 本地 AI runtime
     ├── Couplet 代码知识引擎
@@ -28,7 +28,7 @@ IoTMate Client
 
 ## 当前初始化状态
 
-当前仓库已经建立 .NET 10 solution、契约库、核心库、MewUI 客户端骨架、ASP.NET Core Minimal API 门户、官网静态页面、品牌 SVG、协作文档和路线图。
+当前仓库已经建立 .NET 10 solution、契约库、核心库、AtomUI/Avalonia 客户端骨架、ASP.NET Core Minimal API 门户、官网静态页面、品牌 SVG、协作文档和路线图。
 
 当前仍属于初始化切片。设备连接、协议适配、Couplet 接线、Tomur 接线、GitCandy 同步、生产部署和 Native AOT 发布还需要独立验收。
 
@@ -42,7 +42,7 @@ IoTMate/
 ├── src/
 │   ├── IoTMate.Contracts/        跨层稳定合同
 │   ├── IoTMate.Core/             产品元数据和本地策略
-│   ├── IoTMate.Client/           MewUI 原生客户端
+│   ├── IoTMate.Client/           AtomUI/Avalonia 原生客户端
 │   ├── IoTMate.Client.Abstractions/ 平台 UI 合同
 │   └── IoTMate.Portal/           Minimal API 和静态官网
 ├── tests/IoTMate.Core.Tests/     核心合同测试

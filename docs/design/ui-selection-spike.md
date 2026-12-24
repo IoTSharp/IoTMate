@@ -4,11 +4,11 @@
 
 | Candidate | Scope | License | Current role |
 |---|---|---|---|
-| MewUI | Pure C# cross-platform native UI, code-first and Native AOT-oriented | MIT | IoTSharp-owned baseline |
-| AwAUI | Pure C# self-drawn cross-platform UI with broad controls and platform services | MIT | Candidate for local spike |
+| AtomUI | Ant Design desktop control system on Avalonia | LGPL-3.0 | Primary UI selection |
+| AwAUI | Pure C# self-drawn cross-platform UI with broad controls and platform services | MIT | Alternative candidate |
+| MewUI | Pure C# cross-platform native UI, code-first and Native AOT-oriented | MIT | IoTSharp-owned alternative and reference |
 | Lumina.Forms | Windows WinForms-compatible Native AOT layer | MIT | Windows enhancement and compatibility path |
 | AntdUI | Ant Design controls for Windows WinForms | Apache-2.0 | Windows visual reference |
-| AtomUI | Ant Design controls for Avalonia | LGPL-3.0 | Design reference only |
 
 ## Selection rule
 
@@ -27,7 +27,7 @@ The primary UI must satisfy the following evidence.
 
 ## Current decision
 
-MewUI is the initial IoTSharp-owned baseline. AwAUI is the strongest external candidate and must be evaluated before M1 freezes the primary UI. Lumina stays a Windows-specific integration layer. AntdUI and AtomUI remain references.
+AtomUI on Avalonia is the primary UI selection by user decision. Its official project documents Ant Design controls, theme tokens and cross-platform Avalonia desktop support. Local restore, build, Native AOT, Linux/macOS and license review remain separate gates. Lumina stays a Windows-specific integration layer. AntdUI, AwAUI and MewUI remain references.
 
 ## Spike result fields
 

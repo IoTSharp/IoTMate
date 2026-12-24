@@ -14,7 +14,7 @@ IoTMate can reuse SessionDesk's capability ideas through new contracts and indep
 | Database workbench | Read-only schema and telemetry inspection first |
 | Connection manager | Shared session registry with bounded lifetime |
 | MCP tool provider | IoTMate tools exposed through Agent Framework and MCP contracts |
-| Activity Bar and tool panels | MewUI workbench information architecture |
+| Activity Bar and tool panels | AtomUI/Avalonia workbench information architecture |
 | Transfer queue | Resumable artifact and firmware transfer queue |
 
 ## Safety boundary

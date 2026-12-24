@@ -2,45 +2,21 @@
 
 ## 当前决策
 
-IoTMate Client uses MewUI as the initial IoTSharp-owned cross-platform native UI baseline. AwAUI is a valid alternative candidate and receives a local build/publish spike before the first stable client UI contract is frozen.
+IoTMate Client uses AtomUI on Avalonia as the primary cross-platform desktop UI layer.
 
-The client does not use Vue, React, Blazor, Electron or Avalonia as its primary desktop UI. The project is code-first and uses C# controls so the application can keep a small Native AOT-friendly surface.
+The client does not use Vue, React, Blazor or Electron as its primary desktop UI. The project uses a C# composition root and AtomUI controls. Avalonia is the desktop host required by AtomUI, while IoTMate does not build a separate Avalonia application stack outside AtomUI.
 
-## Why MewUI
+## AtomUI integration
 
-The IoTSharp MewUI repository documents the following direction.
+AtomUI provides the Ant Design desktop control system and theme tokens used by the IoTMate workbench. The current client uses the AtomUI desktop controls package and a C# composition root.
 
-- Native AOT and trimming first
-- C# markup instead of XAML
-- Windows, Linux/X11 and macOS platform hosts
-- small control surface
-- explicit AOT-friendly bindings
-- platform-specific rendering backends
-- no required browser runtime for the primary UI
+MewUI remains an IoTSharp-owned alternative and source reference. It is not part of the current client dependency graph.
 
-The current IoTMate skeleton uses the MewUI NuGet package. The source repository is recorded as an optional submodule for source review and coordinated development.
+## AtomUI boundary
 
-## AwAUI evaluation
+AtomUI's official README describes an Ant Design 6 component system for Avalonia desktop applications with Windows, Linux and macOS support, desktop controls, theme tokens, DataGrid, ColorPicker, localization and source generators. The current official README uses the 6.3.1 package family, Avalonia 12.2.0 and an LGPL-3.0 project license.
 
-AwAUI's official README describes a pure C# self-drawn UI engine with Windows, Linux and macOS desktop backends, Native AOT direction, platform services, controls, DataGrid, charts, source generators and a C# / `.awaui` declarative layer. The NuGet package is MIT-licensed and the current public package is `0.3.16`.
-
-AwAUI is worth evaluating because it has a broader control and desktop-workspace surface than the first MewUI slice. It is also a newer independent dependency, so IoTMate must obtain local restore, normal build, Native AOT publish and basic input/DPI evidence before switching the primary baseline. IoTMate will use only C# components or source-generated markup and will not introduce a Web frontend because AwAUI also exposes a browser target.
-
-The UI spike must compare MewUI and AwAUI on the same sample window.
-
-- cold start
-- publish size
-- private bytes after startup
-- text input and IME
-- DPI scaling
-- keyboard navigation
-- file dialog ownership
-- dark theme
-- DataGrid rendering
-- Windows Native AOT publish
-- Linux and macOS compilation path
-
-No benchmark or support claim is made before this spike runs.
+IoTMate will use a C# composition root first. XAML, design-language resources, optional generators and DevTools require their own validation. IoTMate will not use AtomUI browser or WebView targets as its primary client UI.
 
 ## Lumina role
 
@@ -57,14 +33,18 @@ Lumina is not placed in the shared cross-platform core. Its own repository descr
 
 AntdUI is useful as a Windows design and control reference. Its official project targets WinForms and uses pure GDI rendering. It is not a cross-platform UI layer for IoTMate.
 
-AtomUI provides Ant Design controls for Avalonia desktop applications. It is useful for studying design tokens, control grouping and enterprise interaction patterns. Its Avalonia dependency and LGPL-3.0 boundary keep it out of the IoTMate primary dependency graph.
+AtomUI provides the primary Ant Design controls for the desktop client. Its Avalonia dependency and LGPL-3.0 boundary must be included in dependency and release reviews.
+
+## Lumina role
+
+Lumina remains a Windows-specific enhancement for Mica, Acrylic, Win32 visual effects, dialogs and WinForms compatibility. It is not the shared cross-platform UI layer.
 
 ## Platform plan
 
 | Platform | Primary UI path | Status |
 |---|---|---|
-| Windows | MewUI Win32 backend, optional Lumina enhancement | initial client slice |
-| Linux | MewUI X11 backend, Wayland evaluation later | planned |
-| macOS | MewUI macOS backend | planned |
+| Windows | AtomUI/Avalonia desktop backend, optional Lumina enhancement | initial client slice |
+| Linux | AtomUI/Avalonia desktop backend | planned |
+| macOS | AtomUI/Avalonia desktop backend | planned |
 
 Native window, controls, accessibility, IME, DPI, clipboard, dialogs, tray, file associations, touch and high-contrast behavior are separate platform gates.

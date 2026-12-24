@@ -11,7 +11,8 @@
 | SonnetDB | Embedded data and index engine |
 | HmiCraft | HMI generation, preview and device-oriented output |
 | IoTEmbedded | Embedded C/BASIC runtime, BSP and device-side execution |
-| MewUI | Cross-platform native C# UI |
+| AtomUI / Avalonia | Cross-platform desktop controls and design language |
+| MewUI | IoTSharp-owned alternative UI and source reference |
 | Lumina | Windows native effects and WinForms-compatible layer |
 | SessionDesk | Protocol, session, database and MCP capability reference |
 

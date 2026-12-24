@@ -11,8 +11,7 @@
 - 建立 C# 协作约束、架构文档、数据边界和质量门禁
 - 建立 `iotmate.net` 官网门户骨架
 - 建立 Logo SVG 和无外部字体的官网视觉基线
-- 建立 MewUI 原生客户端切片
-- 对 MewUI 与 AwAUI 执行同一窗口的本地 UI 选型 Spike
+- 建立 AtomUI/Avalonia 原生客户端切片
 - 记录 Lumina、AntdUI、AtomUI 的选型边界
 
 验收条件
@@ -20,14 +19,14 @@
 - `dotnet restore`、`dotnet build`、核心测试通过
 - 官网可由 Minimal API 托管
 - 官网页面没有 Vue、React、Blazor 或 CDN 依赖
-- 客户端不引用 Avalonia
-- UI 主依赖的选择有本地 build、publish 和基础交互证据
+- 客户端使用 AtomUI/Avalonia 的 C# UI，不使用 Vue、React、Blazor 或 Electron
+- UI 主依赖有本地 build、publish 和基础交互证据
 
 ## M1 原生客户端基础
 
 状态 `planned`
 
-- MewUI 主窗口、导航、工作区、工具面板和状态栏
+- AtomUI 主窗口、导航、工作区、工具面板和状态栏
 - Lumina Windows 视觉增强可选接入
 - Windows、Linux、macOS 平台运行矩阵
 - 文件选择、目录授权、托盘和通知
@@ -93,7 +92,7 @@
 状态 `planned`
 
 - HmiCraft 工程导入和变量映射
-- MewUI 本地预览
+- AtomUI 本地预览
 - HMI 页面、报警、趋势和参数界面
 - LVGL / BASIC / C 生成物管理
 - 设备 profile 到 HMI 的生成流程

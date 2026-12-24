@@ -14,10 +14,10 @@
 ## 技术选型
 
 - 产品代码使用 C# 和 .NET 10。
-- 桌面主 UI 使用 IoTSharp 的 MewUI，采用 C# code-first、Native AOT 友好的跨平台路线。
-- 不引入 Vue、React、Blazor、Electron、Avalonia、MAUI 或其他 Web UI 框架作为 IoTMate Client 的主界面。
+- 桌面主 UI 使用 AtomUI on Avalonia，采用 C#、跨平台和 Native AOT 路线。
+- 不引入 Vue、React、Blazor、Electron、MAUI 或其他 Web UI 框架作为 IoTMate Client 的主界面。Avalonia 只通过 AtomUI 的桌面包进入主 UI 依赖。
 - Lumina 只作为 Windows 原生视觉、WinForms 兼容和 Windows 平台增强候选，不进入跨平台核心。
-- AntdUI 与 AtomUI 只作为视觉和交互参考。AtomUI 依赖 Avalonia，LGPL-3.0 边界不进入 IoTMate 主依赖。
+- AntdUI 只作为 Windows WinForms 视觉参考。AtomUI 作为 IoTMate 主 UI 的控件和设计语言依赖，LGPL-3.0 许可边界必须随发布记录维护。
 - 官网使用 ASP.NET Core Minimal API、静态 HTML、CSS 和 SVG，不使用 Vue 或其他前端框架。
 - 生产运行时禁止依赖 PowerShell、Python、Node.js 或 shell 脚本。开发辅助脚本优先使用 C#、dotnet CLI 和 C# Script，并设置明确边界。
 - JSON 使用 `System.Text.Json` source generation。需要 AOT 的项目启用 AOT analyzer，禁止压制 IL/AOT 警告。

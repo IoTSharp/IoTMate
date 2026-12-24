@@ -4,7 +4,7 @@
 
 ### Added
 
-- 建立 IoTMate .NET 10 solution、Contracts、Core、MewUI Client 和 Minimal API Portal 初始切片。
+- 建立 IoTMate .NET 10 solution、Contracts、Core、AtomUI Client 和 Minimal API Portal 初始切片。
 - 建立官网静态门户、下载页、文档入口和 IoTMate Logo SVG。
 - 建立产品边界、Native UI、Tomur、Couplet、GitCandy、SessionDesk 和开源生态设计文档。
 

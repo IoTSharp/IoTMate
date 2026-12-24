@@ -2,6 +2,6 @@
 
 状态 `accepted`
 
-The primary UI uses MewUI because the IoTSharp project documents a lightweight, code-first, Native AOT-oriented cross-platform UI with Windows, Linux/X11 and macOS hosts.
+The primary UI uses AtomUI on Avalonia because the user selected its Ant Design control system for a richer desktop workbench surface.
 
-Lumina remains an optional Windows platform layer for Win32 visual effects and WinForms-compatible migration. AntdUI and AtomUI are reference material, not primary dependencies. Avalonia is not used by IoTMate.
+Lumina remains an optional Windows platform layer for Win32 visual effects and WinForms-compatible migration. AntdUI remains a Windows control reference. AtomUI is a primary dependency and its LGPL-3.0 license must be included in release and NOTICE reviews.

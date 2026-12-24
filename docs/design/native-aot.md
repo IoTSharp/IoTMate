@@ -2,7 +2,7 @@
 
 ## Desktop
 
-The desktop client uses MewUI and C# code-first UI. `IoTMateAot=true` enables the Native AOT publish path. Normal builds and AOT publishes are separate evidence gates.
+The desktop client uses AtomUI on Avalonia and a C# composition root. `IoTMateAot=true` enables the Native AOT publish path. Normal builds and AOT publishes are separate evidence gates.
 
 Windows, Linux and macOS must each be published from a supported build environment. A Windows AOT publish does not prove Linux or macOS readiness.
 
