@@ -1,0 +1,11 @@
+.git
+.github
+**/bin
+**/obj
+artifacts
+server-snapshots
+*.user
+*.suo
+*.nupkg
+*.snupkg
+*.log

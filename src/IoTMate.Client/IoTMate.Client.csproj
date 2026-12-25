@@ -18,4 +18,11 @@
     <ProjectReference Include="..\IoTMate.Core\IoTMate.Core.csproj" />
     <ProjectReference Include="..\IoTMate.Client.Abstractions\IoTMate.Client.Abstractions.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\THIRD_PARTY_NOTICES.md"
+          Link="THIRD_PARTY_NOTICES.md"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

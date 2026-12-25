@@ -1,0 +1,25 @@
+# Candidate production site block.
+# Merge this block only after reading the live sonnet.vip Compose networks and
+# Caddy configuration. The live service name and network must be confirmed.
+iotmate.net {
+    encode zstd gzip
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+
+    @modelAPI {
+        path /v1 /v1/*
+    }
+
+    handle @modelAPI {
+        reverse_proxy sub2api:8080
+    }
+
+    handle {
+        reverse_proxy iotmate-portal:8080
+    }
+}

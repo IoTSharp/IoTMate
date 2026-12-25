@@ -3,20 +3,41 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>IoTMate 文档</title>
+  <meta name="description" content="IoTMate 产品架构、集成合同和交付状态。" />
+  <title>IoTMate · 文档</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <header class="shell topbar"><a class="brand" href="/"><img src="/assets/brand/iotmate-mark.svg" alt="" /><span class="brand-name">IoT<span>Mate</span></span></a><nav class="nav"><a href="/">产品</a><a href="/download">下载</a></nav></header>
-  <main class="shell section">
-    <div class="eyebrow">DOCUMENTATION</div>
-    <h1>从合同开始，逐项完成。</h1>
-    <div class="grid">
-      <article class="card"><span class="index">ARCHITECTURE</span><strong>产品架构</strong><p>客户端、官网、Tomur、Couplet、GitCandy、SonnetDB 和 HmiCraft 的边界。</p></article>
-      <article class="card"><span class="index">ROADMAP</span><strong>路线图</strong><p>从原生客户端、代码知识和本地 AI，到设备、协议、HMI 和工程同步。</p></article>
-      <article class="card"><span class="index">OPEN SOURCE</span><strong>开源协作</strong><p>明确上游项目、许可证、版本、数据流和独立验收证据。</p></article>
-    </div>
-    <div class="actions"><a class="button primary" href="https://github.com/IoTSharp/IoTMate">打开 GitHub 仓库</a><a class="button" href="/">返回首页</a></div>
-  </main>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="IoTMate 首页"><img src="/assets/brand/iotmate-mark.svg" alt="" width="40" height="40" /><span>IoT<span class="brand-accent">Mate</span></span></a>
+      <nav class="nav" aria-label="主导航"><a href="/">首页</a><a href="/download">下载</a><a class="nav-github" href="https://github.com/IoTSharp/IoTMate">GitHub ↗</a></nav>
+    </header>
+    <main>
+      <section class="section" style="padding-top: 90px">
+        <div class="section-kicker">IOTMATE DOCUMENTATION / 01</div>
+        <h1 style="font-size: clamp(3.5rem, 8vw, 7rem); margin-top: 22px">从合同开始，<br /><em>逐项完成。</em></h1>
+        <p class="hero-lede">这里记录产品边界、数据流、上游集成、发布门禁和真实验收状态。计划、原型、构建和生产部署分别表达。</p>
+      </section>
+      <section class="section" style="padding-top: 70px">
+        <div class="stack-grid">
+          <article class="stack-card stack-card-lime"><div class="card-top"><span>01 / PRODUCT</span><span class="card-tag">BOUNDARY</span></div><h3>产品架构</h3><p>客户端、官网、Tomur、Couplet、SonnetDB 和 GitCandy 的职责、数据边界和回执。</p><div class="card-foot"><span>ARCHITECTURE · DATA</span><span>→</span></div></article>
+          <article class="stack-card stack-card-blue"><div class="card-top"><span>02 / CLIENT</span><span class="card-tag">UI</span></div><h3>桌面客户端</h3><p>IoTMate Client 只使用 AtomUI/Avalonia，走 C#、跨平台和 Native AOT 路线。</p><div class="card-foot"><span>ATOMUI · AVALONIA</span><span>→</span></div></article>
+          <article class="stack-card stack-card-orange"><div class="card-top"><span>03 / AI + DATA</span><span class="card-tag">INTEGRATION</span></div><h3>AI 与知识库</h3><p>Tomur 提供本地 AI，Couplet 提供代码上下文，SonnetDB 提供 RAG 与向量底座。</p><div class="card-foot"><span>LOCAL · MCP · RAG</span><span>→</span></div></article>
+          <article class="stack-card stack-card-violet"><div class="card-top"><span>04 / DELIVERY</span><span class="card-tag">OPERATIONS</span></div><h3>同步与部署</h3><p>GitCandy 通过 Git 接入。官网通过 Minimal API、容器和 Caddy 进入生产读回流程。</p><div class="card-foot"><span>GIT · CADDY · ROUTING</span><span>→</span></div></article>
+        </div>
+      </section>
+      <section class="section" style="padding-top: 70px">
+        <div class="section-header"><div><div class="section-kicker">READ NEXT / 02</div><h2>把边界看清，<br /><em>再把系统接上。</em></h2></div><p>完整文档在仓库中维护，公共门户只呈现稳定入口和当前交付状态。</p></div>
+        <div class="release-list">
+          <div><span class="status-mark status-ready"></span><strong><a href="https://github.com/IoTSharp/IoTMate/blob/main/docs/architecture.md">架构与产品边界 ↗</a></strong><small>客户端、门户和生态关系</small></div>
+          <div><span class="status-mark status-ready"></span><strong><a href="https://github.com/IoTSharp/IoTMate/blob/main/docs/design/tomur-local-ai.md">Tomur 本地 AI ↗</a></strong><small>loopback API、模型策略和出站边界</small></div>
+          <div><span class="status-mark status-ready"></span><strong><a href="https://github.com/IoTSharp/IoTMate/blob/main/docs/design/couplet-code-intelligence.md">Couplet 代码知识 ↗</a></strong><small>typed MCP、revision 和证据</small></div>
+          <div><span class="status-mark status-track"></span><strong><a href="https://github.com/IoTSharp/SonnetDB/issues/481">PDF / DOCX 文档摄取任务 ↗</a></strong><small>SonnetDB issue #481 · 当前仍在跟踪</small></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><div><a class="brand" href="/"><img src="/assets/brand/iotmate-mark.svg" alt="" width="32" height="32" /><span>IoT<span class="brand-accent">Mate</span></span></a><p>工程从现场开始。</p></div><div class="footer-links"><a href="/">首页</a><a href="/download">下载</a><a href="/health">健康检查</a></div><div class="footer-bottom"><span>© IoTSharp contributors</span><span>MIT · AtomUI/Avalonia notices included in releases</span></div></footer>
+  </div>
 </body>
 </html>

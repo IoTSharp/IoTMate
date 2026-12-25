@@ -1,42 +1,34 @@
-# 原生 UI 选型 Spike
+# 原生 UI 选型记录
 
-## Candidate set
+## 当前决策
 
-| Candidate | Scope | License | Current role |
-|---|---|---|---|
-| AtomUI | Ant Design desktop control system on Avalonia | LGPL-3.0 | Primary UI selection |
-| AwAUI | Pure C# self-drawn cross-platform UI with broad controls and platform services | MIT | Alternative candidate |
-| MewUI | Pure C# cross-platform native UI, code-first and Native AOT-oriented | MIT | IoTSharp-owned alternative and reference |
-| Lumina.Forms | Windows WinForms-compatible Native AOT layer | MIT | Windows enhancement and compatibility path |
-| AntdUI | Ant Design controls for Windows WinForms | Apache-2.0 | Windows visual reference |
+IoTMate Client 只使用 AtomUI on Avalonia。该决定覆盖 Windows、Linux 和 macOS，不保留第二套 UI 组件候选或 Windows 专用视觉层。
 
-## Selection rule
+## 选型依据
 
-The primary UI must satisfy the following evidence.
+- C# code-first composition root
+- AtomUI desktop controls and theme system
+- Avalonia native window host
+- Windows、Linux 和 macOS target support
+- Native AOT 兼容性门禁
+- IME、键盘、DPI、文件对话框和可访问性独立验收
+- 依赖版本、许可证、Native AOT/trim 状态和 unavailable behavior 可记录
 
-- C# code-first usage for IoTMate screens
-- Windows Native AOT publish
-- Linux and macOS target compilation
-- native window and input handling
-- IME and keyboard navigation
-- DPI scaling
-- file dialogs and clipboard
-- theme switching
-- no Vue, React, Blazor or Electron runtime
-- no unreviewed dependency with unclear AOT or license behavior
+## 依赖清单
 
-## Current decision
+| Package | Version | License | Role |
+|---|---:|---|---|
+| AtomUI.Desktop.Controls.Themes.AntDesign | 6.3.1 | LGPL-3.0 | desktop controls and theme |
+| AtomUI.Fonts.AlibabaSans | 6.3.2 | package license and font provenance notice | bundled typography |
+| Avalonia | 12.2.0 | MIT | desktop host |
 
-AtomUI on Avalonia is the primary UI selection by user decision. Its official project documents Ant Design controls, theme tokens and cross-platform Avalonia desktop support. Local restore, build, Native AOT, Linux/macOS and license review remain separate gates. Lumina stays a Windows-specific integration layer. AntdUI, AwAUI and MewUI remain references.
+完整传递依赖和发布要求见 [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md)。
 
-## Spike result fields
-
-The eventual decision must record the following fields in this document.
+## 证据字段
 
 ```text
-candidate
 package_version
-commit_or_package_hash
+package_hash
 normal_build
 native_aot_win_x64
 linux_build

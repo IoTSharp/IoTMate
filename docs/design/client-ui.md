@@ -2,49 +2,24 @@
 
 ## 当前决策
 
-IoTMate Client uses AtomUI on Avalonia as the primary cross-platform desktop UI layer.
+IoTMate Client 只使用 AtomUI on Avalonia 作为跨平台桌面 UI。客户端采用 C# composition root 和 AtomUI desktop controls，不维护第二套 Windows UI 或 Web UI 组件体系。
 
-The client does not use Vue, React, Blazor or Electron as its primary desktop UI. The project uses a C# composition root and AtomUI controls. Avalonia is the desktop host required by AtomUI, while IoTMate does not build a separate Avalonia application stack outside AtomUI.
+官网是独立的 ASP.NET Core Minimal API 静态门户。它不进入桌面客户端，也不把 Web UI 技术带入客户端依赖图。
 
-## AtomUI integration
+## AtomUI/Avalonia 边界
 
-AtomUI provides the Ant Design desktop control system and theme tokens used by the IoTMate workbench. The current client uses the AtomUI desktop controls package and a C# composition root.
+- AtomUI 提供桌面控件、主题和设计语言。
+- Avalonia 提供跨平台窗口宿主和原生桌面运行环境。
+- 客户端通过 `AtomUI.Desktop.Controls.Themes.AntDesign` 和 `AtomUI.Fonts.AlibabaSans` 进入依赖图。
+- `THIRD_PARTY_NOTICES.md` 记录 AtomUI LGPL-3.0、Avalonia MIT 和传递依赖的发布要求。
+- 不引入其他 UI 组件库、Windows 专用视觉层或 WebView 作为客户端主界面。
 
-MewUI remains an IoTSharp-owned alternative and source reference. It is not part of the current client dependency graph.
+## 平台计划
 
-## AtomUI boundary
-
-AtomUI's official README describes an Ant Design 6 component system for Avalonia desktop applications with Windows, Linux and macOS support, desktop controls, theme tokens, DataGrid, ColorPicker, localization and source generators. The current official README uses the 6.3.1 package family, Avalonia 12.2.0 and an LGPL-3.0 project license.
-
-IoTMate will use a C# composition root first. XAML, design-language resources, optional generators and DevTools require their own validation. IoTMate will not use AtomUI browser or WebView targets as its primary client UI.
-
-## Lumina role
-
-Lumina remains important for the Windows client.
-
-- Mica, Acrylic, Blur and Windows title-bar visual effects
-- Windows-native dialogs and tray integration where applicable
-- WinForms-compatible migration support for existing IoTSharp tools
-- Windows-specific AOT experiments and platform diagnostics
-
-Lumina is not placed in the shared cross-platform core. Its own repository describes LuminaForms as a Windows/WinForms replacement path for `net10.0` and Native AOT.
-
-## AntdUI and AtomUI role
-
-AntdUI is useful as a Windows design and control reference. Its official project targets WinForms and uses pure GDI rendering. It is not a cross-platform UI layer for IoTMate.
-
-AtomUI provides the primary Ant Design controls for the desktop client. Its Avalonia dependency and LGPL-3.0 boundary must be included in dependency and release reviews.
-
-## Lumina role
-
-Lumina remains a Windows-specific enhancement for Mica, Acrylic, Win32 visual effects, dialogs and WinForms compatibility. It is not the shared cross-platform UI layer.
-
-## Platform plan
-
-| Platform | Primary UI path | Status |
+| Platform | UI path | Status |
 |---|---|---|
-| Windows | AtomUI/Avalonia desktop backend, optional Lumina enhancement | initial client slice |
-| Linux | AtomUI/Avalonia desktop backend | planned |
-| macOS | AtomUI/Avalonia desktop backend | planned |
+| Windows | AtomUI/Avalonia desktop backend | client foundation built |
+| Linux | AtomUI/Avalonia desktop backend | planned validation |
+| macOS | AtomUI/Avalonia desktop backend | planned validation |
 
-Native window, controls, accessibility, IME, DPI, clipboard, dialogs, tray, file associations, touch and high-contrast behavior are separate platform gates.
+Native window, controls, accessibility, IME, DPI, clipboard, dialogs, tray, file associations, touch and high-contrast behavior are separate platform gates. A successful build does not close those gates.

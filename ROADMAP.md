@@ -12,7 +12,7 @@
 - 建立 `iotmate.net` 官网门户骨架
 - 建立 Logo SVG 和无外部字体的官网视觉基线
 - 建立 AtomUI/Avalonia 原生客户端切片
-- 记录 Lumina、AntdUI、AtomUI 的选型边界
+- 固定 AtomUI/Avalonia 为唯一桌面 UI 路径并维护许可证清单
 
 验收条件
 
@@ -27,7 +27,6 @@
 状态 `planned`
 
 - AtomUI 主窗口、导航、工作区、工具面板和状态栏
-- Lumina Windows 视觉增强可选接入
 - Windows、Linux、macOS 平台运行矩阵
 - 文件选择、目录授权、托盘和通知
 - 本地配置和用户数据目录
@@ -35,7 +34,7 @@
 
 ## M2 本地工作区和代码工程
 
-状态 `planned`
+状态 `in-progress`
 
 - 工作区打开、文件浏览、读取、写入和哈希保护
 - Git status、diff、branch、commit preview
@@ -45,9 +44,10 @@
 
 ## M3 Couplet 代码知识
 
-状态 `planned`
+状态 `in-progress`
 
 - Couplet 本地索引启动和状态读取
+- IoTMate Core 已接入 Couplet stdio MCP v1 handshake 和 workspace_status probe
 - C# / TypeScript / JavaScript 代码检索
 - symbol、relations、dependency path 和 impact analysis
 - context pack 接入 Agent
@@ -56,10 +56,12 @@
 
 ## M4 Tomur 本地 AI
 
-状态 `planned`
+状态 `in-progress`
 
 - Tomur 进程发现、启动、健康检查和版本回读
+- IoTMate Core 已接入 Tomur loopback health、version、models、runtime status probe
 - `/v1/models`、`/v1/chat/completions` 和 runtime status 接入
+- `/v1/embeddings` 已用于本地知识库文本向量生成切片
 - 本地模型优先策略
 - 远程 `iotmate.net/v1` 模型 fallback
 - 本地语音、OCR、TTS 和图像能力适配
@@ -99,9 +101,10 @@
 
 ## M8 GitCandy 同步和备份
 
-状态 `planned`
+状态 `in-progress`
 
 - GitCandy 账户连接和私有仓库选择
+- IoTMate Core 已接入 Git status、revision、remote 和敏感路径排除预览
 - 工程初始化、commit preview、push、fetch 和冲突处理
 - Git LFS 资源同步
 - Release 交付包和 checksums

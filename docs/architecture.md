@@ -31,7 +31,6 @@ IoTMate Client is the primary engineering environment. The portal does not repla
 | IoTMate.Contracts | stable DTOs and capability contracts | persistence implementation |
 | IoTMate.Core | product policy, sync policy and local orchestration primitives | UI framework details |
 | AtomUI / Avalonia | cross-platform desktop controls, themes and native window host | IoTMate domain logic |
-| Lumina | Windows visual effects and WinForms-compatible optional layer | Linux/macOS primary UI |
 | Tomur | local model assets, local inference and runtime diagnostics | IoT device domain |
 | Couplet | code indexing, code graph, retrieval and context packs | general database implementation |
 | SonnetDB.Core | embedded storage and index primitives | IoTMate code schema and MCP contracts |
@@ -40,11 +39,7 @@ IoTMate Client is the primary engineering environment. The portal does not repla
 
 ## UI strategy
 
-AtomUI is the primary UI because its current project provides Ant Design controls, theme tokens, desktop controls and cross-platform Avalonia hosts for Windows, Linux and macOS. IoTMate uses C# UI code and does not introduce a Vue, React, Blazor or Electron frontend.
-
-Lumina is kept as a Windows-specific enhancement. Its current project is a WinForms-compatible layer targeting the Windows/native AOT path. It can provide Windows visual effects, dialogs, tray integration and a compatibility route where useful.
-
-AntdUI is a Windows WinForms control library. AtomUI is an Avalonia/Ant Design control system with an LGPL-3.0 boundary. Both remain visual and interaction references, and neither is an IoTMate primary dependency.
+AtomUI on Avalonia is the only desktop UI path. IoTMate uses C# UI code, AtomUI desktop controls and Avalonia native windows across the supported platforms. IoTMate does not introduce a second UI component system or a Vue, React, Blazor or Electron frontend.
 
 ## Runtime boundaries
 

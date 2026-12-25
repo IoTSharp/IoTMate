@@ -30,7 +30,7 @@ IoTMate Client
 
 当前仓库已经建立 .NET 10 solution、契约库、核心库、AtomUI/Avalonia 客户端骨架、ASP.NET Core Minimal API 门户、官网静态页面、品牌 SVG、协作文档和路线图。
 
-当前仍属于初始化切片。设备连接、协议适配、Couplet 接线、Tomur 接线、GitCandy 同步、生产部署和 Native AOT 发布还需要独立验收。
+当前仍属于初始化切片。Tomur、Couplet、SonnetDB 文本知识库和 Git 预览已经有 IoTMate Core 接入切片，真实运行时、模型质量、完整同步、生产部署和 Native AOT 发布仍需要独立验收。
 
 ## 项目结构
 
@@ -80,6 +80,8 @@ dotnet publish src/IoTMate.Portal/IoTMate.Portal.csproj -c Release -r linux-x64
 - [官网和路由](docs/design/portal.md)
 - [Tomur 本地 AI](docs/design/tomur-local-ai.md)
 - [Couplet 代码知识](docs/design/couplet-code-intelligence.md)
+- [集成切片](docs/design/integrations.md)
+- [知识库与文档向量化](docs/design/knowledge-base.md)
 - [GitCandy 同步](docs/design/gitcandy-sync.md)
 - [SessionDesk 能力参考](docs/design/sessiondesk-capability-map.md)
 - [开源生态协作](docs/design/open-source-ecosystem.md)
@@ -87,6 +89,7 @@ dotnet publish src/IoTMate.Portal/IoTMate.Portal.csproj -c Release -r linux-x64
 - [Native AOT 门禁](docs/design/native-aot.md)
 - [部署说明](docs/operations/deployment.md)
 - [质量门禁](docs/quality-gates.md)
+- [第三方许可证与 NOTICE](THIRD_PARTY_NOTICES.md)
 
 ## 开源许可
 

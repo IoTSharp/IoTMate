@@ -4,41 +4,40 @@
 
 - 日期：2026-12-25 Asia/Shanghai
 - 工作目录：`D:\source\IoTMate`
-- Git 状态：`main` 与 `origin/main` 已同步，工作树 clean
-- GitHub 公开仓库：`https://github.com/IoTSharp/IoTMate`
-- AtomUI 基础提交：`cd2574c9483fab39b5d8c5bc16d7597da1876f59` `feat(client): adopt AtomUI desktop foundation`
-- 初始基线：`b13b4ef7ff34c9a82702d5a4e5c45b06adbe8091`
-- 产品名称：IoTMate
+- 分支：`main`
+- 当前 HEAD：`51db5221773c435fe7bbe55b7649787376cb938a` (`docs: refresh AtomUI handoff`，本轮开始后由并行工作推进)
+- 主 UI：AtomUI on Avalonia，已清理其他桌面 UI 组件叙述和依赖边界
 - 官网：`https://iotmate.net/`
-- 主 UI：AtomUI on Avalonia
-- Windows 增强：Lumina 可选
-- 本地 AI：Tomur 适配计划
-- 代码知识：Couplet 适配计划
-- 工程同步：GitCandy 适配计划
+- SonnetDB 文档任务：[#481](https://github.com/IoTSharp/SonnetDB/issues/481)
 
-## 已完成
+## 本轮已完成
 
-- 读取并确认项目目标、Tibo、Tomur、Couplet、GitCandy、Lumina、MewUI、HmiCraft、AtomUI 和 sonnet.vip 的边界资料。
-- 创建 IoTMate 初始目录和 .NET solution 文件。
-- 创建 Contracts、Core、AtomUI Client、Portal 和 Core.Tests 初始项目。
-- 创建项目协作约束、路线图、架构和生态规划文件。
-- 创建官网 Logo 和静态门户设计初稿。
-- 普通 Release 构建通过，`0` warning / `0` error。
-- 核心测试通过，`2/2`。
-- Portal Windows x64 Native AOT publish 通过。
-- AtomUI/Avalonia Client Windows x64 Native AOT publish 通过，输出目录为 `artifacts/client-atomui-win-x64`。
-- AOT 首次失败原因已确认是 Cordonix 进程环境缺少 `OS=Windows_NT`，补齐后通过。
+- 新增 IoTMate Core 集成合同和服务
+  - Tomur loopback health、version、models、runtime status probe
+  - Couplet stdio MCP v1 initialize 和 `workspace_status` probe
+  - SonnetDB `sndb rag ingest` 本地文本 bundle builder 和 receipt 读取
+  - Git status、revision、remote 和敏感路径排除预览
+- 新增 Markdown / plain text 知识库扫描、稳定分块、Tomur `/v1/embeddings` 调用和 SonnetDB RAG bundle
+- PDF、DOC、DOCX 在摄取前显式阻断，并指向 SonnetDB #481
+- AtomUI/Avalonia 客户端工作台重做，加入运行时检查和 Git 预览按钮
+- 官网首页、文档页和下载页全新设计，仍使用 Minimal API、静态 HTML、CSS 和 SVG
+- 新增 `THIRD_PARTY_NOTICES.md`，登记 AtomUI/Avalonia 许可和传递依赖发布复核要求
+- 新增 Core 集成合同、知识库和文档格式回归测试
 
-## 未完成
+## 已执行验证
 
-- AtomUI Client 的 Linux/macOS UI 编译和 Native AOT publish 尚未执行。
-- 官网生产部署尚未执行。当前 sonnet.vip Caddy/Compose 需要在目标服务器上回读后再增加 `iotmate.net` 路由。
-- `iotmate.net/v1/*` 到 `sub2api:8080` 的生产路由尚未验证。
-- Tomur、Couplet 和 GitCandy 尚未接入代码。
-- 商标、域名以外的包名和应用商店名称尚未完成清查。
+- `dotnet build IoTMate.slnx -c Release --no-restore` PASS，0 warning / 0 error
+- 真实 Tomur、Couplet、SonnetDB CLI、GitCandy 连接尚未在本轮启动，记录为 NOT_RUN
+- 官网生产部署尚未执行
+- `iotmate.net/v1/*` 到 `sonnet.vip` 内部网关的生产路由尚未验证
+- Linux/macOS UI、Native AOT 重新发布和真实模型 embedding 质量尚未执行
 
-## 下一顺序
+## 未完成与授权边界
 
-1. 完成 AtomUI/Avalonia 窗口 smoke、输入、DPI 和 Linux/macOS UI 门禁。
-2. 取得服务器目标和凭据后，部署官网并回读公开健康状态。
-3. 接入 Tomur、Couplet 和 GitCandy 的第一个本地垂直切片。
+- 需要在目标服务器读取实际 Compose、Caddy、镜像、健康状态和公开 URL 后，才能部署官网和添加 `iotmate.net` 路由
+- GitCandy push/fetch 只实现了只读预览入口，真实远程写入仍需要用户在客户端明确触发
+- SonnetDB #481 关闭前，PDF/DOC/DOCX 不会被伪装成已向量化
+- 本轮未修改 Tomur、Couplet、SonnetDB 或 GitCandy 源码，只创建了 SonnetDB 任务
+- IoTMate 当前工作树包含本轮未提交改动。并行 AtomUI 提交已保留，未执行 reset、clean 或覆盖恢复。
+- Portal 候选镜像：`iotmate-portal:0.1.0-dev`, `linux/amd64`, digest `sha256:1d9c881a2ce1d7799758d370290c3f42add864db527c94aab4cd271cdadeb9a9`
+- 生产阻碍：只读 SSH 到已知 sonnet.vip 目标 `103.120.82.100:22000` 在 8 秒内超时，无法读取 live Compose/Caddy 或执行上传/切换。未绕过该阻碍，也未重复部署。
