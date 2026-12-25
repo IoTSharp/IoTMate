@@ -1,6 +1,6 @@
-# Candidate production site block.
-# Merge this block only after reading the live sonnet.vip Compose networks and
-# Caddy configuration. The live service name and network must be confirmed.
+# Host-level Caddy site block for the sonnet.vip production server.
+# The current production Caddy runs outside Docker and the portal binds to
+# 127.0.0.1:18090. The existing model gateway remains on 127.0.0.1:18088.
 iotmate.net {
     encode zstd gzip
 
@@ -16,10 +16,10 @@ iotmate.net {
     }
 
     handle @modelAPI {
-        reverse_proxy sub2api:8080
+        reverse_proxy 127.0.0.1:18088
     }
 
     handle {
-        reverse_proxy iotmate-portal:8080
+        reverse_proxy 127.0.0.1:18090
     }
 }
