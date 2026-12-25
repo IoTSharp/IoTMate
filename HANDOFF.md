@@ -5,7 +5,7 @@
 - 日期：2026-12-25 Asia/Shanghai
 - 工作目录：`D:\source\IoTMate`
 - 分支：`main`
-- 当前 HEAD：`51db5221773c435fe7bbe55b7649787376cb938a` (`docs: refresh AtomUI handoff`，本轮开始后由并行工作推进)
+- 当前 HEAD：`524fa870d0c7fa97e4576e85eb598902c4699df9` (`feat: ship AtomUI portal and integration slice`，已推送 `origin/main`)
 - 主 UI：AtomUI on Avalonia，已清理其他桌面 UI 组件叙述和依赖边界
 - 官网：`https://iotmate.net/`
 - SonnetDB 文档任务：[#481](https://github.com/IoTSharp/SonnetDB/issues/481)
@@ -27,6 +27,8 @@
 ## 已执行验证
 
 - `dotnet build IoTMate.slnx -c Release --no-restore` PASS，0 warning / 0 error
+- `dotnet test tests/IoTMate.Core.Tests/IoTMate.Core.Tests.csproj -c Release --no-restore` PASS，5/5
+- `docker build -f deploy/docker/Dockerfile -t iotmate-portal:0.1.0-dev .` PASS，Linux Native AOT image manifest `sha256:33767c7557acbc807c921b041c1d1c33362fdf50e735505dcf74554a525ecf77`
 - 真实 Tomur、Couplet、SonnetDB CLI、GitCandy 连接尚未在本轮启动，记录为 NOT_RUN
 - 官网生产部署尚未执行
 - `iotmate.net/v1/*` 到 `sonnet.vip` 内部网关的生产路由尚未验证
@@ -39,5 +41,5 @@
 - SonnetDB #481 关闭前，PDF/DOC/DOCX 不会被伪装成已向量化
 - 本轮未修改 Tomur、Couplet、SonnetDB 或 GitCandy 源码，只创建了 SonnetDB 任务
 - IoTMate 当前工作树包含本轮未提交改动。并行 AtomUI 提交已保留，未执行 reset、clean 或覆盖恢复。
-- Portal 候选镜像：`iotmate-portal:0.1.0-dev`, `linux/amd64`, digest `sha256:1d9c881a2ce1d7799758d370290c3f42add864db527c94aab4cd271cdadeb9a9`
-- 生产阻碍：只读 SSH 到已知 sonnet.vip 目标 `103.120.82.100:22000` 在 8 秒内超时，无法读取 live Compose/Caddy 或执行上传/切换。未绕过该阻碍，也未重复部署。
+- Portal 候选镜像：`iotmate-portal:0.1.0-dev`, `linux/amd64`, manifest `sha256:33767c7557acbc807c921b041c1d1c33362fdf50e735505dcf74554a525ecf77`
+- 生产阻碍：只读 SSH 到已知 sonnet.vip 目标 `103.120.82.100:22000` 仍在握手阶段超时，自动代理尝试也未完成连接。公开 `https://iotmate.net/` 回读分别遇到连接失败和 TLS 安全通道错误。无法读取 live Compose/Caddy，未执行上传、切换或重启，也未绕过该阻碍。
