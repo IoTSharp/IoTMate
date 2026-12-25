@@ -13,4 +13,11 @@
     <ProjectReference Include="..\IoTMate.Contracts\IoTMate.Contracts.csproj" />
     <ProjectReference Include="..\IoTMate.Core\IoTMate.Core.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\assets\brand\iotmate-mark.svg" Link="wwwroot\assets\brand\iotmate-mark.svg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
 </Project>
