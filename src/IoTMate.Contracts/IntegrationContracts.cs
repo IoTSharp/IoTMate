@@ -170,6 +170,7 @@ public sealed record SonnetDbRagBundle(
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
 [JsonSerializable(typeof(EmbeddingRequest))]
 [JsonSerializable(typeof(EmbeddingResponse))]
+[JsonSerializable(typeof(ClientPreferences))]
 [JsonSerializable(typeof(SonnetDbRagBundle))]
 [JsonSerializable(typeof(SonnetDbRagProfile))]
 [JsonSerializable(typeof(SonnetDbRagSnapshot))]

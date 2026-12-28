@@ -10,6 +10,17 @@
 - 新增 Tomur、Couplet、SonnetDB RAG 和 Git 工作区的 Core 集成切片与回归合同。
 - 新增 Markdown/TXT 知识库向量化 bundle，PDF/DOC/DOCX 在 SonnetDB #481 完成前显式阻断。
 - 重做 AtomUI/Avalonia 工作台和官网首页、文档页、下载页，并加入第三方许可证与 NOTICE 清单。
+- 完成 M0 restore、Release build、核心测试、Portal 静态检查和当前客户端 Native AOT 发布验收。
+- 完成 M1 客户端基础，包括本地配置、工作区授权、文件和目录选择、通知、Windows 托盘适配器、平台能力矩阵和 11 个核心回归测试。
+- 开始 M2 工作区切片，加入目录浏览、UTF-8 文本读取、哈希保护写入、.NET 项目识别和 Git 只读检查。
+- 扩展 M2 工作区切片，加入 .NET/NuGet 元数据识别、bounded Git diff、commit preview、build/test/diagnostic 任务回执和 C# Script blocked 回执。
+- 在客户端工作区页面接入 Git diff、构建、测试、诊断和任务回执列表。
+- M2 核心回归测试扩展到 16 个，包含真实本地 Git diff 和 commit preview 不产生提交的验证。
+- M2 工作区页面加入 hash-protected 文本编辑器、完整 diff 文本框、commit preview 文本框和 C# Script blocked 状态按钮。
+
+### Changed
+
+- 将 IoTMate 自身的开源许可证从 MIT License 改为 GNU Lesser General Public License v3.0 only（LGPL-3.0-only）。
 
 ### Planned
 

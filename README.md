@@ -30,7 +30,9 @@ IoTMate Client
 
 当前仓库已经建立 .NET 10 solution、契约库、核心库、AtomUI/Avalonia 客户端骨架、ASP.NET Core Minimal API 门户、官网静态页面、品牌 SVG、协作文档和路线图。
 
-当前仍属于初始化切片。Tomur、Couplet、SonnetDB 文本知识库和 Git 预览已经有 IoTMate Core 接入切片，真实运行时、模型质量、完整同步、生产部署和 Native AOT 发布仍需要独立验收。
+M0 项目初始化已完成。M1 原生客户端基础已接入主窗口、导航、工具面板、状态栏、文件和目录选择、工作区授权、本地配置、通知、Windows 托盘适配器以及 Windows Native AOT 发布。M2 已进入工作区工程切片，当前提供有界目录浏览、hash-protected 文本编辑、.NET/NuGet 项目识别、Git diff 和 commit preview、bounded build/test/diagnostic 任务回执。
+
+Tomur、Couplet、SonnetDB 文本知识库、远程同步、生产部署和 Linux/macOS 真实窗口验收仍按路线图独立记录。真实模型质量、远程写入和现场设备能力不由本地客户端构建推导。
 
 ## 项目结构
 
@@ -93,4 +95,4 @@ dotnet publish src/IoTMate.Portal/IoTMate.Portal.csproj -c Release -r linux-x64
 
 ## 开源许可
 
-本仓库初始化阶段采用 MIT License。第三方依赖和子项目继续遵守各自许可证，详见后续 NOTICE 和依赖清单。
+本仓库采用 [GNU Lesser General Public License v3.0 only (LGPL-3.0-only)](LICENSE)。第三方依赖和子项目继续遵守各自许可证，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和依赖清单。

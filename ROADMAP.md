@@ -4,7 +4,7 @@
 
 ## M0 项目和品牌初始化
 
-状态 `in-progress`
+状态 `complete`
 
 - 建立 IoTMate GitHub 公开仓库
 - 建立 .NET 10 solution 和 central package management
@@ -13,6 +13,15 @@
 - 建立 Logo SVG 和无外部字体的官网视觉基线
 - 建立 AtomUI/Avalonia 原生客户端切片
 - 固定 AtomUI/Avalonia 为唯一桌面 UI 路径并维护许可证清单
+
+M0 验收证据
+
+- `dotnet restore IoTMate.slnx`、Release build 和核心测试通过，核心测试当前为 11/11。
+- Portal 使用 ASP.NET Core Minimal API 和静态文件，`wwwroot` 静态扫描未发现 Vue、React、Blazor、Electron、CDN 或外部脚本依赖。
+- Client 使用 C#、AtomUI 和 Avalonia，客户端源码未发现 Vue、React、Blazor、Electron、WebView 或 MAUI。
+- 当前源码已生成 `win-x64` Native AOT 原生文件 `artifacts/m1-aot-client-win-x64/IoTMate.exe`。
+- Native AOT 启动时曾暴露 invariant globalization 与 AtomUI 语言定义冲突，客户端已显式关闭 invariant globalization，修复后原生窗口和完整无障碍树均可回读。
+- Computer Use 的窗口输入注入在本机激活层失败，按钮点击回执未能独立回读。主窗口、导航、工作区、文件选择、通知、托盘和退出控件均已由窗口无障碍树回读，限制记录在 HANDOFF。
 
 验收条件
 
@@ -24,13 +33,20 @@
 
 ## M1 原生客户端基础
 
-状态 `planned`
+状态 `complete`
 
 - AtomUI 主窗口、导航、工作区、工具面板和状态栏
 - Windows、Linux、macOS 平台运行矩阵
 - 文件选择、目录授权、托盘和通知
 - 本地配置和用户数据目录
 - 客户端普通构建和 Native AOT 发布
+
+M1 实现和验证
+
+- 主窗口、导航、工作区、工具面板和状态栏已接线。
+- 文件选择器、文件夹授权、用户本地配置、工作区授权持久化、窗口内通知和 Windows 原生托盘适配器已接入。
+- Windows Native AOT 发布通过，Linux x64 和 macOS ARM64 普通 RID 构建通过。
+- 平台矩阵由客户端运行时能力对象提供。Linux/macOS 在本 Windows 主机上只完成普通构建，真实平台窗口、托盘和通知运行仍需对应主机验收。
 
 ## M2 本地工作区和代码工程
 
@@ -41,6 +57,17 @@
 - C#、.NET 和 NuGet 项目识别
 - 构建、测试、诊断和任务回执
 - C# Script 受限执行入口
+
+M2 已开始
+
+- 首个本地切片已接入 M1 工作区页面。
+- `WorkspaceService` 提供有界目录浏览、UTF-8 文本读取、哈希保护写入、项目描述文件识别和路径逃逸阻断。
+- `WorkspaceService` 现在还提供 .NET target framework、PackageReference 和 central package management 识别。
+- `GitWorkspaceDetailsService` 提供 branch、revision、status、diff stat、bounded Git diff 和只读 commit preview。
+- `WorkspaceTaskService` 提供 bounded build、test、dotnet diagnostic 任务回执，C# Script 在没有 allowlisted runner 和审批合同前返回 blocked 回执。
+- M2 工作区页面已接入 Git diff、构建、测试、诊断和任务回执列表。
+- M2 工作区页面已接入 hash-protected 文本编辑器、Git diff 展示、commit preview、构建、测试、诊断、C# Script blocked 回执和任务回执列表。
+- 当前核心测试为 16/16。后续继续补充完整 diff 编辑体验和受限 C# Script 合同。
 
 ## M3 Couplet 代码知识
 

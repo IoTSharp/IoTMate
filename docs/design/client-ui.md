@@ -18,8 +18,12 @@ IoTMate Client 只使用 AtomUI on Avalonia 作为跨平台桌面 UI。客户端
 
 | Platform | UI path | Status |
 |---|---|---|
-| Windows | AtomUI/Avalonia desktop backend | client foundation built |
-| Linux | AtomUI/Avalonia desktop backend | planned validation |
-| macOS | AtomUI/Avalonia desktop backend | planned validation |
+| Windows | AtomUI/Avalonia desktop backend | foundation and Native AOT publish verified, input injection still blocked by local Computer Use activation |
+| Linux | AtomUI/Avalonia desktop backend | normal RID build verified, runtime validation pending Linux host |
+| macOS | AtomUI/Avalonia desktop backend | normal RID build verified, runtime validation pending macOS host |
 
 Native window, controls, accessibility, IME, DPI, clipboard, dialogs, tray, file associations, touch and high-contrast behavior are separate platform gates. A successful build does not close those gates.
+
+## M1 foundation
+
+The current client surface includes navigation, a workspace view, a tool panel, a status bar, local preference storage, native file and folder pickers, folder authorization persistence, in-window notifications and a Windows native tray adapter. The M2 workspace slice is exposed from the workspace view and keeps directory listing, text reads, hash-protected writes and Git inspection behind the local authorization boundary.

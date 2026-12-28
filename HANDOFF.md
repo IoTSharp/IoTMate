@@ -49,3 +49,27 @@
 - 本轮未修改 Tomur、Couplet、SonnetDB 或 GitCandy 源码，只创建了 SonnetDB 任务
 - Portal 生产镜像：`iotmate-portal:0.1.1-dev`, `linux/amd64`, manifest `sha256:639db261f7d7fc684ffdfa1b1c88f336b7f8c24aef0c631ca9cde4cbb049d838`
 - 旧的 `103.120.82.100:22000` 仅为过期香港过渡入口，本轮未使用。实际部署目标是 `43.162.99.166:22`，现已完成容器启动、Caddy 生效和公网回读。
+
+## 2026-12-27 M0/M1 收口与 M2 开始
+
+- 工作目录：`D:\source\IoTMate`，分支：`main`，开始本轮时 `main` 与 `origin/main` 同步。
+- 开始本轮时已有 `CHANGELOG.md`、`Directory.Build.props`、`LICENSE`、`README.md`、`README.en.md` 和两个 Portal 页面修改。本轮保留这些并行改动，只增改 IoTMate M0/M1/M2 相关文件。
+- M0 已收口。当前源码通过 `dotnet restore`、Release build、核心测试 11/11、Portal/Client 禁止技术栈扫描和 Windows Native AOT 发布。
+- M0 的当前原生文件为 `artifacts/m1-aot-client-win-x64/IoTMate.exe`，文件大小 `30,202,368` bytes，最终 SHA-256 为 `bb5213657ff3b06c3a40e8275408e49e9f1eae52f411976da0b4e20c75804ece`。
+- 为修复原生启动，客户端覆盖 `InvariantGlobalization=false`。原因是 AtomUI 语言定义启动需要解析 `en-us`，全局 invariant 模式会抛出 `CultureNotFoundException`。
+- M1 已实现。新增本地偏好设置、用户本地路径、文件/文件夹选择和授权、窗口内通知、Windows 原生托盘适配器、平台能力矩阵、工作区页面和工具面板操作按钮。
+- Linux x64 和 macOS ARM64 客户端普通 RID 构建通过。当前 Windows 主机没有完成 Linux/macOS 真实窗口、托盘和通知运行验收。
+- M2 已开始。`WorkspaceService` 提供有界目录浏览、UTF-8 文本读取、哈希保护写入、项目描述文件识别和路径边界检查。`GitWorkspaceDetailsService` 提供 branch、revision、status 和 diff stat 只读回读。核心测试覆盖这些能力。
+- 原生 AOT 和普通 win-x64 发布物均能创建名为 `IoTMate` 的窗口。Computer Use 回读了完整无障碍树，确认导航、工作区授权、文件选择、刷新、通知、托盘、退出和右侧工具按钮已真实创建。Computer Use 的输入调用在窗口激活层返回 `failed to activate captured window`，所以按钮点击后的状态变化没有独立回读。普通发布物的截图被捕获为桌面背景，AOT 发布物截图为黑色。这是本机 Computer Use/捕获限制，未据此声称点击验收通过。
+- 两个本轮测试客户端进程已按已核对的 PID 清理，当前不应残留 `artifacts/m1-aot-client-win-x64/IoTMate.exe` 或 `artifacts/m1-normal-client-win-x64/IoTMate.exe` 进程。
+
+## M2 continuation
+
+- 本轮没有使用 Computer Use，只执行源码、测试、构建和发布验证。
+- `WorkspaceService` 新增了有界 .NET 项目 XML 识别，包括 TargetFramework、PackageReference 和 central package management。XML 使用禁止 DTD、无外部 resolver 和文档大小上限。
+- `GitWorkspaceDetailsService` 新增 bounded working-tree diff 和只读 commit preview。preview 不 stage、不 commit、不 push。
+- `WorkspaceTaskService` 新增 build、test、`dotnet --info` diagnostic 的 bounded task receipt。任务使用 `ProcessStartInfo.ArgumentList`，不经过 shell，具有超时、取消、进程树清理和有限输出。
+- C# Script 当前只返回 `Blocked` receipt。没有安装或猜测 runner，也没有执行脚本。
+- 客户端工作区页面新增 Git diff、构建、测试、诊断按钮和任务回执列表。
+- 客户端工作区页面现在还包含 hash-protected 文本编辑器、保存按钮、Git diff/commit preview 文本框和 C# Script blocked 状态按钮。保存使用选中文件的原始 SHA-256，检测到外部修改时拒绝覆盖。
+- 本轮构建通过，核心测试 16/16。包含编辑器和任务回执的最终 M2 Windows Native AOT 发布通过，隔离输出为 `artifacts/m2-aot-client-win-x64-3/IoTMate.exe`，文件大小 `30,652,416` bytes，SHA-256 为 `12bf316da97ad9f6444523c9db884566edfda61122c5faf06ed2a528ba76b339`。第一次同名输出目录发布返回无输出 exit 1，改用新的隔离目录后成功，未据第一次结果重复覆盖未知产物。
