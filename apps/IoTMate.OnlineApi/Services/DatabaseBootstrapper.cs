@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using SonnetDB.Data;
-using Tibo.Api.Data;
+using IoTMate.OnlineApi.Data;
 
-namespace Tibo.Api.Services;
+namespace IoTMate.OnlineApi.Services;
 
 public static class DatabaseBootstrapper
 {
@@ -23,9 +23,9 @@ public static class DatabaseBootstrapper
             using var response = await http.PostAsJsonAsync("v1/db", new { name = connection.ResolveDatabase() }, ct);
             response.EnsureSuccessStatusCode();
         }
-        else await SndbResourceInitializer.EnsureDatabaseAsync(connectionString, "Tibo API", ct);
+        else await SndbResourceInitializer.EnsureDatabaseAsync(connectionString, "IoTMate API", ct);
         await using var scope = services.CreateAsyncScope();
-        var db = scope.ServiceProvider.GetRequiredService<TiboDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<IoTMateDbContext>();
         await db.Database.EnsureCreatedAsync(ct);
         await db.Database.ExecuteSqlRawAsync(
             """

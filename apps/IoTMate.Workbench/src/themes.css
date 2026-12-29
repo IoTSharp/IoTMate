@@ -1,25 +1,25 @@
 :root {
-  --tibo-theme-accent: #54b9de;
-  --tibo-theme-accent-strong: #1765a6;
-  --tibo-theme-accent-soft: #dff3f8;
-  --tibo-theme-canvas: #edf8fa;
-  --tibo-theme-canvas-soft: #d9eef2;
-  --tibo-theme-surface: rgba(255, 255, 255, .78);
-  --tibo-theme-ink: #173248;
-  --tibo-theme-muted: #6e8490;
-  --tibo-theme-sidebar: #152a3c;
-  --tibo-theme-sidebar-soft: #1b3b51;
-  --tibo-theme-background: url("/themes/iotmate-mist.svg");
+  --iotmate-theme-accent: #54b9de;
+  --iotmate-theme-accent-strong: #1765a6;
+  --iotmate-theme-accent-soft: #dff3f8;
+  --iotmate-theme-canvas: #edf8fa;
+  --iotmate-theme-canvas-soft: #d9eef2;
+  --iotmate-theme-surface: rgba(255, 255, 255, .78);
+  --iotmate-theme-ink: #173248;
+  --iotmate-theme-muted: #6e8490;
+  --iotmate-theme-sidebar: #152a3c;
+  --iotmate-theme-sidebar-soft: #1b3b51;
+  --iotmate-theme-background: url("/themes/iotmate-mist.svg");
 }
 
-.tibo-workbench {
-  color: var(--tibo-theme-ink);
-  background: var(--tibo-theme-canvas);
+.iotmate-workbench {
+  color: var(--iotmate-theme-ink);
+  background: var(--iotmate-theme-canvas);
 }
 
 .workbench-sidebar {
-  background: var(--tibo-theme-sidebar);
-  border-right-color: color-mix(in srgb, var(--tibo-theme-accent) 22%, transparent);
+  background: var(--iotmate-theme-sidebar);
+  border-right-color: color-mix(in srgb, var(--iotmate-theme-accent) 22%, transparent);
 }
 
 .workbench-brand {
@@ -27,7 +27,7 @@
 }
 
 .workbench-brand > span:last-child > span {
-  color: var(--tibo-theme-accent);
+  color: var(--iotmate-theme-accent);
 }
 
 .workbench-brand-symbol {
@@ -36,20 +36,20 @@
   height: 28px;
   object-fit: contain;
   object-position: center;
-  filter: drop-shadow(0 4px 8px color-mix(in srgb, var(--tibo-theme-accent) 28%, transparent));
+  filter: drop-shadow(0 4px 8px color-mix(in srgb, var(--iotmate-theme-accent) 28%, transparent));
 }
 
 .workbench-new-chat,
 .workbench-account-trigger {
-  background: color-mix(in srgb, var(--tibo-theme-sidebar-soft) 76%, #111 24%);
-  border-color: color-mix(in srgb, var(--tibo-theme-accent) 22%, transparent);
+  background: color-mix(in srgb, var(--iotmate-theme-sidebar-soft) 76%, #111 24%);
+  border-color: color-mix(in srgb, var(--iotmate-theme-accent) 22%, transparent);
 }
 
 .workbench-new-chat:hover,
 .workbench-account-trigger:hover,
 .workbench-account-menu.is-open .workbench-account-trigger {
-  background: color-mix(in srgb, var(--tibo-theme-sidebar-soft) 88%, #111 12%);
-  border-color: color-mix(in srgb, var(--tibo-theme-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--iotmate-theme-sidebar-soft) 88%, #111 12%);
+  border-color: color-mix(in srgb, var(--iotmate-theme-accent) 40%, transparent);
 }
 
 .workbench-nav-item:hover,
@@ -58,42 +58,42 @@
 .workbench-history-item.is-active,
 .workbench-project-item:hover,
 .workbench-project-item.is-active {
-  background: color-mix(in srgb, var(--tibo-theme-sidebar-soft) 72%, #111 28%);
+  background: color-mix(in srgb, var(--iotmate-theme-sidebar-soft) 72%, #111 28%);
 }
 
 .workbench-nav-item.is-active svg,
 .workbench-account-links button.is-active > svg,
 .workbench-account-menu.has-active .workbench-account-trigger {
-  color: var(--tibo-theme-accent);
-  box-shadow: inset 2px 0 0 var(--tibo-theme-accent);
+  color: var(--iotmate-theme-accent);
+  box-shadow: inset 2px 0 0 var(--iotmate-theme-accent);
 }
 
 .workbench-account-menu.is-open .workbench-account-trigger > svg {
-  color: var(--tibo-theme-accent);
+  color: var(--iotmate-theme-accent);
 }
 
 .workbench-account-submenu {
-  background: color-mix(in srgb, var(--tibo-theme-sidebar) 88%, #080b0d 12%);
-  border-color: color-mix(in srgb, var(--tibo-theme-accent) 24%, transparent);
+  background: color-mix(in srgb, var(--iotmate-theme-sidebar) 88%, #080b0d 12%);
+  border-color: color-mix(in srgb, var(--iotmate-theme-accent) 24%, transparent);
 }
 
 .workbench-account-balance {
-  background: color-mix(in srgb, var(--tibo-theme-sidebar-soft) 74%, #111 26%);
+  background: color-mix(in srgb, var(--iotmate-theme-sidebar-soft) 74%, #111 26%);
 }
 
 .workbench-account-balance strong {
-  color: var(--tibo-theme-accent);
+  color: var(--iotmate-theme-accent);
 }
 
 .workbench-main {
   background:
-    linear-gradient(135deg, color-mix(in srgb, var(--tibo-theme-canvas) 90%, transparent), color-mix(in srgb, var(--tibo-theme-canvas-soft) 74%, transparent)),
-    var(--tibo-theme-background) center / cover fixed;
+    linear-gradient(135deg, color-mix(in srgb, var(--iotmate-theme-canvas) 90%, transparent), color-mix(in srgb, var(--iotmate-theme-canvas-soft) 74%, transparent)),
+    var(--iotmate-theme-background) center / cover fixed;
 }
 
 .workbench-topbar {
-  background: color-mix(in srgb, var(--tibo-theme-canvas) 78%, transparent);
-  border-bottom-color: color-mix(in srgb, var(--tibo-theme-accent-strong) 14%, transparent);
+  background: color-mix(in srgb, var(--iotmate-theme-canvas) 78%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--iotmate-theme-accent-strong) 14%, transparent);
   backdrop-filter: blur(18px);
 }
 
@@ -101,14 +101,14 @@
 .workbench-welcome h1,
 .workbench-welcome p,
 .workbench-composer-footer {
-  color: var(--tibo-theme-ink);
+  color: var(--iotmate-theme-ink);
 }
 
 .workbench-welcome .workbench-kicker,
 .workbench-welcome em,
 .workbench-title svg,
 .workbench-topbar-action:hover {
-  color: var(--tibo-theme-accent-strong);
+  color: var(--iotmate-theme-accent-strong);
 }
 
 .workbench-panel,
@@ -116,9 +116,9 @@
 .workbench-composer,
 .prompt-library-panel,
 .workbench-dialog {
-  background: var(--tibo-theme-surface);
-  border-color: color-mix(in srgb, var(--tibo-theme-accent-strong) 15%, transparent);
-  box-shadow: 0 22px 60px color-mix(in srgb, var(--tibo-theme-accent-strong) 10%, transparent);
+  background: var(--iotmate-theme-surface);
+  border-color: color-mix(in srgb, var(--iotmate-theme-accent-strong) 15%, transparent);
+  box-shadow: 0 22px 60px color-mix(in srgb, var(--iotmate-theme-accent-strong) 10%, transparent);
 }
 
 .workbench-mode-switch button.is-active,
@@ -126,54 +126,54 @@
 .workbench-primary,
 .workbench-dialog-actions .is-primary {
   color: #fff;
-  background: var(--tibo-theme-accent-strong);
+  background: var(--iotmate-theme-accent-strong);
 }
 
 .workbench-mode-switch button.is-active:hover,
 .workbench-send:hover:not(:disabled),
 .workbench-primary:hover:not(:disabled),
 .workbench-dialog-actions .is-primary:hover:not(:disabled) {
-  background: var(--tibo-theme-accent);
+  background: var(--iotmate-theme-accent);
 }
 
 .account-page-shell {
-  color: var(--tibo-theme-ink);
+  color: var(--iotmate-theme-ink);
   background:
-    linear-gradient(135deg, color-mix(in srgb, var(--tibo-theme-canvas) 91%, transparent), color-mix(in srgb, var(--tibo-theme-canvas-soft) 78%, transparent)),
-    var(--tibo-theme-background) center / cover fixed;
+    linear-gradient(135deg, color-mix(in srgb, var(--iotmate-theme-canvas) 91%, transparent), color-mix(in srgb, var(--iotmate-theme-canvas-soft) 78%, transparent)),
+    var(--iotmate-theme-background) center / cover fixed;
 }
 
 .account-page-shell .account-summary,
 .account-page-shell .account-action-block,
 .account-page-shell .recharge-card {
-  background: var(--tibo-theme-surface);
-  border-color: color-mix(in srgb, var(--tibo-theme-accent-strong) 15%, transparent);
+  background: var(--iotmate-theme-surface);
+  border-color: color-mix(in srgb, var(--iotmate-theme-accent-strong) 15%, transparent);
 }
 
 .account-page-shell .balance-card {
   color: #f8fcff;
-  background: color-mix(in srgb, var(--tibo-theme-sidebar) 92%, #0b1015 8%);
+  background: color-mix(in srgb, var(--iotmate-theme-sidebar) 92%, #0b1015 8%);
 }
 
 .account-page-shell .balance-card > svg,
 .account-page-shell .account-tabs button[aria-current],
 .account-page-shell .order-result a {
-  color: var(--tibo-theme-accent);
+  color: var(--iotmate-theme-accent);
 }
 
 .account-page-shell .account-tabs button[aria-current] {
-  border-bottom-color: var(--tibo-theme-accent);
+  border-bottom-color: var(--iotmate-theme-accent);
 }
 
 .account-page-shell .primary-button,
 .account-page-shell .recharge-submit {
-  background: var(--tibo-theme-accent-strong) !important;
-  box-shadow: 0 10px 22px color-mix(in srgb, var(--tibo-theme-accent-strong) 24%, transparent) !important;
+  background: var(--iotmate-theme-accent-strong) !important;
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--iotmate-theme-accent-strong) 24%, transparent) !important;
 }
 
 .account-page-shell .primary-button:hover:not(:disabled),
 .account-page-shell .recharge-submit:hover:not(:disabled) {
-  background: var(--tibo-theme-accent) !important;
+  background: var(--iotmate-theme-accent) !important;
 }
 
 .site-brand img,
@@ -212,7 +212,7 @@
 }
 
 .workbench-theme-heading small {
-  color: var(--tibo-theme-accent);
+  color: var(--iotmate-theme-accent);
   font-size: 9px;
 }
 
@@ -240,7 +240,7 @@
 .workbench-theme-option.is-active {
   color: #f5f7f5;
   background: rgba(255, 255, 255, .07);
-  border-color: color-mix(in srgb, var(--tibo-theme-accent) 58%, transparent);
+  border-color: color-mix(in srgb, var(--iotmate-theme-accent) 58%, transparent);
 }
 
 .workbench-theme-swatch {

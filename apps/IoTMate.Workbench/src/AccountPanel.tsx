@@ -180,8 +180,8 @@ export default function AccountPanel({ open, onClose, user, onUser, initialTab =
     let result = await sonnetApi.createKey(keyName, group.id);
     if (!canCopyKey(result.key) && result.id) result = await sonnetApi.getKey(result.id);
     if (!canCopyKey(result.key)) throw new AccountError("Key 可能已创建，但服务未返回完整 Key。请刷新列表核对。", 0, true);
-    sessionStorage.setItem("tibo.openai_key", result.key!);
-    window.dispatchEvent(new Event("tibo:key"));
+    sessionStorage.setItem("iotmate.openai_key", result.key!);
+    window.dispatchEvent(new Event("iotmate:key"));
     setSecret(result); setSaved(false); setConfirm(null);
     setNotice({ text: "新 Key 仅本次展示，请安全保存。" });
     try { await loadKeys(); } catch (error) { setNotice({ text: `新 Key 已创建，请先保存。列表刷新失败：${errorText(error)}`, error: true }); }

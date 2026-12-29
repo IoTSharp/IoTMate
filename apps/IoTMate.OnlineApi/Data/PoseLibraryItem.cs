@@ -1,4 +1,4 @@
-namespace Tibo.Api.Data;
+namespace IoTMate.OnlineApi.Data;
 
 public sealed class PoseLibraryItem
 {

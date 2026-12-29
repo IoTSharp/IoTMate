@@ -15,6 +15,14 @@ internal static class PlatformEndpoints
         services.AddSingleton<PlatformSessions>();
         services.AddSingleton<KnowledgeIndex>();
         services.AddSingleton<KnowledgeService>();
+        services.AddHttpClient("sonnetdb", client =>
+        {
+            client.Timeout = TimeSpan.FromMinutes(3);
+            client.MaxResponseContentBufferSize = 2 * 1024 * 1024;
+        }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+        {
+            AllowAutoRedirect = false, UseCookies = false, UseProxy = false
+        });
         services.AddSingleton<OnlineBridge>();
         services.AddHttpClient("online", c =>
         {

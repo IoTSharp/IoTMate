@@ -6,12 +6,12 @@
 
 All notable changes to this project are documented in this file.
 
-## Tibo 1.0.0 - 2026-12-07
+## IoTMate 1.0.0 - 2026-12-07
 
 ### Added
 
 - Migrated the MV3 extension into the IoTMate repository as `extensions/IoTMate.WebAssistant`.
-- Added Tibo.pw as the default provider with a real HttpOnly-cookie session
+- Added IoTMate.pw as the default provider with a real HttpOnly-cookie session
   check and a register-or-login prompt for signed-out users.
 - Kept the upstream online and local providers available as fallback choices.
 - Removed the invalid side-panel content-script injection and fixed the

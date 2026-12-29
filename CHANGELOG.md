@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed
+
+- 完成 IoTMate Online API、Workbench 和 WebAssistant 的产品命名、路由、环境变量和在线 Cookie 迁移，保留 sub2api 数据合同并使用 iotmate.platform.session 与 iotmate.session 分离平台和在线会话。
+- 后台资料导入停止在 IoTMate Portal 内解压或解析文档。Portal 保存固定源文件和审核元数据，并通过 SonnetDB Copilot DocumentParsing/RAG 摄取和检索。
+- 新增 SonnetDBUrl、SonnetDbToken 和 SonnetDbDocsRoot 配置及 SonnetDB 文档网关。
+
 ### Added
 
 - 建立 IoTMate .NET 10 solution、Contracts、Core、AtomUI Client 和 Minimal API Portal 初始切片。

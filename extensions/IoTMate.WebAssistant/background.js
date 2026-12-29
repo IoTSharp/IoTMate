@@ -1,7 +1,7 @@
 // Service Worker - 后台处理
 importScripts("iotmate-config.js");
 
-const TIBO_ORIGIN = globalThis.TiboExtensionConfig.origin.replace(/\/+$/, "");
+const IOTMATE_ORIGIN = globalThis.IoTMateExtensionConfig.origin.replace(/\/+$/, "");
 
 const t = (key, substitutions) => chrome.i18n.getMessage(key, substitutions) || "";
 const LEGACY_PROVIDER_IDS = ["deepseek", "openai", "gemini", "anthropic", "aitdee", "doubao", "ollama", "dockerai", "foundrylocal", "koboldcpp", "giteeai", "githubcopilot"];
@@ -161,8 +161,8 @@ async function performJsonFetch(url, options = {}) {
       method: options.method || "GET",
       headers: options.headers || {},
       body: options.body,
-      credentials: options.credentials || (url.startsWith(TIBO_ORIGIN) ? "include" : "omit"),
-      cache: options.cache || (url.startsWith(TIBO_ORIGIN) ? "no-store" : "default"),
+      credentials: options.credentials || (url.startsWith(IOTMATE_ORIGIN) ? "include" : "omit"),
+      cache: options.cache || (url.startsWith(IOTMATE_ORIGIN) ? "no-store" : "default"),
       signal: controller.signal,
     });
     const data = await response.json().catch(() => ({}));
@@ -244,10 +244,10 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     return true;
   }
 
-  if (message?.type === "tibo-auth-status") {
-    performJsonFetch(`${TIBO_ORIGIN}/api/sonnet/user/profile`, {
+  if (message?.type === "iotmate-auth-status") {
+    performJsonFetch(`${IOTMATE_ORIGIN}/api/sonnet/user/profile`, {
       method: "GET",
-      headers: { Accept: "application/json", "X-Tibo-Request": "1" },
+      headers: { Accept: "application/json", "X-IoTMate-Request": "1" },
       credentials: "include",
       cache: "no-store",
     })
@@ -265,8 +265,8 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     return true;
   }
 
-  if (message?.type === "open-tibo-login") {
-    chrome.tabs.create({ url: `${TIBO_ORIGIN}${globalThis.TiboExtensionConfig.loginPath}` })
+  if (message?.type === "open-iotmate-login") {
+    chrome.tabs.create({ url: `${IOTMATE_ORIGIN}${globalThis.IoTMateExtensionConfig.loginPath}` })
       .then((tab) => sendResponse({ ok: true, tabId: tab?.id }))
       .catch((err) => sendResponse({ ok: false, error: err.message || t("commonUnknownError") }));
     return true;

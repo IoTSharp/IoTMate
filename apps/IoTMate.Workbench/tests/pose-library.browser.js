@@ -1,7 +1,7 @@
 async (page) => {
   page.setDefaultTimeout(12000);
   const origin = await page.evaluate(() => location.origin);
-  const login = await page.request.post(`${origin}/api/sonnet/auth/login`, { headers: { 'X-Tibo-Request': '1' }, data: { email: 'owner@example.test', password: 'local-test-password' } });
+  const login = await page.request.post(`${origin}/api/sonnet/auth/login`, { headers: { 'X-IoTMate-Request': '1' }, data: { email: 'owner@example.test', password: 'local-test-password' } });
   if (!login.ok()) throw new Error('Fixture browser login failed.');
   await page.goto(`${origin}/workbench`);
   await page.setViewportSize({ width: 1440, height: 1050 });

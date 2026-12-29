@@ -6,8 +6,8 @@ using System.Text.Json;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Tibo.Api.Data;
-using Tibo.Api.Services;
+using IoTMate.OnlineApi.Data;
+using IoTMate.OnlineApi.Services;
 
 if (args.Contains("--health-check"))
 {
@@ -17,8 +17,8 @@ if (args.Contains("--health-check"))
 }
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.Configure<Sub2ApiOptions>(builder.Configuration.GetSection("Sub2Api"));
-builder.Services.Configure<TiboDatabaseOptions>(builder.Configuration.GetSection("TiboDatabase"));
-builder.Services.Configure<TiboGenerationOptions>(builder.Configuration.GetSection("TiboGeneration"));
+builder.Services.Configure<IoTMateDatabaseOptions>(builder.Configuration.GetSection("IoTMateDatabase"));
+builder.Services.Configure<IoTMateGenerationOptions>(builder.Configuration.GetSection("IoTMateGeneration"));
 builder.Services.AddHttpContextAccessor();
 
 var keyPath = builder.Configuration["DataProtection:KeyPath"];
@@ -38,12 +38,12 @@ if (builder.Configuration["PoseImport:Directory"] is { Length: > 0 } importDirec
 {
     using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(20));
     Console.CancelKeyPress += (_, e) => { e.Cancel = true; timeout.Cancel(); };
-    await using var importDb = new TiboDbContext(new DbContextOptionsBuilder<TiboDbContext>().UseSonnetDB(sonnetConnection).Options);
+    await using var importDb = new IoTMateDbContext(new DbContextOptionsBuilder<IoTMateDbContext>().UseSonnetDB(sonnetConnection).Options);
     if (builder.Configuration.GetValue<bool>("PoseImport:InspectOnly")) await PoseGalleryImport.InspectAsync(importDb, timeout.Token);
     else await PoseGalleryImport.RunAsync(importDb, importDirectory, builder.Configuration.GetValue<bool>("PoseImport:VerifyOnly"), timeout.Token);
     return;
 }
-builder.Services.AddDbContext<TiboDbContext>(options => options.UseSonnetDB(sonnetConnection));
+builder.Services.AddDbContext<IoTMateDbContext>(options => options.UseSonnetDB(sonnetConnection));
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
@@ -56,7 +56,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
         options.Password.RequireDigit = false;
         options.Lockout.MaxFailedAccessAttempts = 8;
     })
-    .AddEntityFrameworkStores<TiboDbContext>()
+    .AddEntityFrameworkStores<IoTMateDbContext>()
     .AddDefaultTokenProviders();
 builder.Services.AddAuthorization();
 builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>(options =>
@@ -68,7 +68,7 @@ builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
-    options.Cookie.Name = "tibo.session";
+    options.Cookie.Name = "iotmate.session";
     options.Cookie.HttpOnly = true;
     options.Cookie.SameSite = builder.Environment.IsDevelopment() ? SameSiteMode.Lax : SameSiteMode.None;
     options.Cookie.SecurePolicy = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
@@ -109,7 +109,7 @@ app.UseForwardedHeaders();
 app.Use(async (context, next) =>
 {
     if (!HttpMethods.IsGet(context.Request.Method) && !HttpMethods.IsHead(context.Request.Method) &&
-        context.Request.Headers["X-Tibo-Request"] != "1")
+        context.Request.Headers["X-IoTMate-Request"] != "1")
     {
         context.Response.StatusCode = 403;
         await context.Response.WriteAsJsonAsync(new { message = "请求缺少 IoTMate 来源标识。" });
@@ -137,7 +137,7 @@ app.UseAuthorization();
 app.Use(async (ctx, next) =>
 {
     if (ctx.User.Identity?.IsAuthenticated == true &&
-        (ctx.Request.Path.StartsWithSegments("/api/tibo") || ctx.Request.Path.StartsWithSegments("/v1")))
+        (ctx.Request.Path.StartsWithSegments("/api/iotmate") || ctx.Request.Path.StartsWithSegments("/v1")))
     {
         var platform = ctx.RequestServices.GetRequiredService<IoTMatePlatform>();
         if (platform.Enabled && !await platform.CanAccessAsync(ctx, ctx.RequestAborted))
@@ -152,8 +152,8 @@ app.Use(async (ctx, next) =>
 
 await DatabaseBootstrapper.EnsureReadyAsync(app.Services, sonnetConnection, app.Lifetime.ApplicationStopping);
 
-app.MapGet("/health", () => Results.Ok(new { status = "ok", service = "tibo-api" }));
-app.MapGet("/healthz", () => Results.Ok(new { status = "ok", service = "tibo-api" }));
+app.MapGet("/health", () => Results.Ok(new { status = "ok", service = "iotmate-api" }));
+app.MapGet("/healthz", () => Results.Ok(new { status = "ok", service = "iotmate-api" }));
 
 var auth = app.MapGroup("/api/sonnet/auth");
 auth.MapPost("/login", async (LoginRequest request, Sub2ApiSessionService service, HttpContext context, CancellationToken ct) =>
@@ -210,8 +210,8 @@ app.MapGet("/api/sonnet/user/profile", async (UserManager<ApplicationUser> users
 app.MapGet("/api/sonnet/settings/public", async (Sub2ApiProxy proxy, CancellationToken ct) =>
     await proxy.ForwardPublicAsync("settings/public", HttpMethod.Get, new { }, ct));
 
-var tibo = app.MapGroup("/api/tibo").RequireAuthorization();
-tibo.MapGet("/conversations", async (TiboDbContext db, ClaimsPrincipal principal, CancellationToken ct) =>
+var iotmate = app.MapGroup("/api/iotmate").RequireAuthorization();
+iotmate.MapGet("/conversations", async (IoTMateDbContext db, ClaimsPrincipal principal, CancellationToken ct) =>
 {
     var userId = principal.GetUserId();
     var items = await db.Conversations.AsNoTracking()
@@ -222,14 +222,14 @@ tibo.MapGet("/conversations", async (TiboDbContext db, ClaimsPrincipal principal
         .ToListAsync(ct);
     return Results.Ok(items);
 });
-tibo.MapPost("/conversations", async (TiboDbContext db, ClaimsPrincipal principal, CancellationToken ct) =>
+iotmate.MapPost("/conversations", async (IoTMateDbContext db, ClaimsPrincipal principal, CancellationToken ct) =>
 {
     var conversation = new Conversation { UserId = principal.GetUserId(), Title = "新会话" };
     db.Conversations.Add(conversation);
     await db.SaveChangesAsync(ct);
-    return Results.Created($"/api/tibo/conversations/{conversation.Id}", new ConversationSummary(conversation.Id, conversation.Title, conversation.CreatedAt, conversation.UpdatedAt));
+    return Results.Created($"/api/iotmate/conversations/{conversation.Id}", new ConversationSummary(conversation.Id, conversation.Title, conversation.CreatedAt, conversation.UpdatedAt));
 });
-tibo.MapPatch("/conversations/{id:guid}", async (Guid id, UpdateConversationRequest request, TiboDbContext db, ClaimsPrincipal principal, CancellationToken ct) =>
+iotmate.MapPatch("/conversations/{id:guid}", async (Guid id, UpdateConversationRequest request, IoTMateDbContext db, ClaimsPrincipal principal, CancellationToken ct) =>
 {
     var title = request.Title?.Trim();
     if (string.IsNullOrWhiteSpace(title)) return Results.BadRequest(new { message = "会话名称不能为空。" });
@@ -240,7 +240,7 @@ tibo.MapPatch("/conversations/{id:guid}", async (Guid id, UpdateConversationRequ
     await db.SaveChangesAsync(ct);
     return Results.Ok(new ConversationSummary(conversation.Id, conversation.Title, conversation.CreatedAt, conversation.UpdatedAt));
 });
-tibo.MapGet("/conversations/{id:guid}", async (Guid id, TiboDbContext db, ClaimsPrincipal principal, CancellationToken ct) =>
+iotmate.MapGet("/conversations/{id:guid}", async (Guid id, IoTMateDbContext db, ClaimsPrincipal principal, CancellationToken ct) =>
 {
     var userId = principal.GetUserId();
     var conversation = await db.Conversations.AsNoTracking()
@@ -248,7 +248,7 @@ tibo.MapGet("/conversations/{id:guid}", async (Guid id, TiboDbContext db, Claims
         .SingleOrDefaultAsync(item => item.Id == id && item.UserId == userId, ct);
     return conversation is null ? Results.NotFound() : Results.Ok(ConversationDto.From(conversation));
 });
-tibo.MapDelete("/conversations/{id:guid}", async (Guid id, TiboDbContext db, ClaimsPrincipal principal, CancellationToken ct) =>
+iotmate.MapDelete("/conversations/{id:guid}", async (Guid id, IoTMateDbContext db, ClaimsPrincipal principal, CancellationToken ct) =>
 {
     var conversation = await db.Conversations.SingleOrDefaultAsync(item => item.Id == id && item.UserId == principal.GetUserId(), ct);
     if (conversation is null) return Results.NotFound();
@@ -256,7 +256,7 @@ tibo.MapDelete("/conversations/{id:guid}", async (Guid id, TiboDbContext db, Cla
     await db.SaveChangesAsync(ct);
     return Results.NoContent();
 });
-tibo.MapGet("/prompt-library", async (HttpRequest request, TiboDbContext db, CancellationToken ct) =>
+iotmate.MapGet("/prompt-library", async (HttpRequest request, IoTMateDbContext db, CancellationToken ct) =>
 {
     var kind = request.Query["kind"].ToString().Trim().ToLowerInvariant();
     if (kind is not ("writing" or "image")) return Results.BadRequest(new { message = "提示词库类型无效。" });
@@ -287,7 +287,7 @@ tibo.MapGet("/prompt-library", async (HttpRequest request, TiboDbContext db, Can
         .ToListAsync(ct);
     return Results.Ok(new PromptLibraryPageDto(items, total, page, pageSize, pages, categories));
 });
-tibo.MapGet("/pose-library", async (TiboDbContext db, CancellationToken ct) => Results.Ok(new
+iotmate.MapGet("/pose-library", async (IoTMateDbContext db, CancellationToken ct) => Results.Ok(new
 {
     referenceInput = "selected-image-model",
     items = (await PoseLibrary.ListAsync(db, ct)).Select(item => new PoseLibraryItemDto(
@@ -296,18 +296,18 @@ tibo.MapGet("/pose-library", async (TiboDbContext db, CancellationToken ct) => R
         item.Category,
         item.Description,
         item.Prompt,
-        item.PreviewUrl ?? $"/api/tibo/poses/{item.Id}/reference",
+        item.PreviewUrl ?? $"/api/iotmate/poses/{item.Id}/reference",
         item.GroupId, item.Angle, item.Series, item.SourceUrl, item.OriginalUrl)),
 }));
-tibo.MapGet("/catalog", () => Results.Ok(StudioCatalog.Snapshot()));
-tibo.MapGet("/poses/{id}/reference", (string id) =>
+iotmate.MapGet("/catalog", () => Results.Ok(StudioCatalog.Snapshot()));
+iotmate.MapGet("/poses/{id}/reference", (string id) =>
 {
     var pose = PoseLibrary.Find(id);
     if (pose is null) return Results.NotFound();
     var path = PoseLibrary.ReferencePath(pose);
     return File.Exists(path) ? Results.File(path, "image/png", enableRangeProcessing: true) : Results.NotFound();
 });
-tibo.MapPost("/conversations/{id:guid}/generate", async (HttpContext context, Guid id, GenerateRequest request, TiboDbContext db, Sub2ApiSessionService sessions, Sub2ApiClient client, Microsoft.Extensions.Options.IOptions<TiboGenerationOptions> generationOptions, ClaimsPrincipal principal, CancellationToken ct) =>
+iotmate.MapPost("/conversations/{id:guid}/generate", async (HttpContext context, Guid id, GenerateRequest request, IoTMateDbContext db, Sub2ApiSessionService sessions, Sub2ApiClient client, Microsoft.Extensions.Options.IOptions<IoTMateGenerationOptions> generationOptions, ClaimsPrincipal principal, CancellationToken ct) =>
 {
     var plan = await context.RequestServices.GetRequiredService<IoTMatePlatform>().PrepareAsync(context, request, ct);
     if (plan != null) context.Response.Headers["X-IoTMate-References"] = plan.References.ToString();
@@ -319,7 +319,7 @@ tibo.MapPost("/conversations/{id:guid}/generate", async (HttpContext context, Gu
     }
     return await GenerationEndpoints.GenerateAsync(id, request, db, sessions, client, generationOptions, principal.GetUserId(), ct, plan);
 });
-tibo.MapGet("/images/{id:guid}", async (Guid id, TiboDbContext db, ClaimsPrincipal principal, CancellationToken ct) =>
+iotmate.MapGet("/images/{id:guid}", async (Guid id, IoTMateDbContext db, ClaimsPrincipal principal, CancellationToken ct) =>
 {
     var asset = await db.ImageAssets.AsNoTracking().SingleOrDefaultAsync(item => item.Id == id && item.UserId == principal.GetUserId(), ct);
     return asset is null ? Results.NotFound() : Results.File(asset.Data, asset.ContentType, enableRangeProcessing: true);

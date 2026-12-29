@@ -8,8 +8,8 @@ const GITHUBCOPILOT_FALLBACK_MODELS = [
   "microsoft/phi-4",
 ];
 
-const TIBO_PROVIDER_ID = "tibo";
-const TIBO_DEFAULT_MODEL = globalThis.TiboExtensionConfig?.defaultModel || "gpt-6.1-sol";
+const IOTMATE_PROVIDER_ID = "iotmate";
+const IOTMATE_DEFAULT_MODEL = globalThis.IoTMateExtensionConfig?.defaultModel || "gpt-6.1-sol";
 
 function initSidepanelPage() {
   const { t } = window.AppI18n;
@@ -32,11 +32,11 @@ function initSidepanelPage() {
   const providerPill = document.getElementById("sidepanel-provider-pill");
   const providerModePill = document.getElementById("sidepanel-provider-mode-pill");
   const modelPill = document.getElementById("sidepanel-model-pill");
-  const tiboAuthCard = document.getElementById("tibo-auth-card");
-  const tiboAuthTitle = document.getElementById("tibo-auth-title");
-  const tiboAuthMessage = document.getElementById("tibo-auth-message");
-  const tiboLoginBtn = document.getElementById("tibo-login-btn");
-  const tiboRecheckBtn = document.getElementById("tibo-recheck-btn");
+  const iotmateAuthCard = document.getElementById("iotmate-auth-card");
+  const iotmateAuthTitle = document.getElementById("iotmate-auth-title");
+  const iotmateAuthMessage = document.getElementById("iotmate-auth-message");
+  const iotmateLoginBtn = document.getElementById("iotmate-login-btn");
+  const iotmateRecheckBtn = document.getElementById("iotmate-recheck-btn");
   const LOCAL_PROVIDER_IDS = new Set(["ollama", "dockerai", "foundrylocal", "koboldcpp"]);
   const PROVIDER_MODEL_STORAGE_KEYS = {
     deepseek: "deepseek_model",
@@ -53,7 +53,7 @@ function initSidepanelPage() {
   };
   const SIDEPANEL_UI_STATE_KEY = "sidepanel_ui_state";
   let headerStatusRequestId = 0;
-  let tiboAuthenticated = false;
+  let iotmateAuthenticated = false;
 
   // 对话历史（包含 system + 页面上下文 + 所有对话）
   let conversationHistory = [];
@@ -66,24 +66,24 @@ function initSidepanelPage() {
   restoreSidepanelUiState();
 
   loadSidepanelSettings(providerSelect, summaryStyleQuickSelect, updateHeaderStatus);
-  void refreshTiboAuth();
+  void refreshIoTMateAuth();
 
   providerSelect.addEventListener("change", async () => {
     await persistSettings({ provider: providerSelect.value });
-    if (providerSelect.value === TIBO_PROVIDER_ID) {
-      await refreshTiboAuth();
+    if (providerSelect.value === IOTMATE_PROVIDER_ID) {
+      await refreshIoTMateAuth();
     }
     updateHeaderStatus();
   });
 
-  tiboLoginBtn?.addEventListener("click", async () => {
-    const result = await sendMessageWithRetry({ type: "open-tibo-login" });
+  iotmateLoginBtn?.addEventListener("click", async () => {
+    const result = await sendMessageWithRetry({ type: "open-iotmate-login" });
     if (!result?.ok) {
-      tiboAuthMessage.textContent = result?.error || "无法打开 IoTMate 登录页。";
+      iotmateAuthMessage.textContent = result?.error || "无法打开 IoTMate 登录页。";
     }
   });
 
-  tiboRecheckBtn?.addEventListener("click", () => { void refreshTiboAuth(); });
+  iotmateRecheckBtn?.addEventListener("click", () => { void refreshIoTMateAuth(); });
 
   summaryStyleQuickSelect?.addEventListener("change", async () => {
     await persistSettings({ summary_style: summaryStyleQuickSelect.value || "standard" });
@@ -161,8 +161,8 @@ function initSidepanelPage() {
   }
 
   async function getConfiguredModelName(provider) {
-    if (provider === TIBO_PROVIDER_ID) {
-      return { name: TIBO_DEFAULT_MODEL, available: tiboAuthenticated };
+    if (provider === IOTMATE_PROVIDER_ID) {
+      return { name: IOTMATE_DEFAULT_MODEL, available: iotmateAuthenticated };
     }
 
     const storageKey = PROVIDER_MODEL_STORAGE_KEYS[provider];
@@ -205,30 +205,30 @@ function initSidepanelPage() {
     modelPill.className = `sidepanel-status-pill model ${modelInfo.available ? "available" : "unavailable"}`;
   }
 
-  async function refreshTiboAuth() {
-    if (!tiboAuthCard || !tiboAuthMessage) return false;
+  async function refreshIoTMateAuth() {
+    if (!iotmateAuthCard || !iotmateAuthMessage) return false;
 
-    tiboAuthCard.classList.remove("is-signed-in");
-    tiboAuthTitle.textContent = "正在检查 IoTMate 登录状态";
-    tiboAuthMessage.textContent = "正在确认当前浏览器是否已有 IoTMate 登录会话。";
+    iotmateAuthCard.classList.remove("is-signed-in");
+    iotmateAuthTitle.textContent = "正在检查 IoTMate 登录状态";
+    iotmateAuthMessage.textContent = "正在确认当前浏览器是否已有 IoTMate 登录会话。";
 
-    const result = await sendMessageWithRetry({ type: "tibo-auth-status" });
-    tiboAuthenticated = Boolean(result?.authenticated);
-    if (tiboAuthenticated) {
+    const result = await sendMessageWithRetry({ type: "iotmate-auth-status" });
+    iotmateAuthenticated = Boolean(result?.authenticated);
+    if (iotmateAuthenticated) {
       const username = result.user?.username || result.user?.email || "当前账户";
-      tiboAuthCard.classList.add("is-signed-in");
-      tiboAuthTitle.textContent = "IoTMate 已连接";
-      tiboAuthMessage.textContent = `${username} 已登录，默认使用 IoTMate 模型。`;
-      tiboLoginBtn?.classList.add("hidden");
-      tiboRecheckBtn?.classList.add("hidden");
+      iotmateAuthCard.classList.add("is-signed-in");
+      iotmateAuthTitle.textContent = "IoTMate 已连接";
+      iotmateAuthMessage.textContent = `${username} 已登录，默认使用 IoTMate 模型。`;
+      iotmateLoginBtn?.classList.add("hidden");
+      iotmateRecheckBtn?.classList.add("hidden");
       updateHeaderStatus();
       return true;
     }
 
-    tiboAuthTitle.textContent = "请先登录 IoTMate";
-    tiboAuthMessage.textContent = "登录或注册后，扩展会直接使用 IoTMate。其他在线模型和本地模型仍可作为备选。";
-    tiboLoginBtn?.classList.remove("hidden");
-    tiboRecheckBtn?.classList.remove("hidden");
+    iotmateAuthTitle.textContent = "请先登录 IoTMate";
+    iotmateAuthMessage.textContent = "登录或注册后，扩展会直接使用 IoTMate。其他在线模型和本地模型仍可作为备选。";
+    iotmateLoginBtn?.classList.remove("hidden");
+    iotmateRecheckBtn?.classList.remove("hidden");
     updateHeaderStatus();
     return false;
   }
@@ -328,7 +328,7 @@ function initSidepanelPage() {
     summaryTimer.textContent = "";
 
     try {
-      if (providerSelect.value === TIBO_PROVIDER_ID && !(await refreshTiboAuth())) {
+      if (providerSelect.value === IOTMATE_PROVIDER_ID && !(await refreshIoTMateAuth())) {
         throw new Error("请先登录或注册 IoTMate，再使用默认模型。");
       }
 
@@ -405,7 +405,7 @@ function initSidepanelPage() {
       summarizeBtn.disabled = true;
       summaryTimer.textContent = "";
       try {
-        if (providerSelect.value === TIBO_PROVIDER_ID && !(await refreshTiboAuth())) {
+        if (providerSelect.value === IOTMATE_PROVIDER_ID && !(await refreshIoTMateAuth())) {
           throw new Error("请先登录或注册 IoTMate，再使用默认模型。");
         }
 
@@ -604,7 +604,7 @@ function extractPageContent() {
 async function callAI(provider, content, pageTitle, pageUrl) {
   const { t } = window.AppI18n;
   const config = await getAPIConfig(provider);
-  if (provider !== TIBO_PROVIDER_ID && !isLocalProvider(provider) && !config.apiKey) {
+  if (provider !== IOTMATE_PROVIDER_ID && !isLocalProvider(provider) && !config.apiKey) {
     throw new Error(t("sidepanelApiKeyMissing", getProviderLabel(provider)));
   }
   const summaryStyle = await getSummaryStyle();
@@ -626,7 +626,7 @@ async function callAI(provider, content, pageTitle, pageUrl) {
  */
 async function callChatAI(provider, messages) {
   const config = await getAPIConfig(provider);
-  if (provider !== TIBO_PROVIDER_ID && !isLocalProvider(provider) && !config.apiKey) {
+  if (provider !== IOTMATE_PROVIDER_ID && !isLocalProvider(provider) && !config.apiKey) {
     throw new Error(t("sidepanelApiKeyMissing", getProviderLabel(provider)));
   }
   return await executeProviderRequest(provider, config, messages, 0.5, "sidepanelNoReplyResult");
@@ -731,18 +731,18 @@ function isGitHubCopilotRetryableModelError(response) {
 }
 
 function buildProviderRequest(provider, config, messages, temperature) {
-  if (provider === TIBO_PROVIDER_ID) {
-    const baseUrl = (config.url || globalThis.TiboExtensionConfig?.origin || "https://iotmate.net").replace(/\/+$/, "");
+  if (provider === IOTMATE_PROVIDER_ID) {
+    const baseUrl = (config.url || globalThis.IoTMateExtensionConfig?.origin || "https://iotmate.net").replace(/\/+$/, "");
     return {
       apiUrl: `${baseUrl}/api/online/chat/completions`,
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
-        "X-Tibo-Request": "1",
+        "X-IoTMate-Request": "1",
       },
       credentials: "include",
       body: JSON.stringify({
-        model: config.model || TIBO_DEFAULT_MODEL,
+        model: config.model || IOTMATE_DEFAULT_MODEL,
         messages,
         max_tokens: 2000,
         temperature,
@@ -1034,8 +1034,8 @@ function getProviderLabel(provider) {
   const { t } = window.AppI18n;
 
   switch (provider) {
-    case TIBO_PROVIDER_ID:
-      return t("providerTibo") || "IoTMate";
+    case IOTMATE_PROVIDER_ID:
+      return t("providerIoTMate") || "IoTMate";
     case "deepseek":
       return t("providerDeepSeek");
     case "openai":
@@ -1066,10 +1066,10 @@ function getProviderLabel(provider) {
 }
 
 function getAPIConfig(provider) {
-  if (provider === TIBO_PROVIDER_ID) {
-    return readSettings(["tibo_model"]).then((data) => ({
-      url: globalThis.TiboExtensionConfig?.origin || "https://iotmate.net",
-      model: data.tibo_model || TIBO_DEFAULT_MODEL,
+  if (provider === IOTMATE_PROVIDER_ID) {
+    return readSettings(["iotmate_model"]).then((data) => ({
+      url: globalThis.IoTMateExtensionConfig?.origin || "https://iotmate.net",
+      model: data.iotmate_model || IOTMATE_DEFAULT_MODEL,
     }));
   }
 
@@ -1145,7 +1145,7 @@ function getAPIConfig(provider) {
 
 async function loadSidepanelSettings(providerSelect, summaryStyleQuickSelect, updateHeaderStatus) {
   const data = await readSettings(["provider", "summary_style"]);
-  providerSelect.value = data.provider || TIBO_PROVIDER_ID;
+  providerSelect.value = data.provider || IOTMATE_PROVIDER_ID;
 
   if (summaryStyleQuickSelect) {
     summaryStyleQuickSelect.value = data.summary_style || "standard";

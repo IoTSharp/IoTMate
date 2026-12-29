@@ -1,4 +1,4 @@
-namespace Tibo.Api.Services;
+namespace IoTMate.OnlineApi.Services;
 
 /// <summary>
 /// Versioned, read-only catalog for the models, agents and capabilities surfaced
@@ -11,16 +11,16 @@ public static class StudioCatalog
 
     public static IReadOnlyList<StudioCatalogItem> Items { get; } =
     [
-        BuiltIn("tibo-chat", "IoTMate 对话", "IoTMate", "文字对话、SSE 流式输出和会话持久化。", ["chat", "streaming", "conversation"], "built_in"),
-        BuiltIn("tibo-image", "IoTMate 图片生成", "IoTMate", "图片生成、编辑、图片资产保存和姿势参考。", ["image_generation", "image_editing", "pose_reference"], "built_in"),
-        BuiltIn("tibo-image-tool", "图片工具调用", "IoTMate Online API", "JSON 对话 API 可调用 generate_image 工具并回写当前会话。", ["tool_calling", "image_generation"], "built_in"),
-        BuiltIn("tibo-translate-text", "文本翻译", "IoTMate Studio", "将翻译模板填入会话，由当前选定的对话模型处理粘贴的文本。", ["translation", "prompt_template"], "built_in"),
-        BuiltIn("tibo-extract-text", "文本结构化提取", "IoTMate Studio", "由当前选定的对话模型根据模板从粘贴文本中提取 JSON 字段与来源句。", ["structured_data", "extraction", "prompt_template"], "built_in"),
-        BuiltIn("tibo-classify-text", "候选分类", "IoTMate Studio", "由当前选定的对话模型根据模板按给定候选分类。", ["classification", "decision", "prompt_template"], "built_in"),
-        BuiltIn("tibo-browser-summary", "浏览器页面摘要", "IoTMate 浏览器助手", "通过 IoTMate 浏览器助手总结和讨论当前页面。", ["browser", "summarization", "page_context"], "built_in"),
-        BuiltIn("tibo-local-workspace", "本地工作区", "IoTMate Client", "在 Windows 桌面客户端读取和写入项目文件，并确认执行受支持的命令。", ["workspace", "file_read", "file_write", "command_execution"], "built_in"),
-        BuiltIn("tibo-prompt-library", "提示词库", "IoTMate", "写作和图片提示词的分类、检索与复用。", ["prompt_library", "search"], "built_in"),
-        BuiltIn("tibo-pose-library", "姿势库", "IoTMate", "图片姿势参考、筛选和会话内使用。", ["image_reference", "pose_library"], "built_in"),
+        BuiltIn("iotmate-chat", "IoTMate 对话", "IoTMate", "文字对话、SSE 流式输出和会话持久化。", ["chat", "streaming", "conversation"], "built_in"),
+        BuiltIn("iotmate-image", "IoTMate 图片生成", "IoTMate", "图片生成、编辑、图片资产保存和姿势参考。", ["image_generation", "image_editing", "pose_reference"], "built_in"),
+        BuiltIn("iotmate-image-tool", "图片工具调用", "IoTMate Online API", "JSON 对话 API 可调用 generate_image 工具并回写当前会话。", ["tool_calling", "image_generation"], "built_in"),
+        BuiltIn("iotmate-translate-text", "文本翻译", "IoTMate Studio", "将翻译模板填入会话，由当前选定的对话模型处理粘贴的文本。", ["translation", "prompt_template"], "built_in"),
+        BuiltIn("iotmate-extract-text", "文本结构化提取", "IoTMate Studio", "由当前选定的对话模型根据模板从粘贴文本中提取 JSON 字段与来源句。", ["structured_data", "extraction", "prompt_template"], "built_in"),
+        BuiltIn("iotmate-classify-text", "候选分类", "IoTMate Studio", "由当前选定的对话模型根据模板按给定候选分类。", ["classification", "decision", "prompt_template"], "built_in"),
+        BuiltIn("iotmate-browser-summary", "浏览器页面摘要", "IoTMate 浏览器助手", "通过 IoTMate 浏览器助手总结和讨论当前页面。", ["browser", "summarization", "page_context"], "built_in"),
+        BuiltIn("iotmate-local-workspace", "本地工作区", "IoTMate Client", "在 Windows 桌面客户端读取和写入项目文件，并确认执行受支持的命令。", ["workspace", "file_read", "file_write", "command_execution"], "built_in"),
+        BuiltIn("iotmate-prompt-library", "提示词库", "IoTMate", "写作和图片提示词的分类、检索与复用。", ["prompt_library", "search"], "built_in"),
+        BuiltIn("iotmate-pose-library", "姿势库", "IoTMate", "图片姿势参考、筛选和会话内使用。", ["image_reference", "pose_library"], "built_in"),
 
         ApiModel("plamo-3-translate-8b", "PLaMo 3 Translate 8B API", "Preferred Networks", "通过 PFN 托管的 API 使用 8B 翻译模型。", ["translation"], "PFN API 条款", "https://ai.watch.impress.co.jp/docs/news/2162782.html"),
         ApiModel("ernie-5.5-flash-preview", "ERNIE 5.5 Flash Preview", "Baidu", "百度千帆提供的预览模型，面向长上下文中文、代码和 Agent 工作流。", ["chat", "coding", "long_context"], "千帆 API 条款", "https://ernie.baidu.com/release/ernie-5-5-flash-preview/", "preview"),
@@ -59,7 +59,7 @@ public static class StudioCatalog
         Online("copilot-fusion", "GitHub Copilot Fusion", "GitHub", "根据任务自动编排单模型、级联或多模型评审的 Copilot 功能。", ["model_routing", "coding", "multi_agent"], "product_available", "GitHub Copilot 条款", "https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models/", "online"),
         Provider("hf-inference-providers", "Hugging Face Inference Providers", "Hugging Face", "通过统一入口访问模型供应商。", ["model_routing", "provider_catalog", "inference"], "published_api", "Hugging Face 条款", "https://huggingface.co/docs/inference-providers"),
         Provider("openrouter", "OpenRouter", "OpenRouter", "统一多供应商模型 API 和路由入口。", ["model_routing", "provider_catalog", "fallback"], "published_api", "OpenRouter 条款", "https://openrouter.ai/docs"),
-        BuiltIn("tibo-provider", "IoTMate 模型网关", "IoTMate", "iotmate.net 的默认在线模型入口，使用账户会话和统一模型目录。", ["chat", "image_generation", "provider"], "built_in"),
+        BuiltIn("iotmate-provider", "IoTMate 模型网关", "IoTMate", "iotmate.net 的默认在线模型入口，使用账户会话和统一模型目录。", ["chat", "image_generation", "provider"], "built_in"),
         Provider("deepseek-provider", "DeepSeek Provider", "DeepSeek", "可在 IoTMate 浏览器助手中配置的 DeepSeek 模型入口。", ["chat", "coding", "provider"], "configured", "DeepSeek API 条款", "https://www.deepseek.com"),
         Provider("openai-provider", "OpenAI Provider", "OpenAI", "可在 IoTMate 浏览器助手中配置的 OpenAI 模型入口。", ["chat", "image_generation", "tool_calling", "provider"], "configured", "OpenAI API 条款", "https://platform.openai.com/docs"),
         Provider("gemini-provider", "Gemini Provider", "Google", "可在 IoTMate 浏览器助手中配置的 Gemini 模型入口。", ["chat", "multimodal", "provider"], "configured", "Gemini API 条款", "https://ai.google.dev"),

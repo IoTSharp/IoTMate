@@ -11,7 +11,7 @@
 | `/`、`/download/`、`/docs/`、`/extension/`、`/about/` | ASP.NET Core Minimal API 提供静态页面、本地插画和原生浏览器脚本。`/extension/` 是 IoTMate 浏览器助手说明页 |
 | `/health`、`/api/version`、`/api/product` | IoTMate Portal |
 | `/workbench`、`/login`、`/register`、`/reset-password`、嵌入入口 | 独立构建的原在线工作台，由 Caddy 同源托管 |
-| `/api/sonnet/*`、`/api/tibo/*` | 现有会话服务与创作 API |
+| `/api/sonnet/*`、`/api/iotmate/*` | IoTMate Online 会话服务与创作 API |
 | `GET /api/online/models` | 工作台的会话模型列表 |
 | `POST /api/online/chat/completions` | IoTMate 浏览器助手会话对话，需来源标头 |
 | `/v1`、`/v1/*` | 原模型网关，保留密钥认证、流式响应和计费 |

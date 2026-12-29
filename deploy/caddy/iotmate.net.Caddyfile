@@ -38,14 +38,14 @@ iotmate.net {
     @extension {
         method POST
         path /api/online/chat/completions
-        header X-Tibo-Request 1
+        header X-IoTMate-Request 1
     }
     handle @extension {
         rewrite * /v1/chat/completions
         reverse_proxy 127.0.0.1:18089
     }
 
-    @online path /api/sonnet/* /api/tibo/*
+    @online path /api/sonnet/* /api/iotmate/*
     handle @online {
         reverse_proxy 127.0.0.1:18089
     }

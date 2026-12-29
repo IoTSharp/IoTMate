@@ -1,13 +1,13 @@
 using System.Net;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
-using Tibo.Api.Data;
+using IoTMate.OnlineApi.Data;
 
-namespace Tibo.Api.Services;
+namespace IoTMate.OnlineApi.Services;
 
-public sealed class Sub2ApiProxy(Sub2ApiClient client, Sub2ApiSessionService sessions, UserManager<ApplicationUser> users, IOptions<TiboDatabaseOptions> options)
+public sealed class Sub2ApiProxy(Sub2ApiClient client, Sub2ApiSessionService sessions, UserManager<ApplicationUser> users, IOptions<IoTMateDatabaseOptions> options)
 {
-    private readonly TiboDatabaseOptions _options = options.Value;
+    private readonly IoTMateDatabaseOptions _options = options.Value;
 
     public async Task<IResult> ForwardPublicAsync(string path, HttpMethod method, object body, CancellationToken ct)
     {

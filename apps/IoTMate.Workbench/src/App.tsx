@@ -164,8 +164,8 @@ function App() {
       setAccountTab(null);
       setUser(null);
     };
-    window.addEventListener("tibo:session", handleSession);
-    return () => window.removeEventListener("tibo:session", handleSession);
+    window.addEventListener("iotmate:session", handleSession);
+    return () => window.removeEventListener("iotmate:session", handleSession);
   }, [clientMode, embedded, launchContext, reset]);
 
   useEffect(() => {
@@ -178,7 +178,7 @@ function App() {
     setUser(profile);
     if (window.location.pathname !== "/workbench") window.history.replaceState({}, "", "/workbench");
   };
-  return <div className={"tibo-site " + (embedded ? "is-embedded " : "") + (clientMode ? "is-client" : "")}>
+  return <div className={"iotmate-site " + (embedded ? "is-embedded " : "") + (clientMode ? "is-client" : "")}>
     {clientMode && !user && <NativeWindowChrome />}
     {reset
       ? <AccountPanel open onClose={home} user={user} onUser={setUser} />

@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Identity;
-using Tibo.Api.Data;
+using IoTMate.OnlineApi.Data;
 
-namespace Tibo.Api.Services;
+namespace IoTMate.OnlineApi.Services;
 
 public sealed record PlatformIdentity(long Subject, string Email);
 public sealed record PlatformContext(string Domain, string Instructions, string Evidence, int References)

@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Options;
 
-namespace Tibo.Api.Services;
+namespace IoTMate.OnlineApi.Services;
 
 public sealed class Sub2ApiOptions
 {
@@ -12,12 +12,12 @@ public sealed class Sub2ApiOptions
     public long? GatewayGroupId { get; set; }
 }
 
-public sealed class TiboDatabaseOptions
+public sealed class IoTMateDatabaseOptions
 {
     public int MaxImageBytes { get; set; } = 25 * 1024 * 1024;
 }
 
-public sealed class TiboGenerationOptions
+public sealed class IoTMateGenerationOptions
 {
     public string DefaultImageModel { get; set; } = "gpt-image-2";
     public string TitleModel { get; set; } = "gpt-6.1-sol";

@@ -12,14 +12,14 @@ internal sealed class OnlineBridge(IHttpClientFactory clients, IConfiguration co
         if (!Uri.TryCreate(config["Platform:OnlineUrl"], UriKind.Absolute, out var origin) ||
             origin.Scheme is not ("http" or "https") || origin.UserInfo.Length != 0)
             throw new PlatformException("未配置在线会话服务。", 503);
-        if (!ctx.Request.Cookies.ContainsKey("tibo.session"))
+        if (!ctx.Request.Cookies.ContainsKey("iotmate.session"))
             throw new PlatformException("请先登录在线账户。", 401);
         using var request = new HttpRequestMessage(body == null ? HttpMethod.Get : HttpMethod.Post, new Uri(origin, path))
             { Content = body };
-        var cookies = ctx.Request.Cookies.Where(x => x.Key == "tibo.session" ||
-            x.Key.StartsWith("tibo.sessionC", StringComparison.Ordinal) && x.Key[13..].All(char.IsAsciiDigit));
+        var cookies = ctx.Request.Cookies.Where(x => x.Key == "iotmate.session" ||
+            x.Key.StartsWith("iotmate.sessionC", StringComparison.Ordinal) && x.Key[15..].All(char.IsAsciiDigit));
         request.Headers.Add("Cookie", string.Join("; ", cookies.Select(x => x.Key + "=" + Uri.EscapeDataString(x.Value))));
-        request.Headers.Add("X-Tibo-Request", "1");
+        request.Headers.Add("X-IoTMate-Request", "1");
         using var client = clients.CreateClient("online");
         var response = await client.SendAsync(request, ct);
         if (response.IsSuccessStatusCode) return response;

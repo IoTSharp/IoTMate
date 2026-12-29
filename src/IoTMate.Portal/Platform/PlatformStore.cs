@@ -162,4 +162,36 @@ internal sealed class PlatformStore
             Commit(Current with { Entries = next });
         }
     }
+
+    internal Entry SaveAttachment(Entry entry, byte[] data)
+    {
+        if (data.Length is 0 or > 3 * 1024 * 1024)
+            throw new PlatformException("附件不能为空且不得超过 3 MiB。");
+        string extension = Path.GetExtension(entry.Filename ?? string.Empty);
+        if (extension.Length > 12 || extension.Any(char.IsControl))
+            extension = ".bin";
+        string relative = Path.Combine("knowledge", entry.Id, entry.Version.ToString(), "source" + extension);
+        string full = Path.Combine(Root, relative);
+        Directory.CreateDirectory(Path.GetDirectoryName(full)!);
+        string temporary = full + "." + Guid.NewGuid().ToString("N");
+        try
+        {
+            File.WriteAllBytes(temporary, data);
+            File.Move(temporary, full, overwrite: true);
+        }
+        finally { File.Delete(temporary); }
+        return entry with { AttachmentPath = relative.Replace(Path.DirectorySeparatorChar, '/') };
+    }
+
+    internal byte[]? ReadAttachment(Entry entry)
+    {
+        if (string.IsNullOrWhiteSpace(entry.AttachmentPath))
+            return null;
+        string relative = entry.AttachmentPath.Replace('/', Path.DirectorySeparatorChar);
+        string full = Path.GetFullPath(Path.Combine(Root, relative));
+        string root = Path.GetFullPath(Root) + Path.DirectorySeparatorChar;
+        if (!full.StartsWith(root, StringComparison.OrdinalIgnoreCase) || !File.Exists(full))
+            return null;
+        return File.ReadAllBytes(full);
+    }
 }

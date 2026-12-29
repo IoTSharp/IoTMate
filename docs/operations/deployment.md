@@ -6,7 +6,7 @@
 
 1. 从 IoTMate 根目录执行 `docker build -f deploy/docker/Dockerfile -t iotmate-portal:0.2.0-dev .`。本地运行候选镜像，检查首页、文档、下载、IoTMate 浏览器助手、关于、Logo、插画、健康和未知路径 404。核对镜像架构、归档 SHA-256 和 Compose。
 2. 在 IoTMate 根目录的 `apps/IoTMate.Workbench` 设置以 `iotmate-online-` 开头的 `IOTMATE_RELEASE`，检查类型、账号测试，再运行 Vite 构建。构建会跳过工作台的旧 public 目录。仅打包本次 index.html 实际引用的 JS/CSS、build-info.json、public/themes 下的 SVG 和 `extensions/IoTMate.WebAssistant` 生成的新版 ZIP。使用新的输出目录。不得上传旧桌面包、私有源码、依赖目录或环境文件。
-3. IoTMate 浏览器助手 ZIP 的根目录含 manifest.json、_locales、icons、background.js、i18n.js、options 与 popup 及 sidepanel 的 HTML 和 JS、styles.css、tibo-config.js、weixin-qr.svg、weixin.png 和 LICENSE。版本与下载链接必须一致。修改浏览器助手版本时同步静态页和 Caddy 路径。
+3. IoTMate 浏览器助手 ZIP 的根目录含 manifest.json、_locales、icons、background.js、i18n.js、options 与 popup 及 sidepanel 的 HTML 和 JS、styles.css、iotmate-config.js、weixin-qr.svg、weixin.png 和 LICENSE。版本与下载链接必须一致。修改浏览器助手版本时同步静态页和 Caddy 路径。
 
 ## 生产路由
 
@@ -28,5 +28,6 @@ Portal 的平台管理能力需要通过部署密钥或安全配置注入以下�
 - Platform:BridgeKey 在 Portal 和在线会话服务中保持一致，至少 32 字符。
 - Platform:ChatModel 和 Platform:ImageModel 指向已审核的模型配置。
 - Platform:TomurUrl、Platform:TomurModel 和 Platform:Dimensions 配置本机 embedding 服务。
+- Platform:SonnetDbUrl、Platform:SonnetDbToken 和 Platform:SonnetDbDocsRoot 配置 SonnetDB Copilot 文档摄取与检索。Portal 与 SonnetDB 必须能访问同一个文档根目录。
 
 先在非生产环境验证本地账户登录、在线账户绑定、管理员登录、普通用户停用、私有资料检索隔离和撤回后的下一代索引，再执行生产部署。真实模型、Tomur 质量和账户服务可用性需要单独回读。

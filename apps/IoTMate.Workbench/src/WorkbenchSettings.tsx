@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Archive, ArrowLeft, Check, CircleHelp, CircleUserRound, CloudDownload, Image, Info, KeyRound, Palette, Search, Settings, TicketPercent, WalletCards, X } from "lucide-react";
 import AccountPanel, { type AccountTab } from "./AccountPanel";
 import { type SonnetUser } from "./lib/sonnetApi";
-import { tiboThemes, type TiboThemeId } from "./themes";
+import { iotmateThemes, type IoTMateThemeId } from "./themes";
 import SettingsHelp from "./SettingsHelp";
 import SettingsAbout from "./SettingsAbout";
 
@@ -31,8 +31,8 @@ type Props = {
   onClose: () => void;
   user: SonnetUser;
   onUser: (user: SonnetUser | null) => void;
-  themeId: TiboThemeId;
-  onTheme: (theme: TiboThemeId) => void;
+  themeId: IoTMateThemeId;
+  onTheme: (theme: IoTMateThemeId) => void;
   chatModels: Model[];
   imageModels: Model[];
   chatModel: string;
@@ -76,7 +76,7 @@ export default function WorkbenchSettings(props: Props) {
           <section className="settings-section"><h2>工作台</h2><div className="settings-group">
             <Row title="文字对话模型" description="新会话使用的文字模型，也可在对话中随时切换。"><select aria-label="默认文字模型" value={props.chatModel} onChange={event => props.onChatModel(event.target.value)}>{props.chatModels.map(model => <option key={model.id} value={model.id}>{model.label}</option>)}</select></Row>
             <Row title="图片生成模型" description="切换到图片生成时使用的模型。"><select aria-label="默认图片模型" value={props.imageModel} onChange={event => props.onImageModel(event.target.value)}>{props.imageModels.map(model => <option key={model.id} value={model.id}>{model.label}</option>)}</select></Row>
-            <Row title="界面主题" description="选择适合你的工作台配色。"><button onClick={() => onSection("appearance")}>{tiboThemes.find(theme => theme.id === props.themeId)?.label}<Palette size={15} /></button></Row>
+            <Row title="界面主题" description="选择适合你的工作台配色。"><button onClick={() => onSection("appearance")}>{iotmateThemes.find(theme => theme.id === props.themeId)?.label}<Palette size={15} /></button></Row>
           </div></section>
           <section className="settings-section"><h2>会话管理</h2><div className="settings-group">
             <Row title="已归档项目与会话" description="查看已收起的内容，恢复后会重新显示在侧栏。"><button onClick={() => onSection("archived")}>管理归档<Archive size={15} /></button></Row>
@@ -85,7 +85,7 @@ export default function WorkbenchSettings(props: Props) {
           </div></section>
           <section className="settings-section"><h2>账户</h2><div className="settings-group"><Row title={user.username || "IoTMate 账户"} description={user.email}><button onClick={() => onSection("profile")}>管理账户<CircleUserRound size={15} /></button></Row></div></section>
         </>}
-        {section === "appearance" && <section className="settings-section"><h2>界面主题</h2><p className="settings-description">选择一种配色，立即应用到工作台。</p><div className="settings-theme-grid">{tiboThemes.map(theme => <button className={`settings-theme ${props.themeId === theme.id ? "is-selected" : ""}`} key={theme.id} aria-pressed={props.themeId === theme.id} aria-label={`切换到${theme.label}主题`} onClick={() => props.onTheme(theme.id)}><span className="settings-theme-preview" style={{ background: `${theme.swatch}` }}><span style={{ background: theme.canvas, color: theme.ink }}><Image size={20} /><span style={{ background: theme.accent }} /></span></span><span className="settings-theme-name"><strong>{theme.label}</strong>{props.themeId === theme.id && <Check size={17} />}</span><small>{theme.detail}</small></button>)}</div></section>}
+        {section === "appearance" && <section className="settings-section"><h2>界面主题</h2><p className="settings-description">选择一种配色，立即应用到工作台。</p><div className="settings-theme-grid">{iotmateThemes.map(theme => <button className={`settings-theme ${props.themeId === theme.id ? "is-selected" : ""}`} key={theme.id} aria-pressed={props.themeId === theme.id} aria-label={`切换到${theme.label}主题`} onClick={() => props.onTheme(theme.id)}><span className="settings-theme-preview" style={{ background: `${theme.swatch}` }}><span style={{ background: theme.canvas, color: theme.ink }}><Image size={20} /><span style={{ background: theme.accent }} /></span></span><span className="settings-theme-name"><strong>{theme.label}</strong>{props.themeId === theme.id && <Check size={17} />}</span><small>{theme.detail}</small></button>)}</div></section>}
         {section === "archived" && <section className="settings-section"><h2>项目与会话</h2><p className="settings-description">归档会隐藏侧栏中的内容。恢复项目后，项目内未归档的会话也会重新显示。</p><label className="settings-search settings-archive-search"><Search size={16} /><input type="search" placeholder="搜索归档内容" aria-label="搜索归档内容" value={archiveQuery} onChange={event => setArchiveQuery(event.target.value)} /></label>{archived.length ? <div className="settings-group">{archived.map(item => <Row key={`${item.kind}-${item.id}`} title={item.title} description={item.kind === "project" ? "已归档项目" : "已归档会话"}><button onClick={() => props.onRestore(item)}>恢复</button></Row>)}</div> : <div className="settings-empty"><Archive size={28} /><h3>{archiveQuery ? "没有匹配的归档内容" : "暂无归档内容"}</h3><p>{archiveQuery ? "换个关键词再试试。" : "在侧栏的项目或会话菜单中选择“归档”，即可在这里管理。"}</p></div>}</section>}
         {accountSection && <AccountPanel open presentation="embedded" initialTab={section} user={user} onUser={props.onUser} onClose={onClose} />}
         {section === "help" && <SettingsHelp onKeys={() => onSection("keys")} />}

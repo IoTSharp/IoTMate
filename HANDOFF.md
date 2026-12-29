@@ -1,5 +1,16 @@
 # IoTMate 交接记录
 
+## 2026-12-29 迁移收口与 SonnetDB 文档解析
+
+- 迁移基线已由提交 8a5b6a0 feat: consolidate online products into IoTMate 合入 IoTMate main，并已回读 origin/main。
+- 本轮只处理该基线之后的 IoTMate 增量，未提交 D:\\source\\tibo。
+- IoTMate Online API、Workbench 和 WebAssistant 的内部命名、公开路由、来源标头、环境变量和在线 Cookie 已统一到 IoTMate。
+- 平台 Cookie 使用 iotmate.platform.session，在线服务 Cookie 使用 iotmate.session。
+- Portal 不再解压或解析 DOCX、PDF、Git ZIP 等文档。Portal 保存源文件并调用 SonnetDB Copilot DocumentParsing/RAG。
+- 新增 SonnetDbKnowledgeGateway，配置 Platform:SonnetDbUrl、Platform:SonnetDbToken 和 Platform:SonnetDbDocsRoot。
+- 迁移后的 IoTMate OnlineApi、Portal、Client 和 Core Release build 通过，核心测试 19/19，Workbench TypeScript 检查和账户测试 10/10 通过。
+- 当前未执行生产部署、真实 SonnetDB 服务回读、真实在线账户登录或公开 HTTPS 验收。
+
 ## 2026-12-29 平台账户与领域知识切片
 
 - 工作目录：D:\source\IoTMate，分支：main。
@@ -18,7 +29,7 @@
 - Tibo API Release build PASS，0 warning / 0 error。
 - IoTMate.Core.Tests PASS，19/19。
 - Portal Native AOT 分析随 Release build PASS。
-- Portal Native AOT Windows 发布 PASS，产物大小 36,427,776 bytes，SHA-256 为 7204bb9c55c80b9340d219ee0940290b67814768174a80c1b098afaae71d3975。
+- Portal Native AOT Windows 发布 PASS，产物大小 35,618,816 bytes，SHA-256 为 e1917ba8ec262239e16b880379f0cfbd3cb6a85ca0f69427bde6f4a6e18ea830。
 - Client Native AOT Windows 发布 PASS，产物大小 31,376,896 bytes，SHA-256 为 1e4955b5d8e04e018d5a36b4227f53fb8c9d2c3221c41325d50fb21f8e079811。
 - 后台脚本和账户脚本使用 Node 语法检查 PASS。
 

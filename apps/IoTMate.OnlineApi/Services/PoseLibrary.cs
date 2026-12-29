@@ -1,8 +1,8 @@
 using System.Security.Cryptography;
 using Microsoft.EntityFrameworkCore;
-using Tibo.Api.Data;
+using IoTMate.OnlineApi.Data;
 
-namespace Tibo.Api.Services;
+namespace IoTMate.OnlineApi.Services;
 
 public sealed record PoseDefinition(
     string Id,
@@ -21,7 +21,7 @@ public sealed record PoseDefinition(
 
 public static class PoseLibrary
 {
-    // Starter references remain original Tibo assets. Imported gallery originals
+    // Starter references remain original IoTMate assets. Imported gallery originals
     // are private model inputs; browser previews link directly to their source.
     public static IReadOnlyList<PoseDefinition> All { get; } =
     [
@@ -63,13 +63,13 @@ public static class PoseLibrary
     public static string ReferencePath(PoseDefinition pose)
         => Path.Combine(AppContext.BaseDirectory, "SeedData", "PoseLibrary", pose.ReferenceFile);
 
-    public static async Task<IReadOnlyList<PoseDefinition>> ListAsync(TiboDbContext db, CancellationToken ct)
+    public static async Task<IReadOnlyList<PoseDefinition>> ListAsync(IoTMateDbContext db, CancellationToken ct)
     {
         var imported = await db.PoseLibraryItems.AsNoTracking().OrderBy(item => item.GroupId).ThenBy(item => item.Angle).Take(2000).ToListAsync(ct);
         return [.. All, .. imported.Select(FromRow)];
     }
 
-    public static async Task<PoseDefinition?> FindAsync(string? id, TiboDbContext db, CancellationToken ct)
+    public static async Task<PoseDefinition?> FindAsync(string? id, IoTMateDbContext db, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(id)) return null;
         var original = Find(id);
@@ -79,7 +79,7 @@ public static class PoseLibrary
         return row is null ? null : FromRow(row);
     }
 
-    public static async Task<byte[]?> LoadReferenceAsync(PoseDefinition pose, TiboDbContext db, CancellationToken ct)
+    public static async Task<byte[]?> LoadReferenceAsync(PoseDefinition pose, IoTMateDbContext db, CancellationToken ct)
     {
         if (pose.SourceUrl is null)
         {

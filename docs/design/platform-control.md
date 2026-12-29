@@ -45,7 +45,7 @@ IoTMate 由三个使用入口组成。
 - 在线账户被停用、平台账户被停用或身份映射不一致时，在线请求会被阻断。
 - 密码、access token 和 refresh token 不在平台服务之间复制。sub2api 令牌继续由在线服务保存和保护。
 
-关键 Cookie 分开保存。平台使用路径为 /api/platform 的不透明平台会话，在线服务使用自己的 tibo.session。平台桥接只在服务端使用配置的 Platform:BridgeKey，浏览器无法读取该密钥。
+关键 Cookie 分开保存。平台使用路径为 /api/platform 的不透明 iotmate.platform.session 会话，在线服务使用自己的 iotmate.session。平台桥接只在服务端使用配置的 Platform:BridgeKey，浏览器无法读取该密钥。
 
 ## 领域与项目类型
 
@@ -89,9 +89,9 @@ IoTMate 由三个使用入口组成。
 - 管理员可以撤回已发布内容。撤回后会从下一代 SonnetDB 索引中移除。
 - 审核和用户变更都使用版本号检查，旧页面提交会返回冲突并要求刷新。
 
-Git 资料当前使用无凭据 HTTPS 地址、完整提交号和对应 ZIP 快照。服务端只读取受限源码和文档，不 checkout、执行或解析链接。凭据、密钥、模型权重、构建目录、日志和常见依赖目录会被排除。
+Git 资料当前使用无凭据 HTTPS 地址、完整提交号和对应 ZIP 快照。平台保存固定版本源文件，并把源目录交给 SonnetDB Copilot DocumentParsing/RAG 摄取。平台不 checkout、执行、解压或解析文档内容。凭据、密钥、模型权重、构建目录、日志和常见依赖目录会被排除。
 
-当前后台文件导入支持 DOCX、UTF-8 文本、Markdown、CSV、TSV、AsciiDoc 和 RST。样图支持 PNG 与 JPEG，图像原文与文字描述一起受可见范围控制。客户端本地知识摄取继续遵循 docs/design/knowledge-base.md 的本地格式边界。
+当前后台会校验 SonnetDB 支持清单中的 DOCX、PDF、PPTX、XLSX、Markdown、CSV、TSV、AsciiDoc、RST、HTML 和图片等扩展名，然后把文件交给 SonnetDB 解析。样图支持 PNG 与 JPEG，图像原文与文字描述一起受可见范围控制。客户端本地知识摄取继续遵循 docs/design/knowledge-base.md 的本地格式边界。
 
 ## SonnetDB 组织
 
@@ -121,8 +121,9 @@ Git 资料当前使用无凭据 HTTPS 地址、完整提交号和对应 ZIP 快�
 | Platform:ChatModel | 平台领域问答使用的模型 ID |
 | Platform:ImageModel | 平台在线作图使用的模型 ID |
 | Platform:TomurUrl、Platform:TomurModel、Platform:Dimensions | 可选的本机 embedding 服务配置 |
+| Platform:SonnetDbUrl、Platform:SonnetDbToken、Platform:SonnetDbDocsRoot | SonnetDB Copilot 文档摄取和检索服务、管理令牌以及 Portal 与 SonnetDB 共享的文档根目录 |
 
-没有配置 Platform:TomurModel 时，开发和测试使用本地确定性字符基线，避免把测试文本外发。生产知识库应配置受控的 Tomur embedding profile，并记录真实模型质量和外发策略。
+没有配置 Platform:SonnetDbUrl 时，开发和测试使用本地确定性文本基线，文档附件不会由 Portal 解压或解析。生产知识库应配置 SonnetDB Copilot DocumentParsing/RAG 服务以及受控的 embedding profile，并记录真实模型质量和外发策略。
 
 ## 已实现边界
 

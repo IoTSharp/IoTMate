@@ -62,7 +62,7 @@ if (form) {
     const prompt = input.value.trim();
     if (!prompt) return input.focus();
     try {
-      sessionStorage.setItem("tibo.pending_prompt", prompt);
+      sessionStorage.setItem("iotmate.pending_prompt", prompt);
     } catch {
       document.querySelector("#hint").textContent = "无法暂存草稿，请复制内容后打开工作台。";
       return;

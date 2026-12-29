@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace Tibo.Api.Data;
+namespace IoTMate.OnlineApi.Data;
 
 public sealed class ApplicationUser : IdentityUser
 {
@@ -89,7 +89,7 @@ public sealed class PromptLibraryItem
     public bool Featured { get; set; }
 }
 
-public sealed class TiboDbContext(DbContextOptions<TiboDbContext> options)
+public sealed class IoTMateDbContext(DbContextOptions<IoTMateDbContext> options)
     : IdentityDbContext<ApplicationUser, IdentityRole, string>(options)
 {
     public DbSet<Sub2ApiSession> Sub2ApiSessions => Set<Sub2ApiSession>();

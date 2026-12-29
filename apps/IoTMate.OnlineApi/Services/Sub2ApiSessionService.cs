@@ -8,12 +8,12 @@ using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Tibo.Api.Data;
+using IoTMate.OnlineApi.Data;
 
-namespace Tibo.Api.Services;
+namespace IoTMate.OnlineApi.Services;
 
 public sealed class Sub2ApiSessionService(
-    TiboDbContext db,
+    IoTMateDbContext db,
     UserManager<ApplicationUser> users,
     SignInManager<ApplicationUser> signInManager,
     Sub2ApiClient client,
@@ -23,7 +23,7 @@ public sealed class Sub2ApiSessionService(
     ILogger<Sub2ApiSessionService> logger)
 {
     private static readonly ConcurrentDictionary<string, SemaphoreSlim> GatewayProvisioningLocks = new(StringComparer.Ordinal);
-    private readonly IDataProtector _protector = protection.CreateProtector("Tibo.Sub2ApiSession.v1");
+    private readonly IDataProtector _protector = protection.CreateProtector("IoTMate.Sub2ApiSession.v1");
     private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
     private readonly ILogger<Sub2ApiSessionService> _logger = logger;
 
@@ -116,7 +116,7 @@ public sealed class Sub2ApiSessionService(
         await signInManager.SignInWithClaimsAsync(
             user,
             isPersistent: true,
-            new[] { new Claim("tibo.embedded_session", "1") });
+            new[] { new Claim("iotmate.embedded_session", "1") });
         var gatewayKeyReady = await EnsureGatewayKeyAsync(user, ct);
         return new { authenticated = true, gateway_key_ready = gatewayKeyReady, user = UserDto.From(user) };
     }
@@ -222,7 +222,7 @@ public sealed class Sub2ApiSessionService(
                 }
                 catch (CryptographicException)
                 {
-                    _logger.LogWarning("Stored Tibo gateway Key could not be unprotected for user {UserId}; provisioning a replacement.", user.Id);
+                    _logger.LogWarning("Stored IoTMate gateway Key could not be unprotected for user {UserId}; provisioning a replacement.", user.Id);
                     session.GatewayKey = null;
                     session.GatewayKeyId = null;
                 }
@@ -237,17 +237,17 @@ public sealed class Sub2ApiSessionService(
                 (!configured.HasValue || item.GetProperty("id").GetInt64() == configured.Value));
             if (group.ValueKind != JsonValueKind.Object) throw new InvalidOperationException("当前账户没有可用的 OpenAI 分组。");
             var key = await client.AccountJsonAsync("keys", HttpMethod.Post, access,
-                new { name = "Tibo server", group_id = group.GetProperty("id").GetInt64() }, ct, CurrentEmbeddedBinding());
+                new { name = "IoTMate server", group_id = group.GetProperty("id").GetInt64() }, ct, CurrentEmbeddedBinding());
             var plainKey = Sub2ApiClient.RequiredString(key, "key");
             session.GatewayKey = Protect(plainKey);
             session.GatewayKeyId = key.GetProperty("id").GetInt64();
             await db.SaveChangesAsync(ct);
-            _logger.LogInformation("Prepared Tibo server gateway Key for user {UserId} using group {GroupId}.", user.Id, session.GatewayKeyId);
+            _logger.LogInformation("Prepared IoTMate server gateway Key for user {UserId} using group {GroupId}.", user.Id, session.GatewayKeyId);
             return plainKey;
         }
         catch (Exception error) when (swallowProvisioningErrors && error is HttpRequestException or Sub2ApiException or InvalidOperationException or TaskCanceledException)
         {
-            _logger.LogWarning(error, "Tibo server gateway Key was not prepared during login for user {UserId}; the first model or generation request will retry.", user.Id);
+            _logger.LogWarning(error, "IoTMate server gateway Key was not prepared during login for user {UserId}; the first model or generation request will retry.", user.Id);
             return null;
         }
         finally
@@ -334,7 +334,7 @@ public sealed class Sub2ApiSessionService(
     public Sub2ApiRequestBinding? CurrentEmbeddedBinding()
     {
         var context = _httpContextAccessor.HttpContext;
-        if (context is null || !context.User.HasClaim("tibo.embedded_session", "1"))
+        if (context is null || !context.User.HasClaim("iotmate.embedded_session", "1"))
         {
             return null;
         }

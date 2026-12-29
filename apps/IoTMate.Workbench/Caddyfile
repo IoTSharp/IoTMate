@@ -20,7 +20,7 @@
     reverse_proxy iotmate-online-api:8080
   }
 
-  @api path /api/v1/* /v1/* /api/tibo/*
+  @api path /api/v1/* /v1/* /api/iotmate/*
   handle @api {
     reverse_proxy iotmate-online-api:8080
   }

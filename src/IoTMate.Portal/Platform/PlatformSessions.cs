@@ -7,7 +7,7 @@ namespace IoTMate.Portal.Platform;
 // Opaque tickets stay server-side. A process restart invalidates them; the verified workbench session can reconnect.
 internal sealed class PlatformSessions(PlatformStore store, IWebHostEnvironment env)
 {
-    private const string Name = "iotmate.session";
+    private const string Name = "iotmate.platform.session";
     private sealed record Ticket(string Id, int Version, DateTimeOffset Expires, string? Binding);
     private readonly ConcurrentDictionary<string, Ticket> _tickets = new();
     private static string Hash(string value) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value)));
@@ -42,7 +42,7 @@ internal sealed class PlatformSessions(PlatformStore store, IWebHostEnvironment 
 
     internal static string? ReadOnlineCookie(IRequestCookieCollection cookies)
     {
-        if (cookies["tibo.session"] is not { Length: > 0 } baseCookie)
+        if (cookies["iotmate.session"] is not { Length: > 0 } baseCookie)
             return null;
         if (!baseCookie.StartsWith("chunks-", StringComparison.Ordinal))
             return baseCookie;
@@ -51,7 +51,7 @@ internal sealed class PlatformSessions(PlatformStore store, IWebHostEnvironment 
         var result = new StringBuilder();
         for (int index = 1; index <= count; index++)
         {
-            if (cookies[$"tibo.sessionC{index}"] is not { Length: > 0 } chunk)
+            if (cookies[$"iotmate.sessionC{index}"] is not { Length: > 0 } chunk)
                 return null;
             result.Append(chunk);
         }
@@ -69,12 +69,12 @@ internal sealed class PlatformSessions(PlatformStore store, IWebHostEnvironment 
             if (equals <= 0)
                 continue;
             string name = pair[..equals].Trim();
-            if (!name.Equals("tibo.session", StringComparison.Ordinal) &&
-                !name.StartsWith("tibo.sessionC", StringComparison.Ordinal))
+            if (!name.Equals("iotmate.session", StringComparison.Ordinal) &&
+                !name.StartsWith("iotmate.sessionC", StringComparison.Ordinal))
                 continue;
             values[name] = pair[(equals + 1)..].Trim().Trim('"');
         }
-        if (!values.TryGetValue("tibo.session", out string? baseCookie))
+        if (!values.TryGetValue("iotmate.session", out string? baseCookie))
             return null;
         if (!baseCookie.StartsWith("chunks-", StringComparison.Ordinal))
             return baseCookie;
@@ -83,7 +83,7 @@ internal sealed class PlatformSessions(PlatformStore store, IWebHostEnvironment 
         var result = new StringBuilder();
         for (int index = 1; index <= count; index++)
         {
-            if (!values.TryGetValue($"tibo.sessionC{index}", out string? chunk))
+            if (!values.TryGetValue($"iotmate.sessionC{index}", out string? chunk))
                 return null;
             result.Append(chunk);
         }

@@ -663,8 +663,8 @@ body.sidepanel-body .quick-style-select select {
     grid-template-columns: 1fr;
   }
 }
-/* Tibo.pw account gate */
-.tibo-auth-card {
+/* IoTMate.pw account gate */
+.iotmate-auth-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -677,24 +677,24 @@ body.sidepanel-body .quick-style-select select {
   color: #312e81;
 }
 
-.tibo-auth-card p {
+.iotmate-auth-card p {
   margin: 4px 0 0;
   color: #4f46e5;
   font-size: 12px;
   line-height: 1.45;
 }
 
-.tibo-auth-card.is-signed-in {
+.iotmate-auth-card.is-signed-in {
   border-color: #bbf7d0;
   background: #f0fdf4;
   color: #166534;
 }
 
-.tibo-auth-card.is-signed-in p {
+.iotmate-auth-card.is-signed-in p {
   color: #15803d;
 }
 
-.tibo-auth-actions {
+.iotmate-auth-actions {
   display: flex;
   flex-shrink: 0;
   gap: 6px;
@@ -702,25 +702,25 @@ body.sidepanel-body .quick-style-select select {
   justify-content: flex-end;
 }
 
-.tibo-auth-actions button {
+.iotmate-auth-actions button {
   margin-top: 0;
   padding: 7px 10px;
   font-size: 12px;
 }
 
-.tibo-auth-actions .secondary {
+.iotmate-auth-actions .secondary {
   color: #4338ca;
   background: #ffffff;
   border: 1px solid #c7d2fe;
 }
 
 @media (max-width: 420px) {
-  .tibo-auth-card {
+  .iotmate-auth-card {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .tibo-auth-actions {
+  .iotmate-auth-actions {
     justify-content: flex-start;
   }
 }

@@ -8,7 +8,7 @@ async function call(path, body) {
   const remote = path.startsWith("auth/");
   const res = await fetch((remote ? "/api/sonnet/" : "/api/platform/") + path, {
     method:body ? "POST" : "GET", credentials:"same-origin", cache:"no-store",
-    headers:{"Content-Type":"application/json",[remote ? "X-Tibo-Request" : "X-IoTMate-Request"]:"1"},
+    headers:{"Content-Type":"application/json",[remote ? "X-IoTMate-Request" : "X-IoTMate-Request"]:"1"},
     body:body && JSON.stringify(body),signal:AbortSignal.timeout(30000)
   });
   const result = await res.json().catch(() => null);

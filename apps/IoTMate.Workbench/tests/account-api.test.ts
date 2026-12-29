@@ -8,7 +8,7 @@ Object.assign(globalThis, {
   window: Object.assign(new EventTarget(), { location: { hostname: '127.0.0.1', origin: 'http://127.0.0.1:5174' } }),
 });
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(status === 200 ? { code: 0, data } : { message: 'denied' }), { status, headers: { 'Content-Type': 'application/json' } });
-const seed = () => storage.set('tibo.signed_in', '1');
+const seed = () => storage.set('iotmate.signed_in', '1');
 beforeEach(() => { sonnetApi.signOut(); storage.clear(); });
 const options = { timeout: 5000 };
 
@@ -16,7 +16,7 @@ test('login uses the server cookie and never sends a bearer token', options, asy
   globalThis.fetch = async (_url, init) => { const headers = new Headers(init?.headers); assert.equal(headers.has('Authorization'), false); assert.equal(init?.credentials, 'include'); return json({ authenticated: true, gateway_key_ready: true, user: { id: 'u1' } }); };
   const result = await sonnetApi.login('a@example.test', 'password');
   assert.equal(result.gateway_key_ready, true);
-  assert.equal(storage.get('tibo.signed_in'), '1');
+  assert.equal(storage.get('iotmate.signed_in'), '1');
 });
 
 test('embedded login exchanges the launch token for the server cookie without persisting it', options, async () => {
@@ -28,8 +28,8 @@ test('embedded login exchanges the launch token for the server cookie without pe
     return json({ authenticated: true, user: { id: 'u7' } });
   };
   await sonnetApi.embeddedLogin('synthetic-sub2api-token', 7, 3600);
-  assert.equal(storage.get('tibo.signed_in'), '1');
-  assert.equal(storage.get('tibo.sub2api_token'), undefined);
+  assert.equal(storage.get('iotmate.signed_in'), '1');
+  assert.equal(storage.get('iotmate.sub2api_token'), undefined);
 });
 
 test('login rejects an unconfirmed authentication response and preserves 2FA as unsigned', options, async () => {

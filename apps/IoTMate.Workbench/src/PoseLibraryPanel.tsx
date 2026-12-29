@@ -27,7 +27,7 @@ export default function PoseLibraryPanel({ onSelect, onClose, model, models, onM
     const load = async () => {
       setBusy(true); setError("");
       try {
-        const response = await fetch("/api/tibo/pose-library", { credentials: "include", headers: { Accept: "application/json" }, signal: AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]) });
+        const response = await fetch("/api/iotmate/pose-library", { credentials: "include", headers: { Accept: "application/json" }, signal: AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]) });
         const body = await response.json().catch(() => null);
         if (!response.ok) throw new Error(body?.message || `姿势库请求失败（${response.status}）`);
         if (!controller.signal.aborted) setItems(body.items as PoseItem[]);

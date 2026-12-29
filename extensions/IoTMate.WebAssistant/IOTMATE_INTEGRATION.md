@@ -12,7 +12,7 @@ Release 1.0.1 uses `/api/online/chat/completions` for the signed-in user. The `/
 - The service worker checks `https://iotmate.net/api/sonnet/user/profile` before an
   IoTMate request. A successful response is the source of truth for the current
   login state.
-- IoTMate requests use the browser's `tibo.session` HttpOnly cookie with
+- IoTMate requests use the browser's `iotmate.session` HttpOnly cookie with
   `credentials: include`. The extension never reads, copies, or stores that
   cookie or the upstream access and refresh tokens.
 - When no IoTMate session exists, the side panel offers a link to register or log

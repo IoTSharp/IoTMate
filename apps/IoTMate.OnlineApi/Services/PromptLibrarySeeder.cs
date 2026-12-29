@@ -1,14 +1,14 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
-using Tibo.Api.Data;
+using IoTMate.OnlineApi.Data;
 
-namespace Tibo.Api.Services;
+namespace IoTMate.OnlineApi.Services;
 
 public static class PromptLibrarySeeder
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
-    public static async Task SeedAsync(TiboDbContext db, ILogger logger, CancellationToken ct)
+    public static async Task SeedAsync(IoTMateDbContext db, ILogger logger, CancellationToken ct)
     {
         if (await db.PromptLibraryItems.AnyAsync(ct))
         {
@@ -18,7 +18,7 @@ public static class PromptLibrarySeeder
         var path = Path.Combine(AppContext.BaseDirectory, "SeedData", "prompt-library.json");
         if (!File.Exists(path))
         {
-            logger.LogWarning("Tibo prompt library seed file was not found at {Path}.", path);
+            logger.LogWarning("IoTMate prompt library seed file was not found at {Path}.", path);
             return;
         }
 
@@ -45,13 +45,13 @@ public static class PromptLibrarySeeder
 
         if (items.Count == 0)
         {
-            logger.LogWarning("Tibo prompt library seed file contained no usable records.");
+            logger.LogWarning("IoTMate prompt library seed file contained no usable records.");
             return;
         }
 
         db.PromptLibraryItems.AddRange(items);
         await db.SaveChangesAsync(ct);
-        logger.LogInformation("Seeded {Count} Tibo prompt library records.", items.Count);
+        logger.LogInformation("Seeded {Count} IoTMate prompt library records.", items.Count);
     }
 
     private sealed record PromptLibrarySeedRow(

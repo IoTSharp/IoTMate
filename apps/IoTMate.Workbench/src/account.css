@@ -76,7 +76,7 @@
 @media (max-width: 880px) { .account-page-shell .account-mobile-menu { display: grid; } }
 
 /* Recharge surface follows the reference flow: amount first, payment method
-   second, then one clear confirmation action. The warm Tibo palette stays in
+   second, then one clear confirmation action. The warm IoTMate palette stays in
    place while the payment controls get a lighter, app-like treatment. */
 .payment-actions { gap: 18px; }
 .recharge-card { display: grid; gap: 22px; padding: clamp(18px, 3vw, 30px); background: #fffdfa; border: 1px solid rgba(39, 38, 41, .1); border-radius: 16px; box-shadow: 0 16px 36px rgba(45, 41, 40, .07); }

@@ -33,9 +33,9 @@ export type PublicSettings = { registration_enabled?: boolean; email_verify_enab
 type UsageStats = { total_actual_cost?: number };
 type BatchApiKeyUsage = { stats?: Record<string, { api_key_id?: number; today_actual_cost?: number; total_actual_cost?: number }> };
 
-const SESSION_KEY = "tibo.signed_in";
-const OPENAI_KEY = "tibo.openai_key";
-export const SESSION_EVENT = "tibo:session";
+const SESSION_KEY = "iotmate.signed_in";
+const OPENAI_KEY = "iotmate.openai_key";
+export const SESSION_EVENT = "iotmate:session";
 let generation = 0;
 let refreshInFlight: Promise<string> | null = null;
 
@@ -75,7 +75,7 @@ async function send(path: string, init: RequestInit = {}, authenticated = true, 
   const headers = new Headers(init.headers);
   headers.set("Accept", "application/json");
   headers.set("Accept-Language", "zh-CN");
-  headers.set("X-Tibo-Request", "1");
+  headers.set("X-IoTMate-Request", "1");
   if (init.body) headers.set("Content-Type", "application/json");
   const mutation = init.method && init.method !== "GET";
   let response: Response;

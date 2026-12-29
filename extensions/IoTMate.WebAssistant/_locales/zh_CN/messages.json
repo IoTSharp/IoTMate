@@ -5,7 +5,7 @@
   "extDescription": {
     "message": "在 IoTMate 中一键总结当前网页或选中文本，并继续提问。"
   },
-  "providerTibo": {
+  "providerIoTMate": {
     "message": "IoTMate（已登录）"
   },
   "popupTitle": {

@@ -18,6 +18,11 @@ public sealed class PlatformTests
 {
     private static readonly TimeSpan Budget = TimeSpan.FromSeconds(50);
 
+    private sealed class TestHttpClientFactory : IHttpClientFactory
+    {
+        public HttpClient CreateClient(string name) => new();
+    }
+
     [Fact]
     public async Task ApprovedKnowledgeUsesRealSonnetDbAndChecksAccessBeforeRanking()
     {
@@ -39,7 +44,7 @@ public sealed class PlatformTests
                 [alice.Id], "水泵压力异常应显示报警颜色、时间和确认状态。", null, null, null, null);
             var question = new AssistantQuery("水泵压力异常", "engineering", null, "hmi", "water");
             Entry approved;
-            using (var index = new KnowledgeIndex(store, builder.Configuration))
+            using (var index = new KnowledgeIndex(store, builder.Configuration, new TestHttpClientFactory()))
             {
                 var knowledge = new KnowledgeService(store, index);
                 var draft = await knowledge.Submit(input, reviewer, ct);
@@ -61,7 +66,7 @@ public sealed class PlatformTests
                 await Assert.ThrowsAsync<PlatformException>(() => knowledge.Compose(alice, question, false, ct));
             }
             var reopened = new PlatformStore(builder.Configuration, builder.Environment);
-            using var reopenedIndex = new KnowledgeIndex(reopened, builder.Configuration);
+            using var reopenedIndex = new KnowledgeIndex(reopened, builder.Configuration, new TestHttpClientFactory());
             var restored = new KnowledgeService(reopened, reopenedIndex);
             Assert.Equal(1, (await restored.Compose(alice, question, true, ct)).References);
             await restored.ReviewAsync(approved.Id, new("withdrawn", approved.Version, "修订"), reviewer, ct);
@@ -97,13 +102,13 @@ public sealed class PlatformTests
             Archive(("src/Readme.md", "guide"), ("../escape.md", "hidden"), ("secrets/key.txt", "hidden"), ("obj/main.cs", "hidden")));
         Entry Parse(Submission data) => KnowledgeImport.Prepare(data, new([], [], []), "admin", CancellationToken.None);
         var entry = Parse(source);
-        Assert.Contains("guide", entry.Text);
+        Assert.Contains("SonnetDB 仓库源", entry.Text);
         Assert.DoesNotContain("hidden", entry.Text);
         Assert.Throws<PlatformException>(() => Parse(source with { Text = "password=example" }));
         Assert.Throws<PlatformException>(() => Parse(source with { Visibility = "private" }));
         var docx = source with { Kind = "document", Filename = "guide.docx", Base64 = Archive(("word/document.xml",
             "<w:document xmlns:w='example'><w:p><w:r><w:t>设备接入步骤</w:t></w:r></w:p></w:document>")) };
-        Assert.Equal("设备接入步骤", Parse(docx).Text);
+        Assert.Contains("SonnetDB 文档源", Parse(docx).Text);
     }
 
     [Fact]
@@ -120,19 +125,19 @@ public sealed class PlatformTests
             upstream.Urls.Add("http://127.0.0.1:0");
             upstream.MapGet("/api/sonnet/iotmate/profile", async (HttpContext ctx) =>
             {
-                if (ctx.Request.Cookies["tibo.session"] != "verified") { ctx.Response.StatusCode = 401; return; }
+                if (ctx.Request.Cookies["iotmate.session"] != "verified") { ctx.Response.StatusCode = 401; return; }
                 await ctx.Response.WriteAsJsonAsync(new RemoteMember(25, "test@example.org"), PlatformJson.Default.RemoteMember, cancellationToken: ct);
             });
             upstream.MapPost("/api/sonnet/auth/iotmate/bridge", async (HttpContext ctx) =>
             {
-                ctx.Response.Cookies.Append("tibo.session", "verified", new CookieOptions { Path = "/" });
+                ctx.Response.Cookies.Append("iotmate.session", "verified", new CookieOptions { Path = "/" });
                 ctx.Response.StatusCode = StatusCodes.Status204NoContent;
                 await Task.CompletedTask;
             });
             upstream.MapPost("/v1/chat/completions", async (HttpContext ctx) =>
             {
-                Assert.Equal("verified", ctx.Request.Cookies["tibo.session"]);
-                Assert.Null(ctx.Request.Cookies["iotmate.session"]);
+                Assert.Equal("verified", ctx.Request.Cookies["iotmate.session"]);
+                Assert.Null(ctx.Request.Cookies["iotmate.platform.session"]);
                 var body = await ctx.Request.ReadFromJsonAsync(PlatformJson.Default.ModelInput, ct);
                 Assert.Equal("system", body!.Messages[0].Role);
                 Assert.Contains("HMI", body.Messages[0].Content);
@@ -163,14 +168,14 @@ public sealed class PlatformTests
             Assert.Equal(HttpStatusCode.Unauthorized, (await admin.GetAsync("admin/dashboard", ct)).StatusCode);
             (await admin.PostAsJsonAsync("login", new Login("admin@example.org", password), PlatformJson.Default.Login, ct)).EnsureSuccessStatusCode();
             (await admin.PostAsJsonAsync("admin/users", new Login("test@example.org", password), PlatformJson.Default.Login, ct)).EnsureSuccessStatusCode();
-            cookies.Add(origin, new Cookie("tibo.session", "verified", "/"));
+            cookies.Add(origin, new Cookie("iotmate.session", "verified", "/"));
             Assert.Equal(HttpStatusCode.Conflict, (await client.PostAsync("connect", null, ct)).StatusCode);
             (await client.PostAsJsonAsync("login", new Login("test@example.org", password), PlatformJson.Default.Login, ct)).EnsureSuccessStatusCode();
             (await client.PostAsync("link", null, ct)).EnsureSuccessStatusCode();
             (await client.PostAsync("connect", null, ct)).EnsureSuccessStatusCode();
             Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync("admin/dashboard", ct)).StatusCode);
             (await client.PostAsync("logout", null, ct)).EnsureSuccessStatusCode();
-            cookies.SetCookies(origin, "tibo.session=deleted; Max-Age=0; Path=/");
+            cookies.SetCookies(origin, "iotmate.session=deleted; Max-Age=0; Path=/");
             (await client.PostAsJsonAsync("login", new Login("test@example.org", password), PlatformJson.Default.Login, ct)).EnsureSuccessStatusCode();
             var query = new AssistantQuery("水泵画面", "engineering", null, "hmi");
             var answer = await client.PostAsJsonAsync("assist", query, PlatformJson.Default.AssistantQuery, ct);

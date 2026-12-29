@@ -5,9 +5,9 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using Tibo.Api.Data;
+using IoTMate.OnlineApi.Data;
 
-namespace Tibo.Api.Services;
+namespace IoTMate.OnlineApi.Services;
 
 public static class GenerationEndpoints
 {
@@ -17,7 +17,7 @@ public static class GenerationEndpoints
         function = new
         {
             name = "generate_image",
-            description = "Generate an image from the user's request and save it to the current Tibo conversation.",
+            description = "Generate an image from the user's request and save it to the current IoTMate conversation.",
             parameters = new
             {
                 type = "object",
@@ -41,7 +41,7 @@ public static class GenerationEndpoints
         HttpContext context,
         Guid id,
         GenerateRequest request,
-        TiboDbContext db,
+        IoTMateDbContext db,
         Sub2ApiSessionService sessions,
         Sub2ApiClient client,
         string userId,
@@ -207,10 +207,10 @@ public static class GenerationEndpoints
     public static async Task<IResult> GenerateAsync(
         Guid id,
         GenerateRequest request,
-        TiboDbContext db,
+        IoTMateDbContext db,
         Sub2ApiSessionService sessions,
         Sub2ApiClient client,
-        IOptions<TiboGenerationOptions> generationOptions,
+        IOptions<IoTMateGenerationOptions> generationOptions,
         string userId,
         CancellationToken ct,
         PlatformContext? plan = null)
@@ -376,8 +376,8 @@ public static class GenerationEndpoints
         string prompt,
         string? requestedModel,
         string? requestedSize,
-        TiboDbContext db,
-        TiboGenerationOptions options,
+        IoTMateDbContext db,
+        IoTMateGenerationOptions options,
         PoseDefinition? pose,
         bool includePoseReference,
         CancellationToken ct,
@@ -427,7 +427,7 @@ public static class GenerationEndpoints
         };
         db.ConversationMessages.Add(message);
         await db.SaveChangesAsync(ct);
-        return (message, $"/api/tibo/images/{asset.Id}");
+        return (message, $"/api/iotmate/images/{asset.Id}");
     }
 
     private static bool IsImageModel(string? model)
@@ -463,7 +463,7 @@ public static class GenerationEndpoints
         string prompt,
         string model,
         string? reasoning,
-        TiboDbContext db,
+        IoTMateDbContext db,
         CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(model)) return;
@@ -520,7 +520,7 @@ public static class GenerationEndpoints
         return title.Length > 40 ? title[..40] : title;
     }
 
-    private static async Task<ConversationMessage> SaveAssistantAsync(TiboDbContext db, Conversation conversation, string userId, string mode, string content, string model, CancellationToken ct)
+    private static async Task<ConversationMessage> SaveAssistantAsync(IoTMateDbContext db, Conversation conversation, string userId, string mode, string content, string model, CancellationToken ct)
     {
         var assistant = new ConversationMessage { ConversationId = conversation.Id, UserId = userId, Role = "assistant", Mode = mode, Content = content, Model = model };
         db.ConversationMessages.Add(assistant);
@@ -588,7 +588,7 @@ public static class GenerationEndpoints
 
 public sealed record MessageDto(Guid Id, string Role, string Mode, string Content, string? Model, DateTimeOffset CreatedAt, string? ImageUrl)
 {
-    public static MessageDto From(ConversationMessage message) => new(message.Id, message.Role, message.Mode, message.Content, message.Model, message.CreatedAt, message.ImageAssetId is Guid id ? $"/api/tibo/images/{id}" : null);
+    public static MessageDto From(ConversationMessage message) => new(message.Id, message.Role, message.Mode, message.Content, message.Model, message.CreatedAt, message.ImageAssetId is Guid id ? $"/api/iotmate/images/{id}" : null);
 }
 
 public sealed record ConversationDto(Guid Id, string Title, DateTimeOffset CreatedAt, DateTimeOffset UpdatedAt, IReadOnlyList<MessageDto> Messages)

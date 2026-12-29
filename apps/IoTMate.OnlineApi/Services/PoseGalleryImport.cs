@@ -2,9 +2,9 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
-using Tibo.Api.Data;
+using IoTMate.OnlineApi.Data;
 
-namespace Tibo.Api.Services;
+namespace IoTMate.OnlineApi.Services;
 
 public static class PoseGalleryImport
 {
@@ -30,7 +30,7 @@ public static class PoseGalleryImport
         ["立位密着"] = "双人站立靠近", ["座位密着"] = "双人坐姿靠近", ["密着"] = "双人靠近",
     };
 
-    public static async Task EnsureSchemaAsync(TiboDbContext db, CancellationToken ct)
+    public static async Task EnsureSchemaAsync(IoTMateDbContext db, CancellationToken ct)
     {
         await db.Database.ExecuteSqlRawAsync("""
             CREATE TABLE IF NOT EXISTS "PoseLibraryItems" (
@@ -49,7 +49,7 @@ public static class PoseGalleryImport
             """, ct);
     }
 
-    public static async Task RunAsync(TiboDbContext db, string directory, bool verifyOnly, CancellationToken ct)
+    public static async Task RunAsync(IoTMateDbContext db, string directory, bool verifyOnly, CancellationToken ct)
     {
         directory = Path.GetFullPath(directory);
         var catalogue = JsonSerializer.Deserialize<Catalogue>(await File.ReadAllTextAsync(Path.Combine(directory, "catalog.json"), ct), JsonOptions)
@@ -134,7 +134,7 @@ public static class PoseGalleryImport
     }
     private static string Hash(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes));
 
-    public static async Task InspectAsync(TiboDbContext db, CancellationToken ct)
+    public static async Task InspectAsync(IoTMateDbContext db, CancellationToken ct)
     {
         var ids = await db.PoseLibraryItems.AsNoTracking().OrderBy(item => item.Id).Select(item => item.Id).Take(2001).ToListAsync(ct);
         var references = await db.PoseReferenceImages.AsNoTracking().Select(item => item.Id).Take(2001).ToListAsync(ct);
@@ -142,7 +142,7 @@ public static class PoseGalleryImport
             matchingIds = ids.ToHashSet().SetEquals(references), first = ids.FirstOrDefault(), last = ids.LastOrDefault() }, JsonOptions));
     }
 
-    private static async Task SaveWithCheckpointBackpressureAsync(TiboDbContext db, string id, CancellationToken ct)
+    private static async Task SaveWithCheckpointBackpressureAsync(IoTMateDbContext db, string id, CancellationToken ct)
     {
         // Only this explicit pre-WAL rejection is safe to retry. Timeouts, transport
         // failures, other SQL errors and unknown commit outcomes must escape.

@@ -5,7 +5,7 @@
   "extDescription": {
     "message": "Summarize the current page or selected text in IoTMate and continue with follow-up questions."
   },
-  "providerTibo": {
+  "providerIoTMate": {
     "message": "IoTMate (signed in)"
   },
   "popupTitle": {

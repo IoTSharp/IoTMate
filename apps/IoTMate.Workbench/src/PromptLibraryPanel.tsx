@@ -39,7 +39,7 @@ export default function PromptLibraryPanel({ kind, onUse, onClose }: Props) {
         const params = new URLSearchParams({ kind, page: String(page), pageSize: String(pageSize) });
         if (search.trim()) params.set("search", search.trim());
         if (category) params.set("category", category);
-        const response = await fetch(`/api/tibo/prompt-library?${params}`, { credentials: "include", headers: { Accept: "application/json" }, signal: AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]) });
+        const response = await fetch(`/api/iotmate/prompt-library?${params}`, { credentials: "include", headers: { Accept: "application/json" }, signal: AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]) });
         const body = await response.json().catch(() => null);
         if (!response.ok) throw new Error(body?.message || `提示词库请求失败（${response.status}）`);
         if (!controller.signal.aborted) setResult(body as PromptLibraryResponse);

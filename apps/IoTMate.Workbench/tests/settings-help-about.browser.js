@@ -15,7 +15,7 @@ async (page) => {
   await nav.getByRole('button', { name: '帮助', exact: true }).click();
   await page.getByRole('heading', { name: '帮助', exact: true }).waitFor();
   await page.getByRole('button', { name: '清除设置搜索' }).click();
-  const manual = page.getByRole('article', { name: 'Tibo 使用手册' });
+  const manual = page.getByRole('article', { name: 'IoTMate 使用手册' });
   if (await manual.locator('section').count() !== 8) throw new Error('Manual topics incomplete');
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.screenshot({ path: 'help-desktop.png' });

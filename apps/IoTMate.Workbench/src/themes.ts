@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
 
-export type TiboThemeId = "mist" | "sage" | "lavender" | "amber" | "forest" | "coral";
+export type IoTMateThemeId = "mist" | "sage" | "lavender" | "amber" | "forest" | "coral";
 
-export type TiboTheme = {
-  id: TiboThemeId;
+export type IoTMateTheme = {
+  id: IoTMateThemeId;
   label: string;
   detail: string;
   accent: string;
@@ -20,7 +20,7 @@ export type TiboTheme = {
   swatch: string;
 };
 
-export const tiboThemes: TiboTheme[] = [
+export const iotmateThemes: IoTMateTheme[] = [
   {
     id: "mist",
     label: "雾蓝",
@@ -125,24 +125,24 @@ export const tiboThemes: TiboTheme[] = [
   },
 ];
 
-const themeStoragePrefix = "tibo.workbench.theme.v1";
+const themeStoragePrefix = "iotmate.workbench.theme.v1";
 
-export const themeFor = (id: string | null | undefined) => tiboThemes.find(theme => theme.id === id) || tiboThemes[0];
+export const themeFor = (id: string | null | undefined) => iotmateThemes.find(theme => theme.id === id) || iotmateThemes[0];
 export const readTheme = (userId: number | string) => themeFor(localStorage.getItem(`${themeStoragePrefix}.${userId}`)).id;
-export const writeTheme = (userId: number | string, themeId: TiboThemeId) => localStorage.setItem(`${themeStoragePrefix}.${userId}`, themeId);
+export const writeTheme = (userId: number | string, themeId: IoTMateThemeId) => localStorage.setItem(`${themeStoragePrefix}.${userId}`, themeId);
 
-export function themeStyle(theme: TiboTheme): CSSProperties {
+export function themeStyle(theme: IoTMateTheme): CSSProperties {
   return {
-    "--tibo-theme-accent": theme.accent,
-    "--tibo-theme-accent-strong": theme.accentStrong,
-    "--tibo-theme-accent-soft": theme.accentSoft,
-    "--tibo-theme-canvas": theme.canvas,
-    "--tibo-theme-canvas-soft": theme.canvasSoft,
-    "--tibo-theme-surface": theme.surface,
-    "--tibo-theme-ink": theme.ink,
-    "--tibo-theme-muted": theme.muted,
-    "--tibo-theme-sidebar": theme.sidebar,
-    "--tibo-theme-sidebar-soft": theme.sidebarSoft,
-    "--tibo-theme-background": `url("${theme.background}")`,
+    "--iotmate-theme-accent": theme.accent,
+    "--iotmate-theme-accent-strong": theme.accentStrong,
+    "--iotmate-theme-accent-soft": theme.accentSoft,
+    "--iotmate-theme-canvas": theme.canvas,
+    "--iotmate-theme-canvas-soft": theme.canvasSoft,
+    "--iotmate-theme-surface": theme.surface,
+    "--iotmate-theme-ink": theme.ink,
+    "--iotmate-theme-muted": theme.muted,
+    "--iotmate-theme-sidebar": theme.sidebar,
+    "--iotmate-theme-sidebar-soft": theme.sidebarSoft,
+    "--iotmate-theme-background": `url("${theme.background}")`,
   } as CSSProperties;
 }

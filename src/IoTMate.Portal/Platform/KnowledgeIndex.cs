@@ -13,10 +13,12 @@ internal sealed class KnowledgeIndex : IDisposable
     private readonly Lazy<Tsdb> _db;
     private readonly EmbeddingProfile _profile;
     private readonly HttpClient? _tomur;
+    private readonly SonnetDbKnowledgeGateway _sonnetDb;
 
-    public KnowledgeIndex(PlatformStore store, IConfiguration config)
+    public KnowledgeIndex(PlatformStore store, IConfiguration config, IHttpClientFactory clients)
     {
         _db = new(() => Tsdb.Open(new TsdbOptions { RootDirectory = Path.Combine(store.Root, "sonnetdb") }));
+        _sonnetDb = new(store, clients, config);
         if (config["Platform:TomurModel"] is { Length: > 0 } model)
         {
             var url = new Uri(config["Platform:TomurUrl"] ?? "http://127.0.0.1:5137/");
@@ -47,6 +49,11 @@ internal sealed class KnowledgeIndex : IDisposable
 
     internal async Task Publish(Entry[] all, CancellationToken ct)
     {
+        if (_sonnetDb.Enabled)
+        {
+            await _sonnetDb.PublishAsync(all, ct);
+            return;
+        }
         var manifests = all.Where(Eligible).Select(x => Manifest(x, ct)).ToArray();
         if (manifests.Sum(x => x.Chunks.Count) > 1600) throw new PlatformException("分块过多，请缩小本批知识范围。");
         var writer = new RagIngestionWriter(_db.Value, StreamName, _profile,
@@ -58,9 +65,11 @@ internal sealed class KnowledgeIndex : IDisposable
 
     internal static bool Eligible(Entry entry) => entry.State == "approved" && entry.Visibility is "public" or "private";
 
-    internal async Task<IReadOnlyList<SemanticSearchHit>> Search(Entry[] allowed, string query, CancellationToken ct)
+    internal async Task<IReadOnlyList<KnowledgeHit>> Search(Entry[] allowed, string query, CancellationToken ct)
     {
         if (allowed.Length == 0) return [];
+        if (_sonnetDb.Enabled)
+            return await _sonnetDb.SearchAsync(allowed, query, ct);
         var ids = new HashSet<string>(StringComparer.Ordinal);
         foreach (var entry in allowed)
         {
@@ -76,7 +85,9 @@ internal sealed class KnowledgeIndex : IDisposable
             new() { TopK = 6, MaxDuration = TimeSpan.FromSeconds(6), MaxScannedDocuments = 2000,
                 MaxScannedJsonCharacters = 64 * 1024 * 1024, DeduplicateByContent = true },
             allowedDocumentIds: ids, cancellationToken: ct);
-        return hits.Where(hit => ids.Contains(hit.Id) && allowed.Any(x => x.Id == hit.ContentId)).ToArray();
+        return hits.Where(hit => ids.Contains(hit.Id) && allowed.Any(x => x.Id == hit.ContentId))
+            .Select(hit => new KnowledgeHit(hit.ContentId,
+                allowed.Single(item => item.Id == hit.ContentId).Kind, hit.Text, hit.Score)).ToArray();
     }
 
     private async ValueTask<float[]> Embed(string text, CancellationToken ct)
@@ -115,3 +126,5 @@ internal sealed class KnowledgeIndex : IDisposable
         _tomur?.Dispose();
     }
 }
+
+internal sealed record KnowledgeHit(string EntryId, string Kind, string Text, double Score);

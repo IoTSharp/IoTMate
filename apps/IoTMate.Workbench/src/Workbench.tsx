@@ -39,7 +39,7 @@ import MarkdownContent from "./MarkdownContent";
 import { SonnetUser } from "./lib/sonnetApi";
 import { isClientSurface } from "./lib/nativeBridge";
 import { reasoningCapabilityForModel, reasoningChoiceLabel, reasoningEffortLabels, reasoningEfforts, type ModelReasoningMetadata, type ReasoningCapability, type ReasoningChoice, type ReasoningEffort } from "./modelReasoning";
-import { readTheme, themeFor, themeStyle, type TiboThemeId, writeTheme } from "./themes";
+import { readTheme, themeFor, themeStyle, type IoTMateThemeId, writeTheme } from "./themes";
 
 type WorkbenchMode = "chat" | "image";
 type MessageRole = "user" | "assistant";
@@ -106,10 +106,10 @@ type Props = {
   onSignOut?: () => void;
 };
 
-const CONVERSATIONS_STORAGE = "tibo.workbench.conversations";
-const PROJECTS_STORAGE = "tibo.workbench.projects.v1";
-const PREFERENCES_STORAGE = "tibo.workbench.preferences.v2";
-const MODEL_CACHE_STORAGE = "tibo.workbench.models.v2";
+const CONVERSATIONS_STORAGE = "iotmate.workbench.conversations";
+const PROJECTS_STORAGE = "iotmate.workbench.projects.v1";
+const PREFERENCES_STORAGE = "iotmate.workbench.preferences.v2";
+const MODEL_CACHE_STORAGE = "iotmate.workbench.models.v2";
 const MODEL_CACHE_TTL = 10 * 60 * 1000;
 
 const fallbackModels: ModelOption[] = [
@@ -131,9 +131,9 @@ const starterPrompts = [
 ];
 
 const textTemplates = {
-  "tibo-translate-text": "请将以下原文翻译成[目标语言]。保留原来的结构、专有名词和数字。\n\n原文\n",
-  "tibo-extract-text": "请从以下原文提取[字段列表]并输出 JSON。缺失字段填 null，每个已提取字段附上原文中的依据。\n\n原文\n",
-  "tibo-classify-text": "请从[候选分类]中为以下文本选择最合适的一项，给出一句依据。没有合适选项时返回待确认。\n\n原文\n",
+  "iotmate-translate-text": "请将以下原文翻译成[目标语言]。保留原来的结构、专有名词和数字。\n\n原文\n",
+  "iotmate-extract-text": "请从以下原文提取[字段列表]并输出 JSON。缺失字段填 null，每个已提取字段附上原文中的依据。\n\n原文\n",
+  "iotmate-classify-text": "请从[候选分类]中为以下文本选择最合适的一项，给出一句依据。没有合适选项时返回待确认。\n\n原文\n",
 };
 
 const makeConversation = (): Conversation => ({
@@ -177,7 +177,7 @@ const safeLoadProjects = (userId: number | string): Project[] => {
 
 const initials = (user: SonnetUser) => (user.username || user.email || "T").trim().slice(0, 1).toUpperCase();
 const formatDate = (value: number) => new Intl.DateTimeFormat("zh-CN", { hour: "2-digit", minute: "2-digit" }).format(value);
-const generatedImageMarkdown = /!\[[^\]]*\]\(\s*(?:<)?(?:https?:\/\/[^/\s)]+)?\/api\/tibo\/images\/[^)\s>]+(?:>)?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g;
+const generatedImageMarkdown = /!\[[^\]]*\]\(\s*(?:<)?(?:https?:\/\/[^/\s)]+)?\/api\/iotmate\/images\/[^)\s>]+(?:>)?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g;
 const visibleMessageContent = (content: string) => content.replace(generatedImageMarkdown, "").trim();
 const preferenceKey = (userId: number | string) => `${PREFERENCES_STORAGE}.${userId}`;
 const catalogKey = (userId: number | string) => `${MODEL_CACHE_STORAGE}.${userId}`;
@@ -337,20 +337,20 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
   const [chatModel, setChatModel] = useState<string>(() => String(initialPreferences.chatModel || sortModels(fallbackModels.filter(model => model.mode === "chat"))[0].id));
   const [imageModel, setImageModel] = useState<string>(() => String(initialPreferences.imageModel || sortModels(fallbackModels.filter(model => model.mode === "image"))[0].id));
   const [reasoningByModel, setReasoningByModel] = useState<Record<string, ReasoningChoice>>(() => readReasoningPreferences(initialPreferences, String(initialPreferences.chatModel || sortModels(fallbackModels.filter(model => model.mode === "chat"))[0].id)));
-  const [draft, setDraft] = useState(() => sessionStorage.getItem("tibo.pending_prompt") || "");
+  const [draft, setDraft] = useState(() => sessionStorage.getItem("iotmate.pending_prompt") || "");
   const [busy, setBusy] = useState(false);
   const [busyMode, setBusyMode] = useState<WorkbenchMode>("chat");
   const [notice, setNotice] = useState("");
   const [catalogBusy, setCatalogBusy] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [myTiboOpen, setMyTiboOpen] = useState(false);
+  const [myIoTMateOpen, setMyIoTMateOpen] = useState(false);
   const [aboutDialogOpen, setAboutDialogOpen] = useState(false);
   const [settingsSection, setSettingsSection] = useState<SettingsSection | null>(accountTab);
   const [projectsOpen, setProjectsOpen] = useState(true);
   const [recentsOpen, setRecentsOpen] = useState(true);
   const [collapsedProjects, setCollapsedProjects] = useState<string[]>([]);
   const [expandedProjectLists, setExpandedProjectLists] = useState<string[]>([]);
-  const [themeId, setThemeId] = useState<TiboThemeId>(() => readTheme(user.id));
+  const [themeId, setThemeId] = useState<IoTMateThemeId>(() => readTheme(user.id));
   const [libraryKind, setLibraryKind] = useState<PromptLibraryKind | null>(null);
   const [poseLibraryOpen, setPoseLibraryOpen] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
@@ -372,13 +372,13 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
     if (section === "about" && clientSurface) {
       setAboutDialogOpen(true);
       setSettingsSection(null);
-      setMyTiboOpen(false);
+      setMyIoTMateOpen(false);
       setMobileOpen(false);
       onCloseSettings?.();
       return;
     }
     setSettingsSection(section);
-    setMyTiboOpen(false);
+    setMyIoTMateOpen(false);
     setMobileOpen(false);
     if (section === "profile" || section === "payment" || section === "redeem" || section === "keys") onSettings(section);
     else onCloseSettings?.();
@@ -394,16 +394,16 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
       if (event.key === "Escape") {
         setContextMenu(null);
         if (aboutDialogOpen) { setAboutDialogOpen(false); return; }
-        if (myTiboOpen) { setMyTiboOpen(false); accountTriggerRef.current?.focus(); }
+        if (myIoTMateOpen) { setMyIoTMateOpen(false); accountTriggerRef.current?.focus(); }
         else setMobileOpen(false);
       }
     };
-    const outside = (event: PointerEvent) => { if (!accountMenuRef.current?.contains(event.target as Node)) setMyTiboOpen(false); };
+    const outside = (event: PointerEvent) => { if (!accountMenuRef.current?.contains(event.target as Node)) setMyIoTMateOpen(false); };
     document.addEventListener("keydown", handleKey);
     document.addEventListener("pointerdown", outside);
     return () => { document.removeEventListener("keydown", handleKey); document.removeEventListener("pointerdown", outside); };
-  }, [aboutDialogOpen, myTiboOpen, onSettings, onCloseSettings]);
-  useEffect(() => { if (myTiboOpen) accountMenuRef.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus(); }, [myTiboOpen]);
+  }, [aboutDialogOpen, myIoTMateOpen, onSettings, onCloseSettings]);
+  useEffect(() => { if (myIoTMateOpen) accountMenuRef.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus(); }, [myIoTMateOpen]);
   useEffect(() => { setThemeId(readTheme(user.id)); }, [user.id]);
   useEffect(() => {
     const close = () => setContextMenu(null);
@@ -427,7 +427,7 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
     : "default";
   const reasoningForRequest: ReasoningEffort | undefined = selectedModel.reasoning.status === "supported" && reasoningChoice !== "default" ? reasoningChoice : undefined;
   const theme = themeFor(themeId);
-  const selectTheme = (next: TiboThemeId) => { setThemeId(next); writeTheme(user.id, next); };
+  const selectTheme = (next: IoTMateThemeId) => { setThemeId(next); writeTheme(user.id, next); };
   const chooseReasoning = (choice: ReasoningChoice) => {
     setReasoningByModel(current => {
       if (choice === "default") {
@@ -473,7 +473,7 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
   };
 
   const loadConversation = async (id: string) => {
-    const response = await fetch(`/api/tibo/conversations/${id}`, { credentials: "include", headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) });
+    const response = await fetch(`/api/iotmate/conversations/${id}`, { credentials: "include", headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) });
     const detail = await readResponse(response) as { id: string; title: string; updatedAt: string; messages: Array<{ id: string; role: MessageRole; mode: WorkbenchMode; content: string; imageUrl?: string; createdAt: string }> };
     const mapped: Conversation = {
       id: detail.id,
@@ -490,11 +490,11 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
     creatingConversationRef.current = true;
     const load = async () => {
       try {
-        const response = await fetch("/api/tibo/conversations", { credentials: "include", headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) });
+        const response = await fetch("/api/iotmate/conversations", { credentials: "include", headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) });
         const summaries = await readResponse(response) as Array<{ id: string; title: string; updatedAt: string }>;
         if (cancelled) return;
         if (!summaries.length) {
-          const created = await readResponse(await fetch("/api/tibo/conversations", { method: "POST", credentials: "include", headers: { Accept: "application/json", "X-Tibo-Request": "1" }, signal: AbortSignal.timeout(20000) })) as { id: string; title: string; updatedAt: string };
+          const created = await readResponse(await fetch("/api/iotmate/conversations", { method: "POST", credentials: "include", headers: { Accept: "application/json", "X-IoTMate-Request": "1" }, signal: AbortSignal.timeout(20000) })) as { id: string; title: string; updatedAt: string };
           if (cancelled) return;
           setConversations([{ id: created.id, title: created.title, messages: [], messagesLoaded: true, updatedAt: Date.parse(created.updatedAt) || Date.now() }]);
           setActiveId(created.id);
@@ -539,7 +539,7 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
   useEffect(() => {
     void refreshModelCatalog("server");
   }, [user.id]);
-  useEffect(() => { sessionStorage.removeItem("tibo.pending_prompt"); }, []);
+  useEffect(() => { sessionStorage.removeItem("iotmate.pending_prompt"); }, []);
 
   useEffect(() => {
     const node = scrollRef.current;
@@ -595,7 +595,7 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
     const title = conversationDraft.trim();
     if (!title) return;
     try {
-      const response = await fetch(`/api/tibo/conversations/${conversationEditor.id}`, { method: "PATCH", credentials: "include", headers: { Accept: "application/json", "Content-Type": "application/json", "X-Tibo-Request": "1" }, body: JSON.stringify({ title }), signal: AbortSignal.timeout(20000) });
+      const response = await fetch(`/api/iotmate/conversations/${conversationEditor.id}`, { method: "PATCH", credentials: "include", headers: { Accept: "application/json", "Content-Type": "application/json", "X-IoTMate-Request": "1" }, body: JSON.stringify({ title }), signal: AbortSignal.timeout(20000) });
       if (!response.ok) throw new Error("会话改名未确认，请稍后刷新核对。");
       updateConversation(conversationEditor.id, current => ({ ...current, title, updatedAt: Date.now() }));
       setConversationEditor(null);
@@ -627,7 +627,7 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
     if (creatingConversationRef.current) return;
     creatingConversationRef.current = true;
     try {
-      const response = await fetch("/api/tibo/conversations", { method: "POST", credentials: "include", headers: { Accept: "application/json", "X-Tibo-Request": "1" }, signal: AbortSignal.timeout(20000) });
+      const response = await fetch("/api/iotmate/conversations", { method: "POST", credentials: "include", headers: { Accept: "application/json", "X-IoTMate-Request": "1" }, signal: AbortSignal.timeout(20000) });
       const next = await readResponse(response) as { id: string; title: string; updatedAt: string };
       const conversation: Conversation = { id: next.id, title: next.title, messages: [], messagesLoaded: true, updatedAt: Date.parse(next.updatedAt) || Date.now(), projectId };
       setProjectFilter(projectId || "all");
@@ -668,7 +668,7 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
   const removeConversation = async (event: React.MouseEvent, id: string) => {
     event.stopPropagation();
     try {
-      const response = await fetch(`/api/tibo/conversations/${id}`, { method: "DELETE", credentials: "include", headers: { "X-Tibo-Request": "1" }, signal: AbortSignal.timeout(20000) });
+      const response = await fetch(`/api/iotmate/conversations/${id}`, { method: "DELETE", credentials: "include", headers: { "X-IoTMate-Request": "1" }, signal: AbortSignal.timeout(20000) });
       if (!response.ok) throw new Error("删除会话未确认，请刷新核对。");
       const remaining = conversations.filter(item => item.id !== id);
       setConversations(remaining);
@@ -733,10 +733,10 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
         openComposer(model.mode);
       },
     }])),
-    "tibo-chat": { label: "打开", run: () => openComposer("chat") },
-    "tibo-image": { label: "打开", run: () => openComposer("image") },
-    "tibo-prompt-library": { label: "打开", run: () => openLibrary("writing") },
-    "tibo-pose-library": { label: "打开", run: openPoseLibrary },
+    "iotmate-chat": { label: "打开", run: () => openComposer("chat") },
+    "iotmate-image": { label: "打开", run: () => openComposer("image") },
+    "iotmate-prompt-library": { label: "打开", run: () => openLibrary("writing") },
+    "iotmate-pose-library": { label: "打开", run: openPoseLibrary },
     ...Object.fromEntries(Object.entries(textTemplates).map(([id, prompt]) => [id, {
       label: "使用模板",
       run: () => openComposer("chat", prompt),
@@ -759,9 +759,9 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
   };
 
   const generate = async (conversationId: string, prompt: string, selectedMode: WorkbenchMode, model: string, reasoning: ReasoningEffort | undefined, pose?: PoseSelection | null, onDelta?: (content: string) => void): Promise<GenerateResponse | StreamCompleteEvent> => {
-    const response = await fetch(`/api/tibo/conversations/${conversationId}/generate`, {
+    const response = await fetch(`/api/iotmate/conversations/${conversationId}/generate`, {
       method: "POST",
-      headers: { Accept: selectedMode === "chat" ? "text/event-stream" : "application/json", "Content-Type": "application/json", "X-Tibo-Request": "1" },
+      headers: { Accept: selectedMode === "chat" ? "text/event-stream" : "application/json", "Content-Type": "application/json", "X-IoTMate-Request": "1" },
       credentials: "include",
       body: JSON.stringify({
         prompt,
@@ -847,12 +847,12 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
     setMobileOpen(false);
     void loadConversation(conversation.id).catch(error => setNotice(error instanceof Error ? error.message : "会话读取失败，请重试。"));
   };
-  const renderConversation = (conversation: Conversation, nested = false) => <div key={conversation.id} draggable className={`workbench-conversation-row ${nested ? "is-nested" : ""} ${conversation.id === active?.id && !libraryKind && !poseLibraryOpen ? "is-active" : ""}`} onDragStart={event => { event.dataTransfer.setData("text/tibo-conversation", conversation.id); event.dataTransfer.effectAllowed = "move"; }} onContextMenu={event => openContextMenu(event, "conversation", conversation.id)}>
+  const renderConversation = (conversation: Conversation, nested = false) => <div key={conversation.id} draggable className={`workbench-conversation-row ${nested ? "is-nested" : ""} ${conversation.id === active?.id && !libraryKind && !poseLibraryOpen ? "is-active" : ""}`} onDragStart={event => { event.dataTransfer.setData("text/iotmate-conversation", conversation.id); event.dataTransfer.effectAllowed = "move"; }} onContextMenu={event => openContextMenu(event, "conversation", conversation.id)}>
     <button className="workbench-conversation-link" onClick={() => selectConversation(conversation)} title={conversation.title} aria-current={conversation.id === active?.id && !libraryKind && !poseLibraryOpen ? "page" : undefined}>{conversation.isPinned && <Pin size={12} />}<span>{conversation.title}</span></button>
     <button className="workbench-row-menu" aria-label={`${conversation.title} 菜单`} onClick={event => openContextMenuAt(event, "conversation", conversation.id)}><MoreHorizontal size={16} /></button>
   </div>;
 
-  return <div className={`tibo-workbench${clientSurface ? " has-native-chrome" : ""} theme-${theme.id}`} style={themeStyle(theme)}>
+  return <div className={`iotmate-workbench${clientSurface ? " has-native-chrome" : ""} theme-${theme.id}`} style={themeStyle(theme)}>
     {clientSurface && <NativeWindowChrome />}
     {aboutDialogOpen && <div className="workbench-about-dialog-backdrop" role="presentation" onMouseDown={() => setAboutDialogOpen(false)}>
       <section className="workbench-about-dialog" role="dialog" aria-modal="true" aria-labelledby="client-about-title" onMouseDown={event => event.stopPropagation()}>
@@ -882,13 +882,13 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
             const expanded = !collapsedProjects.includes(project.id);
             const projectConversations = visibleConversations.filter(item => item.projectId === project.id);
             const showAll = expandedProjectLists.includes(project.id);
-            return <div className="workbench-project-group" key={project.id} onDragOver={event => { event.preventDefault(); event.dataTransfer.dropEffect = "move"; }} onDrop={event => { event.preventDefault(); const id = event.dataTransfer.getData("text/tibo-conversation"); if (id) { moveConversationToProject(id, project.id); setCollapsedProjects(current => current.filter(item => item !== project.id)); } }}>
+            return <div className="workbench-project-group" key={project.id} onDragOver={event => { event.preventDefault(); event.dataTransfer.dropEffect = "move"; }} onDrop={event => { event.preventDefault(); const id = event.dataTransfer.getData("text/iotmate-conversation"); if (id) { moveConversationToProject(id, project.id); setCollapsedProjects(current => current.filter(item => item !== project.id)); } }}>
               <div className={`workbench-project-row ${projectFilter === project.id ? "is-active" : ""}`} onContextMenu={event => openContextMenu(event, "project", project.id)}><button className="workbench-project-toggle" aria-expanded={expanded} aria-controls={`project-chats-${project.id}`} title={project.workdir || project.name} onClick={() => { setProjectFilter(project.id); setCollapsedProjects(current => current.includes(project.id) ? current.filter(id => id !== project.id) : [...current, project.id]); }}>{expanded ? <FolderOpen size={18} /> : <Folder size={18} />}<span>{project.name}</span>{project.isPinned && <Pin size={12} />}</button><button className="workbench-row-menu" aria-label={`项目 ${project.name} 菜单`} onClick={event => openContextMenuAt(event, "project", project.id)}><MoreHorizontal size={16} /></button></div>
               {expanded && <div className="workbench-project-conversations" id={`project-chats-${project.id}`}>{projectConversations.slice(0, showAll ? undefined : 5).map(conversation => renderConversation(conversation, true))}{projectConversations.length > 5 && <button className="workbench-show-more" onClick={() => setExpandedProjectLists(current => showAll ? current.filter(id => id !== project.id) : [...current, project.id])}>{showAll ? "收起" : "显示更多"}</button>}{!projectConversations.length && <button className="workbench-project-empty" onClick={() => startConversation(project.id)}>新建会话，或拖动会话到这里</button>}</div>}
             </div>;
           })}{!visibleProjects.length && <button className="workbench-project-empty" onClick={() => openProjectEditor()}>创建项目，整理你的会话</button>}</div>}
         </section>
-        <section className="workbench-recent-list" aria-label="最近会话" onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); const id = event.dataTransfer.getData("text/tibo-conversation"); if (id) moveConversationToProject(id); }}>
+        <section className="workbench-recent-list" aria-label="最近会话" onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); const id = event.dataTransfer.getData("text/iotmate-conversation"); if (id) moveConversationToProject(id); }}>
           <div className="workbench-tree-heading"><button className="workbench-section-toggle" aria-expanded={recentsOpen} aria-controls="workbench-recent-chats" onClick={() => setRecentsOpen(open => !open)}>最近会话<ChevronDown size={14} className={recentsOpen ? "" : "is-collapsed"} /></button><button className="workbench-row-menu" aria-label="管理归档会话" onClick={() => openSettings("archived")}><Archive size={15} /></button><button className="workbench-row-menu" onClick={() => startConversation()} aria-label="新建最近会话"><SquarePen size={17} /></button></div>
           {recentsOpen && <div id="workbench-recent-chats">{visibleConversations.map(conversation => renderConversation(conversation))}{!visibleConversations.length && <p className="workbench-project-empty">暂无会话，点击“新建会话”开始。</p>}</div>}
         </section>
@@ -910,17 +910,17 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
       </div>}
 
       <div className="workbench-sidebar-bottom">
-        <div ref={accountMenuRef} className={`workbench-account-menu ${myTiboOpen ? "is-open" : ""}`}>
-          <button ref={accountTriggerRef} className="workbench-account-trigger" aria-haspopup="menu" aria-expanded={myTiboOpen} aria-controls={myTiboOpen ? "workbench-account-menu" : undefined} onClick={() => setMyTiboOpen(open => !open)} onKeyDown={event => { if (event.key === "ArrowUp" || event.key === "ArrowDown") { event.preventDefault(); setMyTiboOpen(true); } }}>
+        <div ref={accountMenuRef} className={`workbench-account-menu ${myIoTMateOpen ? "is-open" : ""}`}>
+          <button ref={accountTriggerRef} className="workbench-account-trigger" aria-haspopup="menu" aria-expanded={myIoTMateOpen} aria-controls={myIoTMateOpen ? "workbench-account-menu" : undefined} onClick={() => setMyIoTMateOpen(open => !open)} onKeyDown={event => { if (event.key === "ArrowUp" || event.key === "ArrowDown") { event.preventDefault(); setMyIoTMateOpen(true); } }}>
             <Settings size={20} />
             <span className="workbench-user-copy"><strong>我的 IoTMate</strong></span>
             <ChevronDown size={15} />
           </button>
-          {myTiboOpen && <div className="workbench-account-submenu" id="workbench-account-menu">
+          {myIoTMateOpen && <div className="workbench-account-submenu" id="workbench-account-menu">
             <div className="workbench-menu-identity"><strong>{user.username || user.email}</strong><span>{user.email}</span></div>
             <div className="workbench-account-links" role="menu" aria-label="我的 IoTMate 菜单" onKeyDown={event => {
               if (!["ArrowDown", "ArrowUp", "Home", "End", "Tab"].includes(event.key)) return;
-              if (event.key === "Tab") { setMyTiboOpen(false); return; }
+              if (event.key === "Tab") { setMyIoTMateOpen(false); return; }
               event.preventDefault();
               const items = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'));
               const current = items.indexOf(document.activeElement as HTMLButtonElement);
@@ -930,7 +930,7 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
               <button role="menuitem" onClick={() => openSettings()}><Settings size={18} /><span>设置</span><kbd>Ctrl + ,</kbd></button>
               <button role="menuitem" onClick={() => openSettings("help")}><CircleHelp size={18} /><span>帮助</span><ChevronLeft size={16} className="workbench-help-arrow" /></button>
               <button role="menuitem" onClick={() => openSettings("about")}><Info size={18} /><span>关于</span><ChevronLeft size={16} className="workbench-help-arrow" /></button>
-              {onSignOut && <button className="is-danger" role="menuitem" onClick={() => { setMyTiboOpen(false); onSignOut(); setMobileOpen(false); }}><LogOut size={18} /><span>退出登录</span></button>}
+              {onSignOut && <button className="is-danger" role="menuitem" onClick={() => { setMyIoTMateOpen(false); onSignOut(); setMobileOpen(false); }}><LogOut size={18} /><span>退出登录</span></button>}
             </div>
           </div>}
         </div>
@@ -952,7 +952,7 @@ export default function Workbench({ user, onUser, onSettings, accountTab = null,
         {catalogOpen ? <CatalogPanel key={user.id} userId={user.id} onClose={() => setCatalogOpen(false)} actions={catalogActions} /> : poseLibraryOpen ? <PoseLibraryPanel model={selectedModelId} models={imageModels} onModel={setImageModel} onSelect={usePose} onClose={() => setPoseLibraryOpen(false)} /> : libraryKind ? <PromptLibraryPanel key={libraryKind} kind={libraryKind} onUse={useLibraryPrompt} onClose={() => setLibraryKind(null)} /> : <div className="workbench-content">
           {!active?.messages.length ? <div className="workbench-welcome">
             <div className="workbench-welcome-mark"><Sparkles size={23} /></div>
-            <span className="workbench-kicker">TIBO WORKSPACE</span>
+            <span className="workbench-kicker">IOTMATE WORKSPACE</span>
             <h1>今天想做什么？</h1>
             <p>从一句话开始。你可以在同一个会话里继续对话，也可以切换到图片生成。</p>
             <div className="workbench-starters">{starterPrompts.map(({ icon: Icon, title, prompt }) => <button key={title} onClick={() => { if (title === "生成一张图片") chooseMode("image"); setDraft(prompt); }}><span className="starter-icon"><Icon size={16} /></span><span><strong>{title}</strong><small>{prompt}</small></span><ChevronLeft size={15} /></button>)}</div>

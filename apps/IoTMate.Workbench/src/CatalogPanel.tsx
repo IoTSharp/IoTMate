@@ -23,7 +23,7 @@ type Props = {
   actions: Partial<Record<string, { label: string; run: () => void }>>;
 };
 
-const savedKey = (userId: number | string) => `tibo.studio.catalog.saved.${userId}`;
+const savedKey = (userId: number | string) => `iotmate.studio.catalog.saved.${userId}`;
 const statusLabel: Record<string, string> = {
   built_in: "已内置",
   online: "上游在线服务",
@@ -66,7 +66,7 @@ export default function CatalogPanel({ userId, onClose, actions }: Props) {
     setBusy(true);
     setError("");
     try {
-      const response = await fetch("/api/tibo/catalog", { credentials: "include", headers: { Accept: "application/json", "X-Tibo-Request": "1" }, signal: AbortSignal.timeout(20000) });
+      const response = await fetch("/api/iotmate/catalog", { credentials: "include", headers: { Accept: "application/json", "X-IoTMate-Request": "1" }, signal: AbortSignal.timeout(20000) });
       if (!response.ok) throw new Error(`目录读取失败（${response.status}）`);
       const body = await response.json() as { items?: StudioCatalogItem[] };
       setItems(Array.isArray(body.items) ? body.items : []);

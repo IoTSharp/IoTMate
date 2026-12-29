@@ -23,7 +23,8 @@ internal sealed record Submission(string Title, string Kind, string Mode, string
     string? Base64, string? Id = null, int Version = 0);
 internal sealed record Entry(string Id, int Version, string Title, string Kind, string Mode, string Domain, string? ProjectType,
     string Visibility, string[] Members, string Text, string? Source, string? Commit, string? Filename,
-    string Digest, string? Image, string State, string Author, string? Reviewer, string? Note, DateTimeOffset Updated);
+    string Digest, string? Image, string State, string Author, string? Reviewer, string? Note, DateTimeOffset Updated,
+    string? AttachmentPath = null);
 internal sealed record Dashboard(UserRow[] Users, Specialty[] Domains, Specialty[] Projects, Entry[] Entries);
 internal sealed record Catalog(Member[] Users, Specialty[] Industries, Entry[] Entries)
 {
@@ -33,6 +34,8 @@ internal sealed record ModelMessage(string Role, string Content);
 internal sealed record ModelInput(string Model, ModelMessage[] Messages);
 internal sealed record ImageInput(string Model, string Prompt, string Size = "1024x1024",
     [property: JsonPropertyName("response_format")] string Format = "b64_json");
+internal sealed record SonnetDbIngestRequest(string[] Roots, bool Force, bool DryRun);
+internal sealed record SonnetDbSearchRequest(string Query, int K);
 
 internal sealed class PlatformException(string message, int status = 400) : Exception(message)
 {
@@ -54,6 +57,8 @@ internal sealed class PlatformException(string message, int status = 400) : Exce
 [JsonSerializable(typeof(Catalog))]
 [JsonSerializable(typeof(ModelInput))]
 [JsonSerializable(typeof(ImageInput))]
+[JsonSerializable(typeof(SonnetDbIngestRequest))]
+[JsonSerializable(typeof(SonnetDbSearchRequest))]
 [JsonSerializable(typeof(ModelMessage[]))]
 [JsonSerializable(typeof(AssistantQuery))]
 [JsonSerializable(typeof(AssistantReply))]
