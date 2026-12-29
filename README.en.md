@@ -6,7 +6,7 @@ IoTMate is a local-first AI engineering client for devices, protocols, HMI, code
 Code, devices, protocols, HMI and data in one engineering workspace.
 ```
 
-The desktop client is the primary product. `https://iotmate.net/` is the lightweight portal for product information, downloads, documentation, selected synchronization and backup controls. Local projects, device credentials, local models and execution remain on the client unless the user explicitly enables synchronization.
+The desktop client is the primary product. The [online workbench](https://iotmate.net/workbench) uses the existing Tibo account service for chat and image generation. Sign in again on the new domain. [Downloads](https://iotmate.net/download/) point to IoTMate Client and the updated browser extension. Local projects, device credentials, local models and execution remain on the client unless the user explicitly enables synchronization.
 
 The initial architecture uses C# and .NET 10, AtomUI for the native cross-platform desktop UI, Tomur for optional local AI, Couplet for local code intelligence, SonnetDB.Core for local engineering state, and GitCandy for versioned project synchronization.
 

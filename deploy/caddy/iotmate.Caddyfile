@@ -1,21 +1,84 @@
-# IoTMate production route template.
-# Apply only after reading the live Caddyfile and Compose service names.
+# Only these two site blocks are managed by the IoTMate release.
+http://tibo.pw, https://tibo.pw {
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        Referrer-Policy "no-referrer"
+        Cache-Control "no-store"
+    }
+    @desktop path /downloads/Tibo-0.1.1-windows-x64-setup.exe /downloads/Tibo-0.1.1-windows-x64.zip
+    redir @desktop https://iotmate.net/download/ 308
+    redir /downloads/tibo-extension-1.0.0.zip https://iotmate.net/extension/ 308
+    redir https://iotmate.net{uri} 308
+}
+
 iotmate.net {
-  encode zstd gzip
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "no-referrer"
+        Content-Security-Policy "frame-ancestors https://sonnet.vip https://sonnet.click"
+    }
 
-  header {
-    Strict-Transport-Security "max-age=31536000; includeSubDomains"
-    X-Content-Type-Options "nosniff"
-    X-Frame-Options "DENY"
-    Referrer-Policy "strict-origin-when-cross-origin"
-  }
+    # Explicit-key model traffic never traverses the browser session bridge.
+    @gateway path /v1 /v1/*
+    handle @gateway {
+        reverse_proxy sub2api:8080
+    }
 
-  @modelAPI path /v1 /v1/*
-  handle @modelAPI {
-    reverse_proxy sub2api:8080
-  }
+    @models {
+        method GET
+        path /api/online/models
+    }
+    handle @models {
+        rewrite * /v1/models
+        reverse_proxy tibo-web:8080
+    }
 
-  handle {
-    reverse_proxy iotmate-portal:8080
-  }
+    @extension {
+        method POST
+        path /api/online/chat/completions
+        header X-Tibo-Request 1
+    }
+    handle @extension {
+        rewrite * /v1/chat/completions
+        reverse_proxy tibo-web:8080
+    }
+
+    @online path /api/sonnet/* /api/tibo/*
+    handle @online {
+        reverse_proxy tibo-web:8080
+    }
+
+    # The existing workbench is a separate release. The portal remains static.
+    root * /srv/iotmate-online
+    @embedded {
+        path /
+        query ui_mode=embedded
+    }
+    handle @embedded {
+        header Cache-Control "no-store"
+        rewrite * /index.html
+        file_server
+    }
+    @workspace path /workbench /workbench/* /login /login/ /register /register/ /reset-password
+    handle @workspace {
+        header Cache-Control "no-store"
+        rewrite * /index.html
+        file_server
+    }
+
+    @bundle path /assets/index-*.js /assets/index-*.css /themes/*.svg /downloads/iotmate-extension-1.0.1.zip /build-info.json
+    handle @bundle {
+        file_server
+    }
+
+    @page path /docs /download /about /extension
+    redir @page {path}/ 308
+    @oldClient path /downloads/Tibo-0.1.1-windows-x64-setup.exe /downloads/Tibo-0.1.1-windows-x64.zip
+    redir @oldClient /download/ 308
+    redir /downloads/tibo-extension-1.0.0.zip /extension/ 308
+    handle {
+        reverse_proxy iotmate-portal:8080
+    }
 }

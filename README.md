@@ -10,9 +10,9 @@ IoTMate 是面向设备、协议、HMI、代码、数据和现场工程的 AI �
 
 IoTMate Client 是主战场。它在用户本机完成项目管理、代码理解、设备配置、协议调试、HMI 设计、本地 AI、构建测试和部署。
 
-`https://iotmate.net/` 是轻量官网门户，提供产品介绍、客户端下载、文档、设备资料、同步控制和备份入口。
+[iotmate.net](https://iotmate.net/) 提供[在线工作台](https://iotmate.net/workbench)、[客户端与浏览器扩展](https://iotmate.net/download/)和[文档](https://iotmate.net/docs/)。原 Tibo 用户可在新站使用原账号重新登录，继续对话和图片创作。桌面端统一为本仓库的 IoTMate Client，签名安装包待发布。
 
-云端不自动接管本地工程。用户选择同步后，IoTMate 使用 GitCandy 保存版本化工程资料。`/v1` 通过部署层映射到现有 `sonnet.vip` 模型网关。
+本地工程不会自动上传，GitCandy 目前提供同步前的只读预览。`/v1` 通过部署层映射到现有 `sonnet.vip` 模型网关。
 
 ## 组件关系
 

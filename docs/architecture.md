@@ -14,7 +14,8 @@ IoTMate Client
     └── SonnetDB.Core local state
 
 iotmate.net
-    ├── Portal
+    ├── Static portal
+    ├── Online workbench (separate release, existing account service)
     ├── Downloads
     ├── Documentation
     ├── Sync and backup controls
@@ -35,7 +36,7 @@ IoTMate Client is the primary engineering environment. The portal does not repla
 | Couplet | code indexing, code graph, retrieval and context packs | general database implementation |
 | SonnetDB.Core | embedded storage and index primitives | IoTMate code schema and MCP contracts |
 | GitCandy | remote Git repositories, LFS, collaboration and releases | local device control |
-| Portal | public content, downloads and sync control | local file access and device operations |
+| Portal | public content, documentation, downloads and workbench links | local file access and device operations |
 
 ## UI strategy
 

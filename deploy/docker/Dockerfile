@@ -11,6 +11,7 @@ RUN sed -i 's/11.0.101/11.0.100/' global.json \
 
 FROM mcr.microsoft.com/dotnet/runtime-deps:10.0
 WORKDIR /app
-COPY --from=build /out ./
+COPY --from=build /out/IoTMate.Portal ./IoTMate.Portal
+COPY --from=build /out/wwwroot/ ./wwwroot/
 EXPOSE 8080
 ENTRYPOINT ["/app/IoTMate.Portal"]

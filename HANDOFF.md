@@ -73,3 +73,13 @@
 - 客户端工作区页面新增 Git diff、构建、测试、诊断按钮和任务回执列表。
 - 客户端工作区页面现在还包含 hash-protected 文本编辑器、保存按钮、Git diff/commit preview 文本框和 C# Script blocked 状态按钮。保存使用选中文件的原始 SHA-256，检测到外部修改时拒绝覆盖。
 - 本轮构建通过，核心测试 16/16。包含编辑器和任务回执的最终 M2 Windows Native AOT 发布通过，隔离输出为 `artifacts/m2-aot-client-win-x64-3/IoTMate.exe`，文件大小 `30,652,416` bytes，SHA-256 为 `12bf316da97ad9f6444523c9db884566edfda61122c5faf06ed2a528ba76b339`。第一次同名输出目录发布返回无输出 exit 1，改用新的隔离目录后成功，未据第一次结果重复覆盖未知产物。
+
+## 2026-12-29 官网与在线工作台合并
+
+- IoTMate `main` 基线 `b50b04ff0fbd9c8d97854f368feb8dd05d25ad50`，工作台 `main` 基线 `36cbec218f818067bdf2e0432dc48600ee8dec17`。生产构建先于源码提交，构建信息中的 SHA 为上述基线。工作台和扩展的后续提交为 `0d30e2f57891918317da6afae5a6509f904995d8`，已回读 `origin/main` 确认一致。门户变更与本条记录一同提交。
+- `iotmate.net` 提供公开页面和原工作台，`tibo.pw` 的 HTTP 和 HTTPS 入口返回 308。旧 Windows 安装器和便携包跳转到 IoTMate 下载页。浏览器扩展更新为 1.0.1。原用户需要在新域名重新登录。
+- `sonnet.vip` 的用户菜单通过管理接口只更新了原 Tibo 项，回读显示其余设置未变。公开 CSP 已允许新工作台嵌入。未重启 Caddy、原在线 API、数据库或模型网关。
+- 门户 Linux amd64 Native AOT 镜像 `iotmate-portal:0.2.0-dev`，生产镜像 ID `sha256:78c23058b282a066c433a9ccf071209acfe8466409fdbef028a0fc6469ee8659`。四个运行时层复用，两个新层通过 SHA-256 核对，已确认运行容器、Compose 和本地镜像的配置 ID 与文件层一致。
+- 发布 `iotmate-online-20261229-01`。工作台归档 SHA-256 `c8e74ce06e71ef0a99fdb6930106e258bb8eff6c6a281dd17d9a3d329c424da3`。部署记录 `/opt/iotmate/deployment-manifest.txt`，备份 `/opt/iotmate/backups/online-20261229-01/`，包括菜单、旧 Compose、入口配置和部署记录。回退时还原原菜单 URL 及名称，校验嵌入策略。
+- Release 构建零警告、零错误，Core 16/16，页面静态检查、工作台类型检查及账号测试 10/10 通过。回环预演 22/22，公网 34/34，未登录业务入口 401，后台测试路径 404。门户健康正常，工作台 JS 和扩展 ZIP 摘要一致。未执行真实用户登录、图片和付费模型生成、浏览器扩展安装及客户端签名安装验收。
+- 已回收预演容器、临时服务及服务器中间文件。本地发布目录保留了 `release.tar`、`online.tar.gz` 和部分中间文件，均未纳入版本控制。桌面产品仍为 IoTMate Client，未发布未签名的桌面安装包。

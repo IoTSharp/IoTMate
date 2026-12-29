@@ -20,6 +20,9 @@
 
 ### Changed
 
+- 官网沿用 Tibo 在线页面风格，新增同源工作台、图片模式草稿、关于与扩展入口。下载页统一指向 IoTMate Client。
+- Caddy 配置将原站入口转到 IoTMate，区分网页会话和外部模型密钥请求。不存在的门户资源返回 404。
+
 - 将 IoTMate 自身的开源许可证从 MIT License 改为 GNU Lesser General Public License v3.0 only（LGPL-3.0-only）。
 
 ### Planned

@@ -1,41 +1,84 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="IoTMate 客户端下载和发布状态。" />
-  <title>IoTMate · 下载</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c20">
+  <meta name="description" content="IoTMate 原生工程客户端及浏览器扩展。">
+  <title>IoTMate · 客户端下载</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/iotmate-mark.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/portal.js"></script>
 </head>
 <body>
-  <div class="site-shell">
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="IoTMate 首页"><img src="/assets/brand/iotmate-mark.svg" alt="" width="40" height="40" /><span>IoT<span class="brand-accent">Mate</span></span></a>
-      <nav class="nav" aria-label="主导航"><a href="/">首页</a><a href="/docs">文档</a><a class="nav-github" href="https://github.com/IoTSharp/IoTMate">GitHub ↗</a></nav>
-    </header>
-    <main>
-      <section class="section" style="padding-top: 90px">
-        <div class="section-kicker">IOTMATE DOWNLOADS / 01</div>
-        <h1 style="font-size: clamp(3.5rem, 8vw, 7rem); margin-top: 22px">把工作台，<br /><em>带到现场。</em></h1>
-        <p class="hero-lede">IoTMate 客户端发布包会在 Native AOT、安装、签名和基础工作区流程通过独立门禁后出现在这里。</p>
-      </section>
-      <section class="section" style="padding-top: 70px">
-        <div class="workflow-panel">
-          <div class="workflow-copy"><div class="section-kicker">CURRENT RELEASE / 02</div><h2>初始化切片<br /><em>已经可构建。</em></h2><p>仓库当前提供 AtomUI/Avalonia 客户端、Minimal API 官网、品牌资源和集成合同。真实发布包仍需完成平台、安装和签名门禁。</p></div>
-          <div class="release-list">
-            <div><span class="status-mark status-ready"></span><strong>Windows x64 build</strong><small>本地 Release 构建已纳入验证</small></div>
-            <div><span class="status-mark status-track"></span><strong>Native AOT package</strong><small>发布物和安装旅程继续验证</small></div>
-            <div><span class="status-mark status-track"></span><strong>Linux / macOS packages</strong><small>平台矩阵尚未宣称完成</small></div>
-            <div><span class="status-mark status-track"></span><strong>Signed release</strong><small>正式签名和 checksums 待发布阶段</small></div>
+  <header class="site-header">
+    <a class="site-brand" href="/" aria-label="IoTMate 首页"><span class="site-brand-mark"><img src="/assets/brand/iotmate-mark.svg" alt="" width="31" height="31"></span><span>IoT<span class="site-brand-dot">Mate</span></span></a>
+    <nav id="nav" class="site-nav" aria-label="网站导航">
+      <a href="/">产品</a>
+      <a href="/download/" aria-current="page" class="is-active">下载</a>
+      <a href="/extension/">扩展</a>
+      <a href="/docs/">文档</a>
+      <a href="/about/">关于</a>
+    </nav>
+    <div class="site-header-actions">
+      <a class="header-session" href="/workbench">
+        <span class="header-session-dot"></span>
+        <span class="header-session-copy"><strong data-session>在线工作台</strong><small data-account>登录或注册</small></span>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0"/></svg>
+      </a>
+      <button type="button" class="mobile-menu" aria-label="网站导航" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </header>
+  <main class="subpage">
+    <section class="subpage-hero subpage-hero-with-art">
+      <div class="subpage-hero-copy">
+        <span class="section-kicker">IOTMATE / DOWNLOADS</span>
+        <h1>把工程带到<br><em>你的桌面。</em></h1>
+        <p>IoTMate Client 在本机打开项目、编辑文本、查看 Git 差异，运行 .NET 构建和测试。</p>
+        <div class="hero-actions"><a class="site-primary" href="#client-downloads">查看下载 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="site-text-button" href="/docs/">使用文档 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></div>
+      </div>
+      <figure class="subpage-hero-art">
+        <img src="/illustrations/download-hero.webp" alt="桌面工程与浏览器扩展使用场景">
+        <figcaption><span>IOTMATE / GUIDE</span><strong>一个客户端，处理本地工程。</strong></figcaption>
+      </figure>
+    </section>
+    <section id="client-downloads" class="download-tools section-wrap">
+      <div class="section-heading"><div><span class="section-kicker">DESKTOP / BROWSER</span><h2>选择你的入口。</h2></div></div>
+      <div class="download-tools-grid">
+        <article class="download-tool" id="release">
+          <div class="download-tool-top"><span class="download-tool-label">WINDOWS X64</span><span class="download-tool-version">开发预览</span></div>
+          <h3>IoTMate Client</h3>
+          <p class="download-tool-copy">Windows 原生客户端已通过本地构建验证。正式签名安装包尚未发布，目前可按照项目说明从源码构建。</p>
+          <div class="download-tool-actions">
+            <a class="download-link" href="https://github.com/IoTSharp/IoTMate#readme">源码与构建说明 ↗</a>
+            <a class="download-link-secondary" href="/workbench">先用在线版</a>
           </div>
-        </div>
-      </section>
-      <section class="section" style="padding-top: 70px">
-        <div class="section-header"><div><div class="section-kicker">FOLLOW THE BUILD / 03</div><h2>看得见代码，<br /><em>等得到发布。</em></h2></div><p>公开仓库保留真实入口、路线图和变更记录，不提供尚未生成的下载文件。</p></div>
-        <div class="hero-actions"><a class="button button-primary" href="https://github.com/IoTSharp/IoTMate">打开 GitHub <span>↗</span></a><a class="text-link" href="/docs">阅读文档 <span>↗</span></a></div>
-      </section>
-    </main>
-    <footer class="footer"><div><a class="brand" href="/"><img src="/assets/brand/iotmate-mark.svg" alt="" width="32" height="32" /><span>IoT<span class="brand-accent">Mate</span></span></a><p>工程从现场开始。</p></div><div class="footer-links"><a href="/">首页</a><a href="/docs">文档</a><a href="/health">健康检查</a></div><div class="footer-bottom"><span>© IoTSharp contributors</span><span>下载文件以公开发布回执为准</span></div></footer>
-  </div>
+          <p class="download-tool-meta">AtomUI / Avalonia · Native AOT · Linux 与 macOS 发布包待提供</p>
+        </article>
+        <article class="download-tool is-extension">
+          <div class="download-tool-top"><span class="download-tool-label">EDGE / CHROME</span><span class="download-tool-version">1.0.1</span></div>
+          <h3>网页总结器</h3>
+          <p class="download-tool-copy">在浏览器侧边栏总结网页或选中文本，使用当前 IoTMate 会话继续提问。</p>
+          <div class="download-tool-actions">
+            <a class="download-link" href="/downloads/iotmate-extension-1.0.1.zip" download>下载扩展包</a>
+            <a class="download-link-secondary" href="/extension/">安装说明</a>
+          </div>
+          <p class="download-tool-meta">Manifest V3 · 需解压后加载</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="site-footer-brand" href="/"><span class="site-brand-mark"><img src="/assets/brand/iotmate-mark.svg" alt="" width="31" height="31"></span><span>IoT<span class="site-brand-dot">Mate</span></span></a>
+    <div class="site-footer-links">
+      <a href="/">产品</a>
+      <a href="/download/">下载</a>
+      <a href="/extension/">扩展</a>
+      <a href="/docs/">文档</a>
+      <a href="/about/">关于</a>
+      <a href="https://github.com/IoTSharp/IoTMate">GitHub ↗</a>
+    </div>
+    <span class="site-footer-note">© 2026 IoTMate</span>
+  </footer>
 </body>
 </html>
