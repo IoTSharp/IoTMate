@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>平台管理 · IoTMate</title>
+  <link rel="icon" href="/assets/brand/iotmate-mark.svg">
+  <link rel="stylesheet" href="/admin/control.css">
+  <script defer src="/admin/control.js"></script>
+</head>
+<body>
+  <aside>
+    <a class="brand" href="/"><img width="34" height="34" alt="" src="/assets/brand/iotmate-mark.svg"> IoTMate</a>
+    <p class="caption">平台管理</p>
+    <nav hidden>
+      <button data-tab="library" class="active">知识库</button>
+      <button data-tab="review">待审核 <span id="pending"></span></button>
+      <button data-tab="users">用户管理</button>
+      <button data-tab="domains">领域与项目类型</button>
+    </nav>
+    <footer><a href="/account/">我的账户 ↗</a><a href="/workbench">在线工作台 ↗</a>
+      <small id="actor"></small><button id="exit" hidden>退出管理</button>
+    </footer>
+  </aside>
+  <main>
+    <section id="gate">
+      <div class="eyebrow">IOTMATE &nbsp; / &nbsp; ADMIN</div>
+      <h1>平台管理</h1>
+      <p>使用已授权的 IoTMate 管理员账户登录。</p>
+      <form id="login">
+        <label>邮箱<input name="email" type="email" autocomplete="username" required></label>
+        <label>密码<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+        <button class="primary">登录管理后台</button>
+        <button type="button" id="connect">使用已登录的在线账户</button>
+      </form>
+    </section>
+    <section id="console" hidden>
+      <div class="eyebrow">IOTMATE &nbsp; / &nbsp; CONTROL</div>
+      <header><h1 id="title">知识库</h1><button id="refresh">刷新</button><button class="primary" id="create">＋ 新增资料</button></header>
+      <p id="summary"></p>
+      <div id="filters">
+        <input id="q" placeholder="搜索标题、来源或内容" type="search" aria-label="搜索">
+        <select id="kind" aria-label="资料类别"></select><select id="sector" aria-label="领域"></select>
+        <select id="project" aria-label="项目类型"></select><select id="state" aria-label="审核状态"></select>
+      </div>
+      <div id="results"></div>
+    </section>
+    <output id="notice" role="status"></output>
+  </main>
+  <dialog id="editor">
+    <header><h2 id="heading"></h2><button id="close" aria-label="关闭">关闭</button></header>
+    <form id="edit">
+      <label>标题<input name="title" maxlength="120" required></label>
+      <div class="pair"><label>类别<select name="kind"></select></label><label>用途<select name="mode"></select></label></div>
+      <div class="pair"><label>行业领域<select name="domain"></select></label><label>工程类型<select name="projectType"></select></label></div>
+      <label>可见范围<select name="visibility"><option value="internal">内部存档 · 不参与生成</option><option value="private">私有 · 仅指定用户</option><option value="public">公开 · 全部已登录用户</option></select></label>
+      <label id="scope" hidden>授权用户（可多选）<select name="members" multiple size="4"></select></label>
+      <label>资料来源 / 仓库 HTTPS 地址<input name="source" maxlength="500" placeholder="请注明来源及使用授权"></label>
+      <label id="revision" hidden>完整 Git 提交号<input name="commit" maxlength="64"></label>
+      <label>正文、提示词或样图描述<textarea name="text" rows="7" maxlength="120000"></textarea></label>
+      <label>导入附件<input type="file" name="upload"><small id="format"></small></label>
+      <small>仅提交已脱敏且有权使用的资料。已发布内容修改后会下线，须重新审核。</small>
+      <button class="primary">提交审核</button>
+    </form>
+    <section id="detail" hidden></section>
+    <form id="newUser" hidden>
+      <label>邮箱<input name="email" type="email" autocomplete="off" required></label>
+      <label>初始密码<input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label>
+      <button class="primary">创建普通用户</button>
+    </form>
+    <form id="newDomain" hidden>
+      <label>领域名称<input name="domain" required maxlength="32" placeholder="例如 智慧矿山"></label><button class="primary">新增行业领域</button>
+    </form>
+    <output id="error" role="alert"></output>
+  </dialog>
+</body>
+</html>

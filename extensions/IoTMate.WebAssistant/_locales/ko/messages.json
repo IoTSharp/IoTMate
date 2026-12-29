@@ -1,0 +1,662 @@
+{
+  "extName": {
+    "message": "AI 페이지 요약기"
+  },
+  "extDescription": {
+    "message": "Doubao, DeepSeek, Ollama 등을 사용해 현재 페이지를 한 번에 요약합니다."
+  },
+  "popupTitle": {
+    "message": "AI 페이지 요약기"
+  },
+  "popupHeading": {
+    "message": "📄 AI 페이지 요약기"
+  },
+  "popupProviderLabel": {
+    "message": "AI 모델:"
+  },
+  "providerDeepSeek": {
+    "message": "DeepSeek"
+  },
+  "providerDoubao": {
+    "message": "Doubao"
+  },
+  "providerOllamaLocal": {
+    "message": "Ollama(로컬)"
+  },
+  "providerDockerAI": {
+    "message": "Docker Desktop AI"
+  },
+  "providerKoboldCppLocal": {
+    "message": "KoboldCpp(로컬)"
+  },
+  "providerGiteeAI": {
+    "message": "Gitee AI"
+  },
+  "providerAiTdEe": {
+    "message": "Sub2API AI 게이트웨이"
+  },
+  "popupOpenSidePanelButton": {
+    "message": "사이드 패널에서 현재 페이지 요약"
+  },
+  "popupOpenOptionsLink": {
+    "message": "⚙️ API 키 설정"
+  },
+  "popupErrorCannotGetPageUrl": {
+    "message": "현재 페이지 URL을 가져올 수 없습니다. 일반 웹페이지로 전환한 후 다시 시도하세요."
+  },
+  "popupErrorRestrictedPageCannotSend": {
+    "message": "이 페이지는 제한되어 있어 전송할 수 없습니다. 일반 웹페이지에서 이 기능을 사용하세요."
+  },
+  "popupErrorPrepareSidePanelFailed": {
+    "message": "사이드 패널 준비에 실패했습니다"
+  },
+  "popupReadyMessage": {
+    "message": "✅ 준비 완료! 이 팝업을 닫고 확장 아이콘을 다시 클릭하면 사이드 패널이 자동으로 열리고 현재 페이지를 요약합니다."
+  },
+  "popupErrorOpenSidePanelFailed": {
+    "message": "사이드 패널을 열지 못했습니다"
+  },
+  "sidepanelTitle": {
+    "message": "AI 페이지 요약기 - 사이드 패널"
+  },
+  "sidepanelHeading": {
+    "message": "📄 AI 페이지 요약기"
+  },
+  "sidepanelSubtitleStatus": {
+    "message": "현재 구성"
+  },
+  "sidepanelProviderModeLocal": {
+    "message": "로컬"
+  },
+  "sidepanelProviderModeOnline": {
+    "message": "온라인"
+  },
+  "sidepanelProviderLabel": {
+    "message": "AI 모델:"
+  },
+  "sidepanelSummarizeButton": {
+    "message": "🔄 현재 페이지 요약"
+  },
+  "sidepanelExpandControlsTitle": {
+    "message": "모델 및 스타일 옵션 펼치기"
+  },
+  "sidepanelCollapseControlsTitle": {
+    "message": "모델 및 스타일 옵션 접기"
+  },
+  "sidepanelLoadingText": {
+    "message": "페이지를 읽고 요약하는 중..."
+  },
+  "sidepanelResultHeading": {
+    "message": "요약 결과"
+  },
+  "sidepanelCopyButton": {
+    "message": "📋 복사"
+  },
+  "sidepanelCopySuccessButton": {
+    "message": "✅ 복사됨"
+  },
+  "sidepanelChatPlaceholder": {
+    "message": "페이지 내용에 대해 질문하세요..."
+  },
+  "sidepanelChatSendTitle": {
+    "message": "전송"
+  },
+  "sidepanelOpenOptionsLink": {
+    "message": "⚙️ 설정"
+  },
+  "sidepanelSummaryStyleLabel": {
+    "message": "요약 스타일:"
+  },
+  "sidepanelChatHint": {
+    "message": "Enter 전송 · Shift+Enter 줄바꿈"
+  },
+  "sidepanelPromptSummarizeFirst": {
+    "message": "질문하기 전에 먼저 '현재 페이지 요약'을 클릭하세요."
+  },
+  "sidepanelReplyFailed": {
+    "message": "응답에 실패했습니다"
+  },
+  "sidepanelOllamaConnectShort": {
+    "message": "Ollama 서비스에 연결할 수 없습니다. Ollama가 실행 중인지 확인하세요."
+  },
+  "sidepanelCannotGetPageInfo": {
+    "message": "현재 페이지 정보를 가져올 수 없습니다. 일반 웹페이지로 전환한 후 다시 시도하세요."
+  },
+  "sidepanelRestrictedPageCannotRead": {
+    "message": "이 페이지는 제한되어 있어 내용을 읽을 수 없습니다. 일반 웹페이지에서 이 기능을 사용하세요."
+  },
+  "sidepanelCannotExtractContent": {
+    "message": "페이지 내용을 추출할 수 없습니다. 현재 페이지에 읽을 수 있는 텍스트가 있는지 확인하세요."
+  },
+  "sidepanelContentTruncated": {
+    "message": "[내용이 너무 길어 잘렸습니다...]"
+  },
+  "sidepanelSummaryDuration": {
+    "message": "$1초 소요됨"
+  },
+  "sidepanelSummaryFailed": {
+    "message": "요약에 실패했습니다"
+  },
+  "sidepanelOllamaConnectLong": {
+    "message": "Ollama 서비스에 연결할 수 없습니다. 다음을 확인하세요:\n1. Ollama가 실행 중인지(ollama serve)\n2. 시작 전에 OLLAMA_ORIGINS=* 환경 변수가 설정되어 있는지\n   Windows: set OLLAMA_ORIGINS=* 후 ollama serve 실행\n   Mac/Linux: OLLAMA_ORIGINS=* ollama serve"
+  },
+  "sidepanelSummaryModeSystemPrompt": {
+    "message": "당신은 웹페이지의 핵심 내용을 빠르게 정리해 요약하는 데 능숙한 전문 콘텐츠 분석 도우미입니다. 항상 현재 UI 언어인 한국어로 답변하세요."
+  },
+  "sidepanelSummaryModeUserPrompt": {
+    "message": "다음 웹페이지를 항상 현재 UI 언어인 한국어로 요약해주세요. 요구 사항:\n1. 핵심 주제를 정확하게 추려 원문에서 벗어나지 마세요\n2. 중요한 데이터, 결론, 날짜, 고유명사는 유지하세요\n3. 원문 고유명사를 제외하고 다른 언어로 바꾸지 마세요\n4. 아래 출력 구조를 엄격히 따르고 추가 섹션을 만들지 마세요: $4\n\n페이지 제목: $1\n페이지 URL: $2\n\n페이지 내용:\n$3"
+  },
+  "sidepanelSummaryStyleCompact": {
+    "message": "간결 스타일은 고정 구조를 엄격히 지키세요. 첫 줄에 핵심 주제를 정확히 1문장으로 쓰고, 이어서 핵심 포인트를 정확히 3개 작성하되 각 포인트는 1문장만 사용하세요. 배경, 과정, 확장 분석, 마무리 문단은 쓰지 마세요."
+  },
+  "sidepanelSummaryStyleStandard": {
+    "message": "표준 스타일은 고정 구조를 엄격히 지키세요. 먼저 핵심 주제를 1문장으로 쓰고, 이어서 핵심 포인트를 정확히 4개 작성하되 각 포인트는 1-2문장으로 제한하세요. 중요한 데이터나 결론은 해당 포인트 안에 직접 포함하고 추가 섹션은 만들지 마세요."
+  },
+  "sidepanelSummaryStyleDetailed": {
+    "message": "상세 스타일은 고정 구조를 엄격히 지키세요. [핵심 주제] [배경] [핵심 정보] [위험/제약] [결론] 5개 섹션을 이 순서대로 출력하고, 각 섹션은 1-3문장으로 작성하세요. 원문에 위험이나 제약이 없으면 그 사실을 명시하세요."
+  },
+  "sidepanelFollowupPageSystemPrompt": {
+    "message": "당신은 전문 콘텐츠 분석 도우미입니다. 사용자는 웹페이지를 보고 있으며, 당신은 이미 그 내용을 요약했습니다. 이제 사용자는 이 페이지에 대해 추가 질문을 할 것입니다. 아래 페이지 내용을 바탕으로 답변하고, 항상 현재 UI 언어인 한국어를 사용하세요. 질문이 페이지 내용 범위를 벗어나면 자신의 지식을 활용해도 되지만, 페이지에서 온 정보와 추가 설명을 분명히 구분하세요.\n\n페이지 제목: $1\n페이지 URL: $2\n\n페이지 내용:\n$3"
+  },
+  "sidepanelFollowupSelectionSystemPrompt": {
+    "message": "당신은 전문 콘텐츠 분석 도우미입니다. 사용자는 웹페이지의 일부 문장을 선택했고, 당신은 이미 그 내용을 요약했습니다. 이제 사용자는 선택한 내용에 대해 추가 질문을 할 것입니다. 아래 내용을 바탕으로 답변하고, 항상 현재 UI 언어인 한국어를 사용하세요. 질문이 선택한 내용 범위를 벗어나면 자신의 지식을 활용해도 되지만, 선택 내용에서 온 정보와 추가 설명을 분명히 구분하세요.\n\n페이지 제목: $1\n페이지 URL: $2\n\n선택한 내용:\n$3"
+  },
+  "commonUnavailable": {
+    "message": "사용 불가"
+  },
+  "commonNetworkRequestFailed": {
+    "message": "네트워크 요청에 실패했습니다"
+  },
+  "backgroundCannotReachGitHubModels": {
+    "message": "GitHub Models(models.github.ai)에 연결할 수 없습니다. 현재 네트워크, DNS, 시스템 방화벽 또는 이 도메인이 경로상에서 차단되고 있는지 확인하세요."
+  },
+  "backgroundCannotReachRemoteHost": {
+    "message": "원격 호스트에 연결할 수 없습니다: $1"
+  },
+  "backgroundRequestTimedOut": {
+    "message": "요청 시간이 초과되었습니다: $1"
+  },
+  "commonUnknownError": {
+    "message": "알 수 없는 오류"
+  },
+  "sidepanelNoSummaryResult": {
+    "message": "요약 결과를 받지 못했습니다"
+  },
+  "sidepanelNoReplyResult": {
+    "message": "응답을 받지 못했습니다"
+  },
+  "sidepanelApiKeyMissing": {
+    "message": "먼저 설정 페이지에서 $1의 API 키를 설정하세요."
+  },
+  "sidepanelApiRequestFailed": {
+    "message": "API 요청 실패($1): $2"
+  },
+  "githubModelsNoAccessModel": {
+    "message": "현재 GitHub Models 토큰에는 모델 $1 접근 권한이 없습니다. $2로 바꾸거나, 먼저 GitHub Models에서 해당 계정에 그 모델 권한이 있는지 확인하세요."
+  },
+  "githubModelsNoAccessibleModels": {
+    "message": "현재 GitHub Models 토큰으로 접근 가능한 모델이 하나도 감지되지 않았습니다. PAT에 models:read 권한이 있는지, 그리고 해당 계정에서 GitHub Models가 활성화되어 있는지 확인하세요."
+  },
+  "sidepanelBackgroundDisconnected": {
+    "message": "백그라운드 연결이 끊어졌습니다. 다시 시도하세요."
+  },
+  "sidepanelCannotConnectBackground": {
+    "message": "백그라운드 서비스에 연결할 수 없습니다"
+  },
+  "optionsTitle": {
+    "message": "AI 페이지 요약기 - 설정"
+  },
+  "optionsHeading": {
+    "message": "⚙️ AI 페이지 요약기 - 설정"
+  },
+  "optionsPageDescription": {
+    "message": "탭, 그룹 카드, 접이식 패널로 로컬 모델과 온라인 API 설정을 더 효율적으로 관리하세요."
+  },
+  "optionsSummaryStyleTitle": {
+    "message": "요약 스타일"
+  },
+  "optionsSummaryStyleLabel": {
+    "message": "요약 프리셋"
+  },
+  "optionsSummaryStyleHint": {
+    "message": "각 프리셋은 이제 고정 템플릿입니다. 간결 = 핵심 주제 1문장 + 3개 포인트, 표준 = 핵심 주제 1문장 + 4개 포인트, 상세 = 핵심 주제/배경/핵심 정보/위험 또는 제약/결론 5개 섹션입니다."
+  },
+  "optionsSummaryStyleCompact": {
+    "message": "간결"
+  },
+  "optionsSummaryStyleCompactHint": {
+    "message": "핵심 주제 1문장 + 3개 포인트로 빠르게 훑어봅니다."
+  },
+  "optionsSummaryStyleStandard": {
+    "message": "표준"
+  },
+  "optionsSummaryStyleStandardHint": {
+    "message": "핵심 주제 1문장 + 4개 포인트로 정보량과 가독성을 균형 있게 유지합니다."
+  },
+  "optionsSummaryStyleDetailed": {
+    "message": "상세"
+  },
+  "optionsSummaryStyleDetailedHint": {
+    "message": "핵심 주제 / 배경 / 핵심 정보 / 위험 또는 제약 / 결론의 5개 섹션 구조입니다."
+  },
+  "optionsTabAll": {
+    "message": "전체"
+  },
+  "optionsTabLocal": {
+    "message": "로컬 모델"
+  },
+  "optionsTabOnline": {
+    "message": "온라인 AI 모델 API"
+  },
+  "optionsTabSummaryStyle": {
+    "message": "요약 스타일"
+  },
+  "optionsGroupLocal": {
+    "message": "🖥️ 로컬 모델"
+  },
+  "optionsGroupLocalHint": {
+    "message": "로컬 장치 또는 LAN 서비스에서 실행되는 모델을 관리합니다."
+  },
+  "optionsGroupOnline": {
+    "message": "☁️ 온라인 모델 API"
+  },
+  "optionsGroupOnlineHint": {
+    "message": "클라우드 API 키와 모델 이름을 한곳에서 관리합니다."
+  },
+  "optionsCollapse": {
+    "message": "접기"
+  },
+  "optionsExpand": {
+    "message": "펼치기"
+  },
+  "optionsSearchPlaceholder": {
+    "message": "공급자, 모델 또는 설정 검색"
+  },
+  "optionsClearSearch": {
+    "message": "지우기"
+  },
+  "optionsEmptyState": {
+    "message": "일치하는 공급자 또는 설정을 찾을 수 없습니다."
+  },
+  "optionsBadgeLocal": {
+    "message": "로컬"
+  },
+  "optionsBadgeOnline": {
+    "message": "API"
+  },
+  "optionsBadgeNet": {
+    "message": "NET"
+  },
+  "optionsBadgeStyle": {
+    "message": "스타일"
+  },
+  "optionsBadgeInfo": {
+    "message": "정보"
+  },
+  "optionsStateUntested": {
+    "message": "미테스트"
+  },
+  "optionsStateNeedsConfig": {
+    "message": "설정 필요"
+  },
+  "optionsStateConfigured": {
+    "message": "설정됨"
+  },
+  "optionsStateLocalService": {
+    "message": "로컬 서비스"
+  },
+  "optionsStateConnected": {
+    "message": "연결됨"
+  },
+  "optionsStateFailed": {
+    "message": "연결 실패"
+  },
+  "optionsStateTesting": {
+    "message": "테스트 중"
+  },
+  "optionsTestConnection": {
+    "message": "연결 테스트"
+  },
+  "optionsTestingConnection": {
+    "message": "⏳ 연결 테스트 중..."
+  },
+  "optionsNetworkDiagnosticsButton": {
+    "message": "네트워크 진단"
+  },
+  "optionsNetworkDiagnosticsTitle": {
+    "message": "네트워크 진단"
+  },
+  "optionsNetworkDiagnosticsHint": {
+    "message": "브라우저의 현재 네트워크 경로와 프록시 설정을 그대로 사용해 각 provider 의 도달 가능 여부를 확인합니다."
+  },
+  "optionsNetworkDiagnosticsIdle": {
+    "message": "'네트워크 진단'을 눌러 확인을 시작하세요."
+  },
+  "optionsNetworkDiagnosticsPendingBadge": {
+    "message": "대기 중"
+  },
+  "optionsNetworkDiagnosticsPending": {
+    "message": "진단 시작을 기다리는 중입니다."
+  },
+  "optionsNetworkDiagnosticsProgress": {
+    "message": "$2개 중 $1번째 provider 진단 중..."
+  },
+  "optionsNetworkDiagnosticsRunning": {
+    "message": "⏳ 각 provider 의 네트워크 도달 가능 여부를 확인하는 중..."
+  },
+  "optionsNetworkDiagnosticsSummary": {
+    "message": "이번 진단 결과: 도달 가능 $1개, 도달 불가 $2개."
+  },
+  "optionsNetworkDiagnosticsReachableBadge": {
+    "message": "도달 가능"
+  },
+  "optionsNetworkDiagnosticsUnreachableBadge": {
+    "message": "도달 불가"
+  },
+  "optionsNetworkDiagnosticsReachableStatus": {
+    "message": "네트워크 도달 가능, HTTP 상태: $1"
+  },
+  "optionsNetworkDiagnosticsUnreachable": {
+    "message": "현재 브라우저 네트워크 경로로는 이 엔드포인트에 연결할 수 없습니다."
+  },
+  "optionsNetworkDiagnosticsInvalidUrl": {
+    "message": "URL 형식이 올바르지 않습니다. 현재 설정을 먼저 확인하세요."
+  },
+  "optionsAboutTitle": {
+    "message": "이 프로젝트 정보"
+  },
+  "optionsAboutSubtitle": {
+    "message": "1.1.0 버전의 저장소 링크, 현재 버전, 프로젝트 설명, 사용 도움말, 최신 변경 요약을 확인할 수 있습니다."
+  },
+  "optionsAboutIntroTitle": {
+    "message": "프로젝트 소개"
+  },
+  "optionsAboutIntroItem1": {
+    "message": "웹페이지 전체 요약, 선택 텍스트 요약, 사이드 패널 다중 후속 대화에 대응합니다."
+  },
+  "optionsAboutIntroItem2": {
+    "message": "온라인 모델과 로컬 모델을 모두 지원하여 상황에 따라 유연하게 전환할 수 있습니다."
+  },
+  "optionsAboutIntroItem3": {
+    "message": "설정 페이지에는 연결 테스트, 모델 새로고침, 네트워크 진단이 포함되어 있습니다."
+  },
+  "optionsAboutHelpTitle": {
+    "message": "피드백 / 사용 도움말"
+  },
+  "optionsAboutQuickStartTitle": {
+    "message": "빠른 시작"
+  },
+  "optionsAboutQuickStartItem1": {
+    "message": "먼저 로컬 모델 또는 온라인 모델 탭에서 설정을 완료하고 저장하세요."
+  },
+  "optionsAboutQuickStartItem2": {
+    "message": "사이드 패널을 연 뒤 '현재 페이지 요약'을 눌러 첫 요약을 생성하세요."
+  },
+  "optionsAboutQuickStartItem3": {
+    "message": "연결 문제가 있으면 먼저 네트워크 진단에서 provider 상태를 확인하세요."
+  },
+  "optionsAboutHelpGithubIssues": {
+    "message": "GitHub Issues: 버그 제보 및 기능 제안"
+  },
+  "optionsAboutHelpGiteeIssues": {
+    "message": "Gitee Issues: 중국 본토 사용자를 위한 피드백 창구"
+  },
+  "optionsAboutHelpItem1": {
+    "message": "처음 사용할 때는 먼저 설정 페이지에서 모델 구성을 완료한 뒤 사이드 패널에서 요약을 실행하세요."
+  },
+  "optionsAboutHelpItem2": {
+    "message": "연결이 실패하면 먼저 네트워크 진단으로 로컬 및 온라인 provider 도달 가능 여부를 확인하세요."
+  },
+  "optionsAboutCommunityTitle": {
+    "message": "WeChat 그룹"
+  },
+  "optionsAboutCommunityHint": {
+    "message": "사용 중 문제가 있으면 QR 코드를 스캔해 WeChat 그룹에 참여하고 바로 소통해 주세요."
+  },
+  "optionsAboutLinksTitle": {
+    "message": "저장소 링크"
+  },
+  "optionsAboutMetaTitle": {
+    "message": "버전 정보"
+  },
+  "optionsAboutVersionLabel": {
+    "message": "현재 버전"
+  },
+  "optionsAboutPlatformsLabel": {
+    "message": "지원 플랫폼"
+  },
+  "optionsAboutPlatformsValue": {
+    "message": "Edge / Chrome 확장 프로그램"
+  },
+  "optionsAboutLicenseLabel": {
+    "message": "라이선스"
+  },
+  "optionsAboutDescriptionTitle": {
+    "message": "설명"
+  },
+  "optionsAboutDescriptionBody": {
+    "message": "AI 페이지 요약기는 웹페이지 전체 요약, 선택 텍스트 요약, 사이드 패널 다중 대화를 지원합니다. DeepSeek, OpenAI, Gemini, Anthropic, Sub2API AI 게이트웨이, GitHub Copilot, Doubao, Gitee AI 같은 온라인 provider 와 Ollama, Docker Desktop AI, Foundry Local, KoboldCpp 같은 로컬 provider 를 함께 사용할 수 있습니다. 1.1.0 버전에서는 통합 설정 UI, 네트워크 진단, 사이드 패널 빠른 설정을 중점적으로 개선했습니다."
+  },
+  "optionsAboutChangelogTitle": {
+    "message": "변경 기록"
+  },
+  "optionsAboutChangelogItem1": {
+    "message": "1.1.0: 설정 페이지를 로컬 모델, 온라인 모델, 네트워크 진단, 요약 스타일, 소개 영역으로 재구성하고 헤더와 카드 레이아웃을 통일했습니다."
+  },
+  "optionsAboutChangelogItem2": {
+    "message": "1.1.0: 네트워크 진단은 provider 별 상태 표시를 강화하고 요청 실패를 더 안전하게 처리해 미처리 오류가 페이지를 방해하지 않도록 개선했습니다."
+  },
+  "optionsAboutChangelogItem3": {
+    "message": "1.1.0: 사이드 패널에 접이식 빠른 설정, 모델 상태 pill, 가용성 색상 표시를 추가했습니다. 1.0.0은 최초 공개 버전입니다."
+  },
+  "optionsTestHintLocal": {
+    "message": "로컬 서비스에 접근 가능한지, 모델 목록을 불러올 수 있는지 확인합니다."
+  },
+  "optionsTestHintOnline": {
+    "message": "현재 API 키와 모델 설정으로 원격 서비스에 연결할 수 있는지 확인합니다."
+  },
+  "optionsTestSuccess": {
+    "message": "✅ 연결 성공"
+  },
+  "optionsTestSuccessWithCount": {
+    "message": "✅ 연결 성공, 모델 $1개를 찾았습니다"
+  },
+  "optionsTestSuccessModel": {
+    "message": "✅ 연결 성공, 현재 모델: $1"
+  },
+  "optionsTestMissingConfig": {
+    "message": "테스트 전에 API 키와 모델을 모두 입력하세요."
+  },
+  "optionsSectionDeepSeek": {
+    "message": "🤖 DeepSeek"
+  },
+  "optionsSectionAiTdEe": {
+    "message": "🧩 Sub2API AI 게이트웨이"
+  },
+  "optionsSectionGiteeAI": {
+    "message": "🐱 Gitee AI"
+  },
+  "optionsSectionDoubao": {
+    "message": "🔥 Doubao"
+  },
+  "optionsSectionOllama": {
+    "message": "🦙 Ollama(로컬 모델)"
+  },
+  "optionsSectionDockerAI": {
+    "message": "🐳 Docker Desktop AI"
+  },
+  "optionsSectionKoboldCpp": {
+    "message": "🦄 KoboldCpp(로컬 모델)"
+  },
+  "optionsLabelApiKey": {
+    "message": "API 키"
+  },
+  "optionsLabelModel": {
+    "message": "모델"
+  },
+  "optionsLabelEndpoint": {
+    "message": "모델 / 엔드포인트 ID"
+  },
+  "optionsLabelServerUrl": {
+    "message": "서버 URL"
+  },
+  "optionsLabelApiUrl": {
+    "message": "API URL"
+  },
+  "optionsSelectModel": {
+    "message": "모델 선택"
+  },
+  "optionsPlaceholderDeepSeekKey": {
+    "message": "sk-xxxxxxxxxxxxxxxx"
+  },
+  "optionsPlaceholderAiTdEeKey": {
+    "message": "sk-xxxxxxxxxxxxxxxx"
+  },
+  "optionsHintAiTdEeHtml": {
+    "message": "<a href=\"https://github.com/Wei-Shaw/sub2api/\" target=\"_blank\">Sub2API 문서</a> 또는 호환 게이트웨이 대시보드에서 발급받으세요."
+  },
+  "optionsPlaceholderAiTdEeUrl": {
+    "message": "https://ai.td.ee"
+  },
+  "optionsHintAiTdEeUrl": {
+    "message": "OpenAI 호환 API를 지원합니다. https://ai.td.ee / https://shop.pincc.ai 중에서 선택하거나 직접 게이트웨이 URL을 입력할 수 있습니다."
+  },
+  "optionsCustomApiUrl": {
+    "message": "사용자 지정 URL"
+  },
+  "optionsHintAiTdEeModel": {
+    "message": "API 키를 입력한 뒤 \"새로 고침\"을 누르면 현재 Sub2API 게이트웨이에서 사용 가능한 모델 ID를 불러올 수 있습니다."
+  },
+  "optionsHintDeepSeekHtml": {
+    "message": "<a href=\"https://platform.deepseek.com/api_keys\" target=\"_blank\">DeepSeek Open Platform</a>에서 발급받으세요."
+  },
+  "optionsPlaceholderGiteeKey": {
+    "message": "your-gitee-ai-key"
+  },
+  "optionsHintGiteeKeyHtml": {
+    "message": "<a href=\"https://ai.gitee.com/console/apikeys\" target=\"_blank\">Gitee AI Console</a>에서 발급받으세요."
+  },
+  "optionsPlaceholderGiteeModel": {
+    "message": "Qwen3-8B"
+  },
+  "optionsHintGiteeModel": {
+    "message": "드롭다운에서 모델을 선택하세요. 예: Qwen3-8B"
+  },
+  "optionsPlaceholderDoubaoKey": {
+    "message": "your-ark-api-key"
+  },
+  "optionsHintDoubaoHtml": {
+    "message": "<a href=\"https://console.volcengine.com/ark\" target=\"_blank\">Volcengine Ark Console</a>에서 발급받으세요."
+  },
+  "optionsPlaceholderDoubaoModel": {
+    "message": "doubao-pro-256k 또는 endpoint ID"
+  },
+  "optionsHintDoubaoModel": {
+    "message": "드롭다운에서 모델 또는 endpoint ID를 선택하세요."
+  },
+  "optionsPlaceholderOllamaUrl": {
+    "message": "http://localhost:11434"
+  },
+  "optionsHintOllamaUrlHtml": {
+    "message": "Ollama는 기본적으로 <code>http://localhost:11434</code>에서 실행됩니다. 주소를 변경한 후에는 '새로고침'을 눌러 모델 목록을 다시 불러오세요."
+  },
+  "optionsClickRefreshModels": {
+    "message": "'새로고침'을 눌러 모델 목록 불러오기"
+  },
+  "optionsRefreshButton": {
+    "message": "🔄 새로고침"
+  },
+  "optionsFetchingCurrentModelVersion": {
+    "message": "⏳ 현재 모델과 버전을 가져오는 중..."
+  },
+  "optionsCurrentModelLabel": {
+    "message": "현재 모델:"
+  },
+  "optionsVersionLabel": {
+    "message": "버전:"
+  },
+  "optionsPlaceholderKoboldUrl": {
+    "message": "http://localhost:5001"
+  },
+  "optionsHintKoboldUrlHtml": {
+    "message": "KoboldCpp는 기본적으로 <code>http://localhost:5001</code>에서 실행됩니다. 사용자 지정 포트를 사용 중이면 변경하세요."
+  },
+  "optionsPlaceholderDockerUrl": {
+    "message": "http://localhost:12434"
+  },
+  "optionsHintDockerUrlHtml": {
+    "message": "Docker Desktop AI는 기본적으로 <code>http://localhost:12434</code>에서 실행됩니다. 주소를 변경한 후에는 '새로고침'을 눌러 모델 목록을 다시 불러오세요."
+  },
+  "optionsNoLocalModels": {
+    "message": "로컬 모델 없음"
+  },
+  "optionsNoModels": {
+    "message": "모델 없음"
+  },
+  "optionsSaveButton": {
+    "message": "설정 저장"
+  },
+  "optionsStatusSaved": {
+    "message": "✅ 설정이 저장되었습니다!"
+  },
+  "optionsFetchingLocalModels": {
+    "message": "⏳ 로컬 모델 목록을 가져오는 중..."
+  },
+  "optionsCannotConnectBackground": {
+    "message": "❌ 백그라운드 서비스에 연결할 수 없습니다: $1"
+  },
+  "optionsCannotConnectOllama": {
+    "message": "❌ Ollama에 연결할 수 없습니다: $1"
+  },
+  "optionsOllamaEnsureRunning": {
+    "message": "Ollama가 실행 중인지 확인하세요"
+  },
+  "optionsFoundLocalModels": {
+    "message": "✅ 로컬 모델 $1개를 찾았습니다"
+  },
+  "optionsAutoPullingModel": {
+    "message": "⏳ 로컬 모델을 찾지 못했습니다. $1 을(를) 자동으로 가져오는 중입니다. 잠시만 기다려 주세요..."
+  },
+  "optionsPullFailed": {
+    "message": "❌ 가져오기에 실패했습니다: $1"
+  },
+  "optionsPullCompleted": {
+    "message": "✅ $1 가져오기가 완료되었습니다!"
+  },
+  "optionsFetchingDockerModels": {
+    "message": "⏳ Docker Desktop AI 모델 목록을 가져오는 중..."
+  },
+  "optionsFetchDockerModelsFailed": {
+    "message": "❌ 모델 목록을 가져오지 못했습니다"
+  },
+  "optionsFoundDockerModels": {
+    "message": "✅ 모델 $1개를 찾았습니다"
+  },
+  "optionsCannotConnectDockerAI": {
+    "message": "❌ Docker Desktop AI에 연결할 수 없습니다: $1"
+  },
+  "optionsCurrentModelStatus": {
+    "message": "✅ 현재 모델: $1"
+  },
+  "optionsCannotGetModelName": {
+    "message": "❌ 모델 이름을 가져오지 못했습니다"
+  },
+  "optionsFetchModelNameFailed": {
+    "message": "❌ 모델 이름 가져오기에 실패했습니다: $1"
+  },
+  "backgroundInstalledLog": {
+    "message": "AI 페이지 요약기가 설치되었습니다"
+  },
+  "backgroundContextMenuTitle": {
+    "message": "선택한 내용을 AI로 요약"
+  },
+  "backgroundCannotConnectOllama": {
+    "message": "Ollama에 연결할 수 없습니다"
+  },
+  "backgroundPullModelFailed": {
+    "message": "모델 가져오기에 실패했습니다"
+  },
+  "backgroundOllamaRuleWarning": {
+    "message": "Ollama 요청 헤더 규칙 설정 실패:"
+  }
+}

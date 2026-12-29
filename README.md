@@ -8,9 +8,15 @@ IoTMate 是面向设备、协议、HMI、代码、数据和现场工程的 AI �
 
 ## 产品边界
 
+IoTMate 还提供三个清晰分工的入口。下载后的 Client 负责真正的物联网工程实施。Online 负责问答、写作、作图和简单网页业务。Admin 负责平台账户、领域、提示词、范文、文档模板、文档规范、技能、Git 资料、样图和审核。
+
+按领域筛选知识并交给模型生成的能力称为领域感知的检索增强生成（domain-aware RAG）。后台资料通过审核、可见范围、行业领域、项目类型和用途筛选后进入 SonnetDB。客户端项目可以选择 HMI、数据采集、设备接入、协议适配、边缘网关、自动控制、时序分析、数字孪生、告警运维和平台集成等类型。详情见[平台账户与领域知识](docs/design/platform-control.md)。
+
 IoTMate Client 是主战场。它在用户本机完成项目管理、代码理解、设备配置、协议调试、HMI 设计、本地 AI、构建测试和部署。
 
-[iotmate.net](https://iotmate.net/) 提供[在线工作台](https://iotmate.net/workbench)、[客户端与浏览器扩展](https://iotmate.net/download/)和[文档](https://iotmate.net/docs/)。原 Tibo 用户可在新站使用原账号重新登录，继续对话和图片创作。桌面端统一为本仓库的 IoTMate Client，签名安装包待发布。
+[iotmate.net](https://iotmate.net/) 提供[在线工作台](https://iotmate.net/workbench)、图片创作、[IoTMate 浏览器助手](https://iotmate.net/extension/)、[客户端](https://iotmate.net/download/)和[文档](https://iotmate.net/docs/)。现有在线账号可在新站重新登录，继续对话和图片创作。浏览器助手把网页或选中文本带入同一工作台，桌面端统一为本仓库的 IoTMate Client，签名安装包待发布。
+
+在线工作台、在线账户与图片 API、IoTMate 浏览器助手和姿势导入工具都已归并到本仓库，分别位于 `apps/IoTMate.Workbench`、`apps/IoTMate.OnlineApi`、`extensions/IoTMate.WebAssistant` 和 `tools/pose-gallery`。这些产品组件不再以 Tibo 仓库作为源码依赖。
 
 本地工程不会自动上传，GitCandy 目前提供同步前的只读预览。`/v1` 通过部署层映射到现有 `sonnet.vip` 模型网关。
 
@@ -47,6 +53,10 @@ IoTMate/
 │   ├── IoTMate.Client/           AtomUI/Avalonia 原生客户端
 │   ├── IoTMate.Client.Abstractions/ 平台 UI 合同
 │   └── IoTMate.Portal/           Minimal API 和静态官网
+├── apps/
+│   ├── IoTMate.Workbench/        在线工作台源码
+│   └── IoTMate.OnlineApi/        在线账户、会话和图片 API 源码
+├── extensions/IoTMate.WebAssistant/ IoTMate 浏览器助手源码
 ├── tests/IoTMate.Core.Tests/     核心合同测试
 ├── Directory.Build.props
 ├── Directory.Packages.props
@@ -75,6 +85,12 @@ dotnet publish src/IoTMate.Portal/IoTMate.Portal.csproj -c Release -r linux-x64
 ```
 
 ## 文档导航
+
+## 平台入口
+
+- /account/ 用于 IoTMate 账户登录、sub2api 账户绑定和默认行业设置。
+- /admin/ 用于管理员账户、领域和知识资产审核。
+- /workbench 保持在线轻业务定位。客户端的项目、设备和工程目录操作仍由原生 Client 完成。
 
 - [架构](docs/architecture.md)
 - [路线图](ROADMAP.md)

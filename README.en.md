@@ -6,9 +6,11 @@ IoTMate is a local-first AI engineering client for devices, protocols, HMI, code
 Code, devices, protocols, HMI and data in one engineering workspace.
 ```
 
-The desktop client is the primary product. The [online workbench](https://iotmate.net/workbench) uses the existing Tibo account service for chat and image generation. Sign in again on the new domain. [Downloads](https://iotmate.net/download/) point to IoTMate Client and the updated browser extension. Local projects, device credentials, local models and execution remain on the client unless the user explicitly enables synchronization.
+The desktop client is the primary product. IoTMate brings chat, image creation, the [IoTMate Web Assistant](https://iotmate.net/extension/), and local engineering into one product direction. The [online workbench](https://iotmate.net/workbench) keeps the existing account service, so existing users can sign in again on the new domain. The browser assistant brings a page or selected text into the same workbench. [Downloads](https://iotmate.net/download/) point to IoTMate Client and IoTMate Web Assistant. Local projects, device credentials, local models and execution remain on the client unless the user explicitly enables synchronization.
 
 The initial architecture uses C# and .NET 10, AtomUI for the native cross-platform desktop UI, Tomur for optional local AI, Couplet for local code intelligence, SonnetDB.Core for local engineering state, and GitCandy for versioned project synchronization.
+
+The repository also contains the IoTMate online workbench in `apps/IoTMate.Workbench`, the online account and generation API in `apps/IoTMate.OnlineApi`, and the `IoTMate Web Assistant` source in `extensions/IoTMate.WebAssistant`. The former Tibo repository is no longer a source dependency for these product components.
 
 M0 project initialization is complete. The M1 native client foundation now includes the main window, navigation, tool panel, status bar, file and folder pickers, workspace authorization, local preferences, in-window notifications, a Windows tray adapter and a Windows Native AOT publish. M2 is now implementing the workspace engineering slice with bounded browsing, hash-protected text editing, .NET/NuGet recognition, Git diff and commit preview, and bounded build, test and diagnostic task receipts.
 

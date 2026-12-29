@@ -15,6 +15,14 @@ src/IoTMate.Portal/wwwroot/download/*.zip
 src/IoTMate.Portal/wwwroot/download/*.exe
 src/IoTMate.Portal/wwwroot/download/*.dmg
 src/IoTMate.Portal/wwwroot/download/*.AppImage
+apps/IoTMate.Workbench/node_modules/
+apps/IoTMate.Workbench/dist/
+apps/IoTMate.Workbench/output/
+apps/IoTMate.Workbench/tsconfig.tsbuildinfo
+apps/IoTMate.Workbench/public/downloads/*.zip
+apps/IoTMate.Workbench/public/downloads/*.exe
+apps/IoTMate.Workbench/public/downloads/*.dmg
+apps/IoTMate.Workbench/public/downloads/*.AppImage
 .local/
 .tmp/
 secrets/

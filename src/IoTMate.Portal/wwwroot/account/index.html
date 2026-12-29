@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>我的账户 · IoTMate</title>
+  <link rel="icon" href="/assets/brand/iotmate-mark.svg">
+  <link rel="stylesheet" href="/admin/control.css">
+  <script defer src="/account/account.js"></script>
+</head>
+<body>
+  <aside>
+    <a class="brand" href="/"><img width="34" height="34" alt="" src="/assets/brand/iotmate-mark.svg"> IoTMate</a>
+    <p class="caption">我的账户</p>
+    <footer><a href="/workbench">在线工作台 ↗</a><a href="/download/">下载工程客户端 ↗</a><a id="admin" href="/admin/" hidden>平台管理 ↗</a></footer>
+  </aside>
+  <main>
+    <section id="gate">
+      <div class="eyebrow">IOTMATE &nbsp; / &nbsp; ACCOUNT</div>
+      <h1>我的账户</h1>
+      <form id="login" hidden>
+        <label>登录方式<select id="method"><option value="online">在线账户 · sub2api 联合登录</option><option value="local">IoTMate 本地账户</option></select></label>
+        <label>邮箱<input name="email" type="email" required autocomplete="username"></label>
+        <label>密码<input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+        <button class="primary">登录</button>
+        <a href="/register">注册在线账户 ↗</a>
+      </form>
+      <form id="challenge" hidden><label>双因素验证码<input name="code" required maxlength="12" autocomplete="one-time-code"></label><button class="primary">验证</button></form>
+      <form id="profile" hidden>
+        <strong id="email"></strong>
+        <p id="connection"></p>
+        <label>默认行业领域<select id="domain"></select></label>
+        <small>适用于问答、写作、作图与未指定领域的客户端项目。可在发送时临时切换。</small>
+        <button class="primary">保存偏好</button>
+        <label>IoTMate 本地密码<input id="localPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" placeholder="可选，设置后可独立登录 IoTMate"></label>
+        <button type="button" class="primary" id="savePassword">保存本地密码</button>
+        <button type="button" id="link">绑定当前同邮箱在线账户</button>
+        <button type="button" id="logout">退出账户</button>
+      </form>
+      <output id="notice" role="status"></output>
+    </section>
+  </main>
+</body>
+</html>

@@ -152,6 +152,7 @@ public partial class App : Application
     {
         var navigation = new StackPanel { Spacing = 8 };
         AddNavigation(navigation, "⌂", "工作区", "workspace");
+        AddNavigation(navigation, "▤", "工程项目", "engineering");
         AddNavigation(navigation, "⌁", "设备与协议", "devices");
         AddNavigation(navigation, "◇", "代码知识", "code");
         AddNavigation(navigation, "▦", "工程资料", "documents");
@@ -326,6 +327,7 @@ public partial class App : Application
         _contentHost.Content = section switch
         {
             "workspace" => BuildWorkspaceView(),
+            "engineering" => BuildEngineeringView(),
             "settings" => BuildSettingsView(),
             "devices" => BuildPlaceholderView("设备与协议", "M6 将接入 MQTT、HTTP、Modbus、串口和协议帧工具。M1 保留导航和工具面板边界。"),
             "code" => BuildPlaceholderView("代码知识", "Couplet MCP v1 已有 Core 合同探针。M2 先提供本地工作区和项目识别。"),
@@ -411,6 +413,9 @@ public partial class App : Application
         AButton blockedScript = ActionButton("C# Script 状态", "#3A2028", "#FFB4C0");
         blockedScript.Click += (_, _) => ShowBlockedScriptState(blockedScript);
         actions.Children.Add(chooseWorkspace);
+        var projectSettings = ActionButton("创建或配置项目", "#17232B", "#E8F0EA");
+        projectSettings.Click += (_, _) => SwitchSection("engineering");
+        actions.Children.Add(projectSettings);
         actions.Children.Add(chooseFile);
         actions.Children.Add(refresh);
         actions.Children.Add(diff);

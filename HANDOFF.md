@@ -1,5 +1,34 @@
 # IoTMate 交接记录
 
+## 2026-12-29 平台账户与领域知识切片
+
+- 工作目录：D:\source\IoTMate，分支：main。
+- 本轮增加 IoTMate Client、Online 和 Admin 的分工说明。
+- Portal 增加 /account/ 和 /admin/ 页面，提供本地账户、sub2api 绑定、默认领域、管理员、审核目录和 SonnetDB RAG 管理。
+- Tibo API 增加平台身份校验、账户停用门禁和本地账户登录后的在线会话桥接。桥接使用配置的 Platform:BridgeKey，不传递密码或上游令牌。
+- Client 增加工程项目创建、10 种物联网工程类型、行业选择、默认行业、临时行业和领域助手。
+- 知识资料按用途、行业、工程类型、可见范围和审核状态管理。Git 资料使用无凭据 HTTPS、完整提交号和 ZIP 快照。资料不会 checkout 或执行。
+- 服务端索引使用 SonnetDB.Core 5.3.0，stream 为 iotmate-approved。私有资料在检索前按用户授权转换为 allowed document ID 集合。
+- 平台持久目录必须位于静态文件根目录之外。管理员初始配置、在线地址、桥接密钥和模型配置应通过安全部署配置注入。
+- 本轮只修改源码和文档，没有提交、生产部署或公开发送。
+
+### 本轮验证
+
+- IoTMate Portal、Client 和 Core Release build PASS，0 warning / 0 error。
+- Tibo API Release build PASS，0 warning / 0 error。
+- IoTMate.Core.Tests PASS，19/19。
+- Portal Native AOT 分析随 Release build PASS。
+- Portal Native AOT Windows 发布 PASS，产物大小 36,427,776 bytes，SHA-256 为 7204bb9c55c80b9340d219ee0940290b67814768174a80c1b098afaae71d3975。
+- Client Native AOT Windows 发布 PASS，产物大小 31,376,896 bytes，SHA-256 为 1e4955b5d8e04e018d5a36b4227f53fb8c9d2c3221c41325d50fb21f8e079811。
+- 后台脚本和账户脚本使用 Node 语法检查 PASS。
+
+### 仍需单独验收
+
+- 真实 Platform:OnlineUrl、Platform:BridgeKey、管理员初始化和同域 Cookie 回读。
+- 真实 sub2api 登录、双因素、账户停用和线上工作台无感登录。
+- 真实 Tomur embedding、模型问答/作图质量、SonnetDB 生产目录容量和检索指标。
+- Portal 与 Tibo API 生产部署、Caddy 路由、公开 HTTPS、Linux/macOS 客户端窗口和物联网现场设备。
+
 ## 当前状态
 
 - 日期：2026-12-25 Asia/Shanghai

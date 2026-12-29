@@ -1,0 +1,1709 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-i18n-title="optionsTitle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoTMate Web Assistant - Settings</title>
+  <style>
+    html:not([data-i18n-ready]) body {
+      visibility: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+      color: #1f2937;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    }
+
+    .page-shell {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(229, 231, 235, 0.9);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      padding: 28px;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .header-copy h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .header-copy p {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .page-save-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .page-save-actions .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #047857;
+      font-size: 13px;
+      transform-origin: center;
+    }
+
+    .page-save-actions .status::before {
+      content: "✓";
+      font-weight: 700;
+    }
+
+    .page-save-actions .status.is-celebrating {
+      animation: saveStatusPop 0.45s ease;
+    }
+
+    @keyframes saveStatusPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.86) translateY(-4px);
+      }
+
+      70% {
+        opacity: 1;
+        transform: scale(1.05) translateY(0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .tab-bar {
+      display: flex;
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px;
+      background: #eef2ff;
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #4338ca;
+      padding: 10px 16px;
+      flex: 1 1 0;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.16);
+      color: #312e81;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar.is-placeholder {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .toolbar-actions-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .summary-style-panel {
+      margin-bottom: 20px;
+      padding: 0;
+      border-radius: 20px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .summary-style-panel .panel-head {
+      margin-bottom: 0;
+      padding: 18px 20px;
+      background: linear-gradient(135deg, #f8fafc, #eef2ff);
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .summary-style-panel .panel-content {
+      margin-top: 0;
+      padding: 18px 20px 20px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .panel-head-main {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .panel-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+    }
+
+    .panel-title-icon svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .diagnostics-title-icon {
+      background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 45%, #fca5a5 100%);
+      box-shadow: 0 8px 18px rgba(249, 115, 22, 0.18);
+    }
+
+    .summary-style-title-icon {
+      background: linear-gradient(135deg, #dbeafe 0%, #c4b5fd 50%, #fbcfe8 100%);
+      box-shadow: 0 8px 18px rgba(99, 102, 241, 0.18);
+    }
+
+    .about-title-icon {
+      background: linear-gradient(135deg, #bbf7d0 0%, #a7f3d0 45%, #bfdbfe 100%);
+      box-shadow: 0 8px 18px rgba(14, 165, 233, 0.16);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .panel-subtitle {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #6b7280;
+    }
+
+    .panel-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      margin-top: 0;
+    }
+
+    .panel-actions[data-save-actions-slot] {
+      min-width: 176px;
+    }
+
+    .panel-content {
+      margin-top: 2px;
+    }
+
+    .summary-style-control label {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .summary-style-control > label:first-child {
+      margin-top: 0;
+    }
+
+    .summary-style-select {
+      display: none;
+    }
+
+    .summary-style-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .summary-style-option {
+      width: 100%;
+      margin-top: 0;
+      padding: 16px 14px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      color: #334155;
+      box-shadow: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .summary-style-option:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+      border-color: #c7d2fe;
+    }
+
+    .summary-style-option.is-selected {
+      background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%);
+      border-color: #818cf8;
+      color: #312e81;
+      box-shadow: 0 14px 26px rgba(99, 102, 241, 0.12);
+    }
+
+    .summary-style-option.is-selected .summary-style-option-desc {
+      color: #4338ca;
+    }
+
+    .summary-style-option-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .summary-style-option-desc {
+      display: block;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #64748b;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 260px;
+      padding: 10px 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .search-wrap input {
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      background: transparent;
+    }
+
+    .search-wrap input:focus {
+      box-shadow: none;
+    }
+
+    .search-icon {
+      color: #6b7280;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .search-icon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .search-clear {
+      margin-top: 0;
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+      white-space: nowrap;
+    }
+
+    .provider-group {
+      margin-bottom: 20px;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .group-header {
+      padding: 18px 20px;
+      background: linear-gradient(135deg, #f8fafc, #eef2ff);
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .group-badge,
+    .provider-badge,
+    .provider-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .group-badge {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .group-badge.local,
+    .provider-badge.local {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .group-badge.online,
+    .provider-badge.online {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+
+    .group-badge.style {
+      background: #e0e7ff;
+      color: #4338ca;
+    }
+
+    .group-badge.info {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .group-subtitle {
+      margin-top: 0;
+    }
+
+    .group-content {
+      padding: 18px 20px 20px;
+    }
+
+    .provider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .provider-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      background: #f9fafb;
+      overflow: hidden;
+    }
+
+    .provider-card > summary {
+      min-height: 96px;
+      box-sizing: border-box;
+      list-style: none;
+      padding: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      background: #fff;
+    }
+
+    .provider-card > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .provider-card > summary::after {
+      content: "▾";
+      color: #6b7280;
+      font-size: 14px;
+      transition: transform 0.2s ease;
+      margin-left: 10px;
+    }
+
+    .provider-card[open] > summary::after {
+      transform: rotate(180deg);
+    }
+
+    .provider-summary-main {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .provider-summary-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+      min-height: 28px;
+    }
+
+    .provider-summary-label {
+      min-width: 0;
+      line-height: 1.35;
+    }
+
+    .provider-state {
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #6b7280;
+    }
+
+    .provider-state::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.9;
+    }
+
+    .provider-state.info {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .provider-state.success {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+
+    .provider-state.warning {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #b45309;
+    }
+
+    .provider-state.error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #dc2626;
+    }
+
+    .provider-card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 16px 18px 18px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .card-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-note {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 4px;
+      margin-top: 10px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.14);
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 24px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.9; }
+
+    .page-save-actions button {
+      margin-top: 0;
+    }
+
+    .btn-sm {
+      margin-top: 0;
+      min-height: 34px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+    }
+
+    .action-btn-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 6px;
+    }
+
+    .action-btn-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      fill: currentColor;
+    }
+
+    .btn-secondary {
+      background: #6b7280;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: #374151;
+      border: 1px solid #d1d5db;
+    }
+
+    .model-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .model-row select,
+    .model-row input {
+      flex: 1;
+    }
+    .ollama-status {
+      margin-top: 8px;
+      font-size: 12px;
+      padding: 8px;
+      border-radius: 6px;
+      display: none;
+    }
+    .ollama-status.info {
+      display: block;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+    }
+    .ollama-status.error {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+    }
+    .ollama-status.success {
+      display: block;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #059669;
+    }
+    .hint {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+    .koboldcpp-meta {
+      margin-bottom: 8px;
+    }
+    .meta-label {
+      font-size: 13px;
+      color: #6b7280;
+    }
+    .meta-label-spaced {
+      margin-left: 16px;
+    }
+    .meta-value {
+      font-size: 13px;
+      color: #1e40af;
+    }
+    .meta-refresh-btn {
+      margin-left: 8px;
+    }
+
+    .status {
+      margin-top: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      margin-top: 12px;
+      padding: 20px;
+      border: 1px dashed #c7d2fe;
+      border-radius: 16px;
+      background: #f8fafc;
+      color: #6b7280;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .diagnostics-panel {
+      margin-bottom: 20px;
+      padding: 0;
+      border-radius: 20px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .diagnostics-panel .panel-head {
+      margin-bottom: 0;
+      padding: 18px 20px;
+      background: linear-gradient(135deg, #f8fafc, #eef2ff);
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .diagnostics-panel .panel-content {
+      margin-top: 0;
+      padding: 18px 20px 20px;
+    }
+
+    .diagnostics-hint,
+    .diagnostics-summary {
+      font-size: 13px;
+      color: #6b7280;
+      margin: 4px 0 0;
+      line-height: 1.6;
+    }
+
+    .diagnostics-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      align-items: stretch;
+    }
+
+    .diagnostic-item {
+      display: flex;
+      flex-direction: column;
+      min-height: 148px;
+      height: 100%;
+      box-sizing: border-box;
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .diagnostic-item.success {
+      border-color: #a7f3d0;
+      background: #ecfdf5;
+    }
+
+    .diagnostic-item.error {
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .diagnostic-item.info {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+    }
+
+    .diagnostic-item.warning {
+      border-color: #fde68a;
+      background: #fffbeb;
+    }
+
+    .diagnostic-item.pending {
+      border-color: #d1d5db;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .diagnostic-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .diagnostic-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .diagnostic-badge {
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .diagnostic-item.success .diagnostic-badge {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .diagnostic-item.error .diagnostic-badge {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .diagnostic-item.info .diagnostic-badge {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .diagnostic-item.warning .diagnostic-badge {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .diagnostic-item.pending .diagnostic-badge {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .diagnostic-message,
+    .diagnostic-endpoint {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #4b5563;
+      word-break: break-word;
+    }
+
+    .diagnostic-message {
+      flex: 1;
+    }
+
+    .diagnostic-endpoint {
+      margin-top: 6px;
+      color: #6b7280;
+    }
+
+    .about-panel {
+      margin-bottom: 20px;
+      padding: 0;
+      border-radius: 20px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .about-panel .panel-head {
+      margin-bottom: 0;
+      padding: 18px 20px;
+      background: linear-gradient(135deg, #f8fafc, #eef2ff);
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .about-panel .panel-content {
+      margin-top: 0;
+      padding: 18px 20px 20px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .about-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 180px;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      background: rgba(255, 255, 255, 0.96);
+      box-sizing: border-box;
+    }
+
+    .about-card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: #111827;
+    }
+
+    .about-card p,
+    .about-card li,
+    .about-card a {
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .about-card p,
+    .about-card ul {
+      margin: 0;
+      color: #4b5563;
+    }
+
+    .about-card ul {
+      padding-left: 18px;
+    }
+
+    .about-card a {
+      color: #2563eb;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .about-card a:hover {
+      text-decoration: underline;
+    }
+
+    .about-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .about-qr-card {
+      min-height: 420px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .about-qr-card h3,
+    .about-qr-card p {
+      width: 100%;
+    }
+
+    .about-qr-card p {
+      margin-bottom: 12px;
+    }
+
+    .about-qr-image {
+      width: 100%;
+      max-width: none;
+      flex: 1 1 auto;
+      min-height: 260px;
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      object-fit: contain;
+    }
+
+    .about-meta {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 12px;
+      color: #4b5563;
+    }
+
+    .about-meta strong {
+      color: #111827;
+    }
+
+    .toolbar-actions .btn-sm,
+    .model-row .btn-sm,
+    .meta-refresh-btn,
+    .page-save-actions .btn-sm {
+      min-width: 96px;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 16px;
+      }
+
+      .page-shell {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      .page-header,
+      .panel-head,
+      .group-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .tab-bar {
+        width: 100%;
+      }
+
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .summary-style-control {
+        width: 100%;
+      }
+
+      .summary-style-options {
+        grid-template-columns: 1fr;
+      }
+
+      .header-actions {
+        justify-content: stretch;
+      }
+
+      .panel-actions[data-save-actions-slot] {
+        min-width: 0;
+      }
+
+      .tab-btn {
+        flex: 1 1 calc(50% - 8px);
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 0;
+      }
+
+      .page-shell {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 16px;
+      }
+
+      .header-copy h1 {
+        font-size: 24px;
+      }
+
+      .provider-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-btn {
+        flex: 1 1 100%;
+      }
+
+      .model-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .provider-card > summary {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 900px) and (min-width: 641px) {
+      .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="page-header">
+      <div class="header-copy">
+        <h1 class="iotmate-extension-brand"><img src="icons/icon128.png" alt=""> <span data-i18n="optionsHeading">IoTMate 浏览器助手 · 设置</span></h1>
+        <p data-i18n="optionsPageDescription">Use tabs, grouped cards, and collapsible rows to manage local and online model settings more efficiently.</p>
+      </div>
+      <div class="header-actions hidden" id="page-save-actions-park">
+        <div class="page-save-actions hidden" id="page-save-actions">
+          <button id="save-btn" class="btn-sm">
+            <span class="action-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 3h11.59L21 7.41V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v14h14V8.24L15.76 5H15v4a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5H5Zm3 0v4h5V5H8Zm1 8h6v2H9v-2Z"/>
+              </svg>
+            </span>
+            <span data-i18n="optionsSaveButton">Save settings</span>
+          </button>
+          <p class="status hidden" id="status" data-i18n="optionsStatusSaved">鉁?Settings saved!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar" role="tablist" aria-label="Settings tabs">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="local" data-i18n="optionsTabLocal">Local models</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="online" data-i18n="optionsTabOnline">Online models</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="diagnostics" data-i18n="optionsNetworkDiagnosticsTitle">网络诊断</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="summary-style" data-i18n="optionsTabSummaryStyle">总结风格</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="about" data-i18n="optionsTabAbout">关于</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10.5 4a6.5 6.5 0 1 0 4.03 11.6l4.44 4.43 1.06-1.06-4.43-4.44A6.5 6.5 0 0 0 10.5 4Zm0 1.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <input type="text" id="provider-search" data-i18n-placeholder="optionsSearchPlaceholder" placeholder="Search providers, models, or settings">
+        <button type="button" class="search-clear hidden" id="clear-search-btn" data-i18n="optionsClearSearch">Clear</button>
+      </div>
+    </div>
+
+    <section class="summary-style-panel hidden" id="summary-style-panel">
+      <div class="panel-head">
+        <div class="panel-head-main">
+          <div class="panel-title-row">
+            <span class="panel-title-icon summary-style-title-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#4338ca" d="M6 5h12v2H6V5Zm0 6h12v2H6v-2Zm0 6h8v2H6v-2Zm10-1 3 2-3 2v-4Zm-1-8 3 2-3 2V8Z"/>
+              </svg>
+            </span>
+            <p class="panel-title" data-i18n="optionsSummaryStyleTitle">总结风格</p>
+            <span class="group-badge style" data-i18n="optionsBadgeStyle">STYLE</span>
+          </div>
+          <p class="panel-subtitle" data-i18n="optionsSummaryStyleHint">统一控制不同模型的摘要长度与细节密度。推荐使用“标准”，需要更短或更完整时再切换。</p>
+        </div>
+        <div class="panel-actions" data-save-actions-slot="summary-style"></div>
+      </div>
+      <div class="summary-style-control panel-content">
+        <label for="summary-style" data-i18n="optionsSummaryStyleLabel">总结档位</label>
+        <select id="summary-style" class="summary-style-select" aria-hidden="true" tabindex="-1">
+          <option value="compact" data-i18n="optionsSummaryStyleCompact">简洁</option>
+          <option value="standard" data-i18n="optionsSummaryStyleStandard">标准</option>
+          <option value="detailed" data-i18n="optionsSummaryStyleDetailed">详细</option>
+        </select>
+        <div class="summary-style-options" role="listbox" aria-label="Summary style options">
+          <button type="button" class="summary-style-option" data-summary-style-option="compact">
+            <span class="summary-style-option-title" data-i18n="optionsSummaryStyleCompact">简洁</span>
+            <span class="summary-style-option-desc" data-i18n="optionsSummaryStyleCompactHint">1 句主旨 + 3 个要点，适合快速扫读。</span>
+          </button>
+          <button type="button" class="summary-style-option" data-summary-style-option="standard">
+            <span class="summary-style-option-title" data-i18n="optionsSummaryStyleStandard">标准</span>
+            <span class="summary-style-option-desc" data-i18n="optionsSummaryStyleStandardHint">1 句主旨 + 4 个要点，信息完整、节奏均衡。</span>
+          </button>
+          <button type="button" class="summary-style-option" data-summary-style-option="detailed">
+            <span class="summary-style-option-title" data-i18n="optionsSummaryStyleDetailed">详细</span>
+            <span class="summary-style-option-desc" data-i18n="optionsSummaryStyleDetailedHint">主旨 / 背景 / 关键信息 / 风险或限制 / 结论 五段结构。</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="diagnostics-panel hidden" id="network-diagnostics-panel">
+      <div class="panel-head">
+        <div class="panel-head-main">
+          <div class="panel-title-row">
+            <span class="panel-title-icon diagnostics-title-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#7c2d12" d="M12 4a8 8 0 0 1 8 8h-2a6 6 0 1 0-12 0H4a8 8 0 0 1 8-8Zm0 4a4 4 0 0 1 4 4h-2a2 2 0 1 0-4 0H8a4 4 0 0 1 4-4Zm0 5.25A1.75 1.75 0 1 1 10.25 15 1.75 1.75 0 0 1 12 13.25ZM6 15h2a4 4 0 0 0 8 0h2a6 6 0 0 1-12 0Z"/>
+              </svg>
+            </span>
+            <p class="panel-title" data-i18n="optionsNetworkDiagnosticsTitle">网络诊断</p>
+            <span class="group-badge online" data-i18n="optionsBadgeNet">NET</span>
+          </div>
+          <p class="panel-subtitle diagnostics-hint" data-i18n="optionsNetworkDiagnosticsHint">诊断会沿用浏览器当前的网络路径与代理设置，对各 provider 做可达性检查。</p>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn-sm" id="network-diagnostics-btn">
+            <span class="action-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4a8 8 0 0 1 8 8h-2a6 6 0 1 0-12 0H4a8 8 0 0 1 8-8Zm0 4a4 4 0 0 1 4 4h-2a2 2 0 1 0-4 0H8a4 4 0 0 1 4-4Zm0 5.25A1.75 1.75 0 1 1 10.25 15 1.75 1.75 0 0 1 12 13.25ZM6 15h2a4 4 0 0 0 8 0h2a6 6 0 0 1-12 0Z"/>
+              </svg>
+            </span>
+            <span data-i18n="optionsNetworkDiagnosticsButton">网络诊断</span>
+          </button>
+        </div>
+      </div>
+      <div class="panel-content">
+        <p class="diagnostics-summary" id="network-diagnostics-summary" data-i18n="optionsNetworkDiagnosticsIdle">点击“网络诊断”开始检查。</p>
+        <div class="diagnostics-list" id="network-diagnostics-results"></div>
+      </div>
+    </section>
+
+    <section class="about-panel hidden" id="about-panel">
+      <div class="panel-head">
+        <div class="panel-head-main">
+          <div class="panel-title-row">
+            <span class="panel-title-icon about-title-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#0f766e" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm0 4a1.25 1.25 0 1 0 0 2.5A1.25 1.25 0 0 0 12 7Zm-1 4v6h2v-6h-2Z"/>
+              </svg>
+            </span>
+            <p class="panel-title" data-i18n="optionsAboutTitle">关于这个项目</p>
+            <span class="group-badge info" data-i18n="optionsBadgeInfo">INFO</span>
+          </div>
+          <p class="panel-subtitle" data-i18n="optionsAboutSubtitle">查看项目仓库、当前版本、项目介绍、使用帮助以及最近的界面改动说明。</p>
+        </div>
+      </div>
+      <div class="about-grid panel-content">
+        <article class="about-card">
+          <h3 data-i18n="optionsAboutIntroTitle">项目介绍</h3>
+          <p data-i18n="optionsAboutDescriptionBody">一键总结网页内容，支持多轮对话，兼容 DeepSeek、豆包、Gitee AI 等在线模型，以及 Ollama、Docker Desktop AI、KoboldCpp 等本地模型。</p>
+          <ul>
+            <li data-i18n="optionsAboutIntroItem1">支持网页全文总结、选中文本总结和侧边栏多轮追问。</li>
+            <li data-i18n="optionsAboutIntroItem2">兼容在线模型和本地模型，可按使用场景灵活切换。</li>
+            <li data-i18n="optionsAboutIntroItem3">设置页内置连接测试、模型刷新与网络诊断能力。</li>
+          </ul>
+        </article>
+
+        <article class="about-card">
+          <h3 data-i18n="optionsAboutQuickStartTitle">快速上手</h3>
+          <ul>
+            <li data-i18n="optionsAboutQuickStartItem1">先在“本地模型”或“在线模型”页面完成配置并保存。</li>
+            <li data-i18n="optionsAboutQuickStartItem2">打开侧边栏后，点击“总结当前页面”开始生成摘要。</li>
+            <li data-i18n="optionsAboutQuickStartItem3">如遇到连通性问题，先到“网络诊断”页检查 provider 状态。</li>
+          </ul>
+        </article>
+
+        <article class="about-card">
+          <h3 data-i18n="optionsAboutHelpTitle">反馈入口 / 使用帮助</h3>
+          <div class="about-links">
+            <a href="https://github.com/IoTSharp/IoTMate/issues" target="_blank" rel="noreferrer noopener" data-i18n="optionsAboutHelpGithubIssues">GitHub Issues：问题反馈与功能建议</a>
+            <a href="https://iotmate.net" target="_blank" rel="noreferrer noopener">IoTMate：账户与服务入口</a>
+          </div>
+          <ul>
+            <li data-i18n="optionsAboutHelpItem1">首次使用建议先在设置页完成模型配置，再打开侧边栏执行总结。</li>
+            <li data-i18n="optionsAboutHelpItem2">如遇到连接问题，可先使用“网络诊断”检查本地和在线 provider 可达性。</li>
+          </ul>
+        </article>
+
+        <article class="about-card about-qr-card">
+          <h3 data-i18n="optionsAboutCommunityTitle">微信群沟通</h3>
+          <p data-i18n="optionsAboutCommunityHint">如遇到使用问题，欢迎扫码加入微信群，随时沟通反馈。</p>
+          <img src="weixin-qr.svg" class="about-qr-image" alt="WeChat group QR code">
+        </article>
+
+        <article class="about-card">
+          <h3 data-i18n="optionsAboutLinksTitle">仓库地址</h3>
+          <div class="about-links">
+            <a href="https://github.com/IoTSharp/IoTMate" target="_blank" rel="noreferrer noopener">IoTMate source: https://github.com/IoTSharp/IoTMate</a>
+            <a href="https://iotmate.net" target="_blank" rel="noreferrer noopener">IoTMate: https://iotmate.net</a>
+          </div>
+        </article>
+
+        <article class="about-card">
+          <h3 data-i18n="optionsAboutMetaTitle">版本信息</h3>
+          <div class="about-meta">
+            <strong data-i18n="optionsAboutVersionLabel">当前版本</strong>
+            <span id="about-version">1.0.0</span>
+            <strong data-i18n="optionsAboutPlatformsLabel">支持平台</strong>
+            <span data-i18n="optionsAboutPlatformsValue">Edge / Chrome 扩展</span>
+            <strong data-i18n="optionsAboutLicenseLabel">许可证</strong>
+            <span>MIT</span>
+          </div>
+        </article>
+
+        <article class="about-card">
+          <h3 data-i18n="optionsAboutChangelogTitle">变更记录</h3>
+          <ul>
+            <li data-i18n="optionsAboutChangelogItem1">设置页调整为本地模型、在线模型、网络诊断和关于四个主标签页。</li>
+            <li data-i18n="optionsAboutChangelogItem2">网络诊断支持逐项展示待诊断、诊断中和诊断结果，并优先检查本地 provider。</li>
+            <li data-i18n="optionsAboutChangelogItem3">设置页卡片布局统一，尽量保持同一行卡片高度一致。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="provider-group" data-group="local">
+      <div class="group-header panel-head">
+        <div class="panel-head-main">
+          <div class="group-title panel-title-row">
+            <span class="panel-title" data-i18n="optionsGroupLocal">馃枼锔?Local models</span>
+            <span class="group-badge local" data-i18n="optionsBadgeLocal">Local</span>
+          </div>
+          <div class="group-subtitle panel-subtitle" data-i18n="optionsGroupLocalHint">Run models on your local machine or LAN service.</div>
+        </div>
+        <div class="panel-actions" data-save-actions-slot="local"></div>
+      </div>
+      <div class="group-content" data-group-content="local">
+        <div class="provider-grid">
+          <details class="provider-card" data-provider-id="ollama" open>
+            <summary>
+              <span class="provider-summary-main">
+                <span class="provider-summary-top">
+                  <span class="provider-summary-label" data-i18n="optionsSectionOllama">馃 Ollama (local model)</span>
+                  <span class="provider-badge local" data-i18n="optionsBadgeLocal">Local</span>
+                </span>
+              </span>
+              <span class="provider-state info" id="provider-state-ollama" data-i18n="optionsStateUntested">Not tested</span>
+            </summary>
+            <div class="provider-card-body section">
+              <div class="card-toolbar">
+                <span class="toolbar-note" data-i18n="optionsTestHintLocal">Test whether the local service is reachable and the model list can be loaded.</span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-sm btn-outline" id="ollama-test-btn" data-i18n="optionsTestConnection">Test connection</button>
+                </div>
+              </div>
+              <label for="ollama-url" data-i18n="optionsLabelServerUrl">Server URL</label>
+              <input type="text" id="ollama-url" data-i18n-placeholder="optionsPlaceholderOllamaUrl" placeholder="http://localhost:11434">
+              <p class="hint" data-i18n-html="optionsHintOllamaUrlHtml">Ollama runs on http://localhost:11434 by default.</p>
+              <label for="ollama-model" data-i18n="optionsSelectModel">Select model</label>
+              <div class="model-row">
+                <select id="ollama-model">
+                  <option value="" data-i18n="optionsClickRefreshModels">Click "Refresh" to load models</option>
+                </select>
+                <button type="button" class="btn-sm" id="ollama-refresh-btn" data-i18n="optionsRefreshButton">馃攧 Refresh</button>
+              </div>
+              <div id="ollama-status" class="ollama-status"></div>
+            </div>
+          </details>
+
+          <details class="provider-card" data-provider-id="dockerai" open>
+            <summary>
+              <span class="provider-summary-main">
+                <span class="provider-summary-top">
+                  <span class="provider-summary-label" data-i18n="optionsSectionDockerAI">馃惓 Docker Desktop AI</span>
+                  <span class="provider-badge local" data-i18n="optionsBadgeLocal">Local</span>
+                </span>
+              </span>
+              <span class="provider-state info" id="provider-state-dockerai" data-i18n="optionsStateUntested">Not tested</span>
+            </summary>
+            <div class="provider-card-body section">
+              <div class="card-toolbar">
+                <span class="toolbar-note" data-i18n="optionsTestHintLocal">Test whether the local service is reachable and the model list can be loaded.</span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-sm btn-outline" id="dockerai-test-btn" data-i18n="optionsTestConnection">Test connection</button>
+                </div>
+              </div>
+              <label for="dockerai-url" data-i18n="optionsLabelApiUrl">API URL</label>
+              <input type="text" id="dockerai-url" data-i18n-placeholder="optionsPlaceholderDockerUrl" placeholder="http://localhost:12434">
+              <p class="hint" data-i18n-html="optionsHintDockerUrlHtml">Docker Desktop AI runs on http://localhost:12434 by default.</p>
+              <label for="dockerai-model" data-i18n="optionsSelectModel">Select model</label>
+              <div class="model-row">
+                <select id="dockerai-model">
+                  <option value="" data-i18n="optionsClickRefreshModels">Click "Refresh" to load models</option>
+                </select>
+                <button type="button" class="btn-sm" id="dockerai-refresh-btn" data-i18n="optionsRefreshButton">馃攧 Refresh</button>
+              </div>
+              <div id="dockerai-status" class="ollama-status"></div>
+            </div>
+          </details>
+
+          <details class="provider-card" data-provider-id="foundrylocal" open>
+            <summary>
+              <span class="provider-summary-main">
+                <span class="provider-summary-top">
+                  <span class="provider-summary-label" data-i18n="optionsSectionFoundryLocal">馃獰 Foundry Local</span>
+                  <span class="provider-badge local" data-i18n="optionsBadgeLocal">Local</span>
+                </span>
+              </span>
+              <span class="provider-state info" id="provider-state-foundrylocal" data-i18n="optionsStateUntested">Not tested</span>
+            </summary>
+            <div class="provider-card-body section">
+              <div class="card-toolbar">
+                <span class="toolbar-note" data-i18n="optionsTestHintLocal">Test whether the local service is reachable and the model list can be loaded.</span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-sm btn-outline" id="foundrylocal-test-btn" data-i18n="optionsTestConnection">Test connection</button>
+                </div>
+              </div>
+              <label for="foundrylocal-url" data-i18n="optionsLabelApiUrl">API URL</label>
+              <input type="text" id="foundrylocal-url" data-i18n-placeholder="optionsPlaceholderFoundryLocalUrl" placeholder="http://127.0.0.1:55928/">
+              <p class="hint" data-i18n-html="optionsHintFoundryLocalUrlHtml">Foundry Local commonly exposes an OpenAI-compatible endpoint on localhost. Update the port if needed.</p>
+              <label for="foundrylocal-model" data-i18n="optionsSelectModel">Select model</label>
+              <div class="model-row">
+                <select id="foundrylocal-model">
+                  <option value="" data-i18n="optionsClickRefreshModels">Click "Refresh" to load models</option>
+                </select>
+                <button type="button" class="btn-sm" id="foundrylocal-refresh-btn" data-i18n="optionsRefreshButton">馃攧 Refresh</button>
+              </div>
+              <div id="foundrylocal-status" class="ollama-status"></div>
+            </div>
+          </details>
+
+          <details class="provider-card" data-provider-id="koboldcpp" open>
+            <summary>
+              <span class="provider-summary-main">
+                <span class="provider-summary-top">
+                  <span class="provider-summary-label" data-i18n="optionsSectionKoboldCpp">馃 KoboldCpp (local model)</span>
+                  <span class="provider-badge local" data-i18n="optionsBadgeLocal">Local</span>
+                </span>
+              </span>
+              <span class="provider-state info" id="provider-state-koboldcpp" data-i18n="optionsStateUntested">Not tested</span>
+            </summary>
+            <div class="provider-card-body section">
+              <div class="card-toolbar">
+                <span class="toolbar-note" data-i18n="optionsTestHintLocal">Test whether the local service is reachable and the model list can be loaded.</span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-sm btn-outline" id="koboldcpp-test-btn" data-i18n="optionsTestConnection">Test connection</button>
+                </div>
+              </div>
+              <div class="koboldcpp-meta">
+                <span class="meta-label" data-i18n="optionsCurrentModelLabel">Current model:</span>
+                <span id="koboldcpp-current-model" class="meta-value">--</span>
+                <span class="meta-label meta-label-spaced" data-i18n="optionsVersionLabel">Version:</span>
+                <span id="koboldcpp-version" class="meta-value">--</span>
+                <button type="button" class="btn-sm btn-secondary meta-refresh-btn" id="koboldcpp-refresh-btn" data-i18n="optionsRefreshButton">馃攧 Refresh</button>
+              </div>
+              <label for="koboldcpp-url" data-i18n="optionsLabelServerUrl">Server URL</label>
+              <input type="text" id="koboldcpp-url" data-i18n-placeholder="optionsPlaceholderKoboldUrl" placeholder="http://localhost:5001">
+              <p class="hint" data-i18n-html="optionsHintKoboldUrlHtml">KoboldCpp runs on http://localhost:5001 by default.</p>
+              <div id="koboldcpp-status" class="ollama-status"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="provider-group" data-group="online">
+      <div class="group-header panel-head">
+        <div class="panel-head-main">
+          <div class="group-title panel-title-row">
+            <span class="panel-title" data-i18n="optionsGroupOnline">鈽侊笍 Online model APIs</span>
+            <span class="group-badge online" data-i18n="optionsBadgeOnline">API</span>
+          </div>
+          <div class="group-subtitle panel-subtitle" data-i18n="optionsGroupOnlineHint">Manage cloud API keys and model names in one place.</div>
+        </div>
+        <div class="panel-actions" data-save-actions-slot="online"></div>
+      </div>
+      <div class="group-content" data-group-content="online">
+        <div class="provider-grid">
+          <details class="provider-card" data-provider-id="deepseek" open>
+            <summary>
+              <span class="provider-summary-main">
+                <span class="provider-summary-top">
+                  <span class="provider-summary-label" data-i18n="optionsSectionDeepSeek">馃 DeepSeek</span>
+                  <span class="provider-badge online" data-i18n="optionsBadgeOnline">API</span>
+                </span>
+              </span>
+              <span class="provider-state warning" id="provider-state-deepseek" data-i18n="optionsStateNeedsConfig">Needs setup</span>
+            </summary>
+            <div class="provider-card-body section">
+              <div class="card-toolbar">
+                <span class="toolbar-note" data-i18n="optionsTestHintOnline">Verify whether the API key and model can reach the remote service.</span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-sm btn-outline" id="deepseek-test-btn" data-i18n="optionsTestConnection">Test connection</button>
+                </div>
+              </div>
+              <label for="deepseek-key" data-i18n="optionsLabelApiKey">API Key</label>
+              <input type="password" id="deepseek-key" data-i18n-placeholder="optionsPlaceholderDeepSeekKey" placeholder="sk-xxxxxxxxxxxxxxxx">
+              <p class="hint" data-i18n-html="optionsHintDeepSeekHtml">Get it from the DeepSeek Open Platform.</p>
+              <label for="deepseek-model" data-i18n="optionsLabelModel">Model</label>
+              <select id="deepseek-model">
+                <option value="deepseek-chat">deepseek-chat (V3)</option>
+                <option value="deepseek-reasoner">deepseek-reasoner (R1)</option>
+              </select>
+              <div id="deepseek-status" class="ollama-status"></div>
+            </div>
+          </details>
+
+          <details class="provider-card" data-provider-id="openai" open>
+            <summary>
+              <span class="provider-summary-main">
+                <span class="provider-summary-top">
+                  <span class="provider-summary-label" data-i18n="optionsSectionOpenAI">馃煝 OpenAI GPT</span>
+                  <span class="provider-badge online" data-i18n="optionsBadgeOnline">API</span>
+                </span>
+              </span>
+              <span class="provider-state warning" id="provider-state-openai" data-i18n="optionsStateNeedsConfig">Needs setup</span>
+            </summary>
+            <div class="provider-card-body section">
+              <div class="card-toolbar">
+                <span class="toolbar-note" data-i18n="optionsTestHintOnline">Verify whether the API key and model can reach the remote service.</span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-sm btn-outline" id="openai-test-btn" data-i18n="optionsTestConnection">Test connection</button>
+                </div>
+              </div>
+              <label for="openai-key" data-i18n="optionsLabelApiKey">API Key</label>
+              <input type="password" id="openai-key" data-i18n-placeholder="optionsPlaceholderOpenAIKey" placeholder="sk-xxxxxxxxxxxxxxxx">
+              <p class="hint" data-i18n-html="optionsHintOpenAIHtml">Get it from the OpenAI dashboard.</p>
+              <label for="openai-model" data-i18n="optionsLabelModel">Model</label>
+              <div class="model-row">
+                <select id="openai-model"></select>
+                <button type="button" class="btn-sm" id="openai-refresh-models-btn" data-i18n="optionsRefreshButton">馃攧 Refresh</button>
+              </div>
+              <p class="hint" data-i18n="optionsHintOpenAIModel">Choose a GPT model from the dropdown, such as gpt-4.1-mini.</p>
+              <div id="openai-status" class="ollama-status"></div>
+            </div>
+          </details>
+
+          <details class="provider-card" data-provider-id="gemini" open>
+            <summary>
+              <span class="provider-summary-main">
+                <span class="provider-summary-top">
+                  <span class="provider-summary-label" data-i18n="optionsSectionGemini">鉁?Google Gemini</span>
+                  <span class="provider-badge online" data-i18n="optionsBadgeOnline">API</span>
+                </span>
+              </span>
+              <span class="provider-state warning" id="provider-state-gemini" data-i18n="optionsStateNeedsConfig">Needs setup</span>
+            </summary>
+            <div class="provider-card-body section">
+              <div class="card-toolbar">
+                <span class="toolbar-note" data-i18n="optionsTestHintOnline">Verify whether the API key and model can reach the remote service.</span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-sm btn-outline" id="gemini-test-btn" data-i18n="optionsTestConnection">Test connection</button>
+                </div>
+              </div>
+              <label for="gemini-key" data-i18n="optionsLabelApiKey">API Key</label>
+              <input type="password" id="gemini-key" data-i18n-placeholder="optionsPlaceholderGeminiKey" placeholder="AIza...">
+              <p class="hint" data-i18n-html="optionsHintGeminiHtml">Get it from Google AI Studio.</p>
+              <label for="gemini-model" data-i18n="optionsLabelModel">Model</label>
+              <div class="model-row">
+                <select id="gemini-model"></select>
+                <button type="button" class="btn-sm" id="gemini-refresh-models-btn" data-i18n="optionsRefreshButton">馃攧 Refresh</button>
+              </div>
+              <p class="hint" data-i18n="optionsHintGeminiModel">Choose a Gemini model from the dropdown, such as gemini-2.0-flash.</p>
+              <div id="gemini-status" class="ollama-status"></div>
+            </div>
+          </details>
+
+          <details class="provider-card" data-provider-id="anthropic" open>
+            <summary>
+              <span class="provider-summary-main">
+                <span class="provider-summary-top">
+                  <span class="provider-summary-label" data-i18n="optionsSectionAnthropic">馃煚 Anthropic Claude</span>
+                  <span class="provider-badge online" data-i18n="optionsBadgeOnline">API</span>
+                </span>
+              </span>
+              <span class="provider-state warning" id="provider-state-anthropic" data-i18n="optionsStateNeedsConfig">Needs setup</span>
+            </summary>
+            <div class="provider-card-body section">
+              <div class="card-toolbar">
+                <span class="toolbar-note" data-i18n="optionsTestHintOnline">Verify whether the API key and model can reach the remote service.</span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-sm btn-outline" id="anthropic-test-btn" data-i18n="optionsTestConnection">Test connection</button>
+                </div>
+              </div>
+              <label for="anthropic-key" data-i18n="optionsLabelApiKey">API Key</label>
+              <input type="password" id="anthropic-key" data-i18n-placeholder="optionsPlaceholderAnthropicKey" placeholder="sk-ant-...">
+              <p class="hint" data-i18n-html="optionsHintAnthropicHtml">Get it from the Anthropic Console.</p>
+              <label for="anthropic-model" data-i18n="optionsLabelModel">Model</label>
+              <div class="model-row">
+                <select id="anthropic-model"></select>
+                <button type="button" class="btn-sm" id="anthropic-refresh-models-btn" data-i18n="optionsRefreshButton">馃攧 Refresh</button>
+              </div>
+              <p class="hint" data-i18n="optionsHintAnthropicModel">Choose a Claude model from the dropdown, such as claude-3-5-sonnet-latest.</p>
+              <div id="anthropic-status" class="ollama-status"></div>
+            </div>
+          </details>
+
+          <details class="provider-card" data-provider-id="giteeai" open>
+            <summary>
+              <span class="provider-summary-main">
+                <span class="provider-summary-top">
+                  <span class="provider-summary-label" data-i18n="optionsSectionGiteeAI">馃惐 Gitee AI</span>
+                  <span class="provider-badge online" data-i18n="optionsBadgeOnline">API</span>
+                </span>
+              </span>
+              <span class="provider-state warning" id="provider-state-giteeai" data-i18n="optionsStateNeedsConfig">Needs setup</span>
+            </summary>
+            <div class="provider-card-body section">
+              <div class="card-toolbar">
+                <span class="toolbar-note" data-i18n="optionsTestHintOnline">Verify whether the API key and model can reach the remote service.</span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-sm btn-outline" id="giteeai-test-btn" data-i18n="optionsTestConnection">Test connection</button>
+                </div>
+              </div>
+              <label for="giteeai-key" data-i18n="optionsLabelApiKey">API Key</label>
+              <input type="password" id="giteeai-key" data-i18n-placeholder="optionsPlaceholderGiteeKey" placeholder="your-gitee-ai-key">
+              <p class="hint" data-i18n-html="optionsHintGiteeKeyHtml">Get it from the Gitee AI Console.</p>
+              <label for="giteeai-model" data-i18n="optionsLabelModel">Model</label>
+              <div class="model-row">
+                <select id="giteeai-model"></select>
+                <button type="button" class="btn-sm" id="giteeai-refresh-models-btn" data-i18n="optionsRefreshButton">馃攧 Refresh</button>
+              </div>
+              <p class="hint" data-i18n="optionsHintGiteeModel">Choose a model from the dropdown, such as Qwen3-8B.</p>
+              <div id="giteeai-status" class="ollama-status"></div>
+            </div>
+          </details>
+
+          <details class="provider-card" data-provider-id="aitdee" open>
+            <summary>
+              <span class="provider-summary-main">
+                <span class="provider-summary-top">
+                  <span class="provider-summary-label" data-i18n="optionsSectionAiTdEe">🧩 Sub2API AI 网关平台</span>
+                  <span class="provider-badge online" data-i18n="optionsBadgeOnline">API</span>
+                </span>
+              </span>
+              <span class="provider-state warning" id="provider-state-aitdee" data-i18n="optionsStateNeedsConfig">Needs setup</span>
+            </summary>
+            <div class="provider-card-body section">
+              <div class="card-toolbar">
+                <span class="toolbar-note" data-i18n="optionsTestHintOnline">Verify whether the API key and model can reach the remote service.</span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-sm btn-outline" id="aitdee-test-btn" data-i18n="optionsTestConnection">Test connection</button>
+                </div>
+              </div>
+              <label for="aitdee-key" data-i18n="optionsLabelApiKey">API Key</label>
+              <input type="password" id="aitdee-key" data-i18n-placeholder="optionsPlaceholderAiTdEeKey" placeholder="sk-xxxxxxxxxxxxxxxx">
+              <p class="hint" data-i18n-html="optionsHintAiTdEeHtml">Get it from the Sub2API dashboard.</p>
+              <label for="aitdee-url-select" data-i18n="optionsLabelApiUrl">API 地址</label>
+              <div class="model-row">
+                <select id="aitdee-url-select">
+                  <option value="https://ai.td.ee">https://ai.td.ee/</option>
+                  <option value="https://shop.pincc.ai">https://shop.pincc.ai/</option>
+                  <option value="__custom__" data-i18n="optionsCustomApiUrl">自定义地址</option>
+                </select>
+              </div>
+              <input type="text" id="aitdee-url" data-i18n-placeholder="optionsPlaceholderAiTdEeUrl" placeholder="https://ai.td.ee">
+              <p class="hint" data-i18n="optionsHintAiTdEeUrl">支持 OpenAI 兼容接口，可从下拉中选择，也可以填写你自己的网关地址。</p>
+              <label for="aitdee-model" data-i18n="optionsLabelModel">Model</label>
+              <div class="model-row">
+                <select id="aitdee-model"></select>
+                <button type="button" class="btn-sm" id="aitdee-refresh-models-btn" data-i18n="optionsRefreshButton">馃攧 Refresh</button>
+              </div>
+              <p class="hint" data-i18n="optionsHintAiTdEeModel">After entering your API key, click Refresh to load the available model IDs from ai.td.ee.</p>
+              <div id="aitdee-status" class="ollama-status"></div>
+            </div>
+          </details>
+
+          <details class="provider-card" data-provider-id="githubcopilot" open>
+            <summary>
+              <span class="provider-summary-main">
+                <span class="provider-summary-top">
+                  <span class="provider-summary-label" data-i18n="optionsSectionGitHubCopilot">馃悪 GitHub Copilot / Models</span>
+                  <span class="provider-badge online" data-i18n="optionsBadgeOnline">API</span>
+                </span>
+              </span>
+              <span class="provider-state warning" id="provider-state-githubcopilot" data-i18n="optionsStateNeedsConfig">Needs setup</span>
+            </summary>
+            <div class="provider-card-body section">
+              <div class="card-toolbar">
+                <span class="toolbar-note" data-i18n="optionsHintGitHubCopilotShort">Use a GitHub PAT with the GitHub Models compatible inference endpoint.</span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-sm btn-outline" id="githubcopilot-test-btn" data-i18n="optionsTestConnection">Test connection</button>
+                </div>
+              </div>
+              <label for="githubcopilot-key" data-i18n="optionsLabelApiKey">API Key</label>
+              <input type="password" id="githubcopilot-key" data-i18n-placeholder="optionsPlaceholderGitHubCopilotKey" placeholder="github_pat_xxx">
+              <p class="hint" data-i18n-html="optionsHintGitHubCopilotHtml">Use a GitHub Personal Access Token for GitHub Models.</p>
+              <label for="githubcopilot-model" data-i18n="optionsLabelModel">Model</label>
+              <div class="model-row">
+                <select id="githubcopilot-model"></select>
+                <button type="button" class="btn-sm" id="githubcopilot-refresh-models-btn" data-i18n="optionsRefreshButton">馃攧 Refresh</button>
+              </div>
+              <p class="hint" data-i18n="optionsHintGitHubCopilotModel">Choose a GitHub Models model ID from the dropdown, such as openai/gpt-4.1-mini.</p>
+              <div id="githubcopilot-status" class="ollama-status"></div>
+            </div>
+          </details>
+
+          <details class="provider-card" data-provider-id="doubao" open>
+            <summary>
+              <span class="provider-summary-main">
+                <span class="provider-summary-top">
+                  <span class="provider-summary-label" data-i18n="optionsSectionDoubao">馃敟 Doubao</span>
+                  <span class="provider-badge online" data-i18n="optionsBadgeOnline">API</span>
+                </span>
+              </span>
+              <span class="provider-state warning" id="provider-state-doubao" data-i18n="optionsStateNeedsConfig">Needs setup</span>
+            </summary>
+            <div class="provider-card-body section">
+              <div class="card-toolbar">
+                <span class="toolbar-note" data-i18n="optionsTestHintOnline">Verify whether the API key and model can reach the remote service.</span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-sm btn-outline" id="doubao-test-btn" data-i18n="optionsTestConnection">Test connection</button>
+                </div>
+              </div>
+              <label for="doubao-key" data-i18n="optionsLabelApiKey">API Key</label>
+              <input type="password" id="doubao-key" data-i18n-placeholder="optionsPlaceholderDoubaoKey" placeholder="your-ark-api-key">
+              <p class="hint" data-i18n-html="optionsHintDoubaoHtml">Get it from the Volcengine Ark Console.</p>
+              <label for="doubao-model" data-i18n="optionsLabelEndpoint">Model / Endpoint ID</label>
+              <div class="model-row">
+                <select id="doubao-model"></select>
+                <button type="button" class="btn-sm" id="doubao-refresh-models-btn" data-i18n="optionsRefreshButton">馃攧 Refresh</button>
+              </div>
+              <p class="hint" data-i18n="optionsHintDoubaoModel">Choose a model or endpoint ID from the dropdown.</p>
+              <div id="doubao-status" class="ollama-status"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <p class="empty-state hidden" id="empty-state" data-i18n="optionsEmptyState">No matching providers or settings were found.</p>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

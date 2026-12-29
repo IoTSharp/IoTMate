@@ -20,7 +20,15 @@
 
 ### Changed
 
-- 官网沿用 Tibo 在线页面风格，新增同源工作台、图片模式草稿、关于与扩展入口。下载页统一指向 IoTMate Client。
+- 新增 IoTMate 平台账户体系、sub2api 账户绑定和本地登录后的在线会话桥接。
+- 新增 /account/ 账户页和 /admin/ 管理后台，支持账户角色、停用、行业领域和审核目录管理。
+- 新增提示词、范文、文档模板、文档规范、技能、Git ZIP、DOCX、文本资料和作图样图的审核导入。
+- 新增按领域、项目类型、用途和可见范围筛选的 SonnetDB RAG stream，已审核资料才参加在线问答和作图上下文。
+- 新增客户端工程项目类型、默认行业、临时行业切换和工程助手入口。
+- 账户页支持为已绑定或本地账户设置 IoTMate 本地密码。
+
+- 官网统一为 IoTMate 产品入口，收拢在线对话、图片创作、IoTMate 浏览器助手和本地工程客户端。下载页统一指向 IoTMate Client。
+- 将在线工作台、在线账户与图片 API、浏览器助手和姿势导入工具归并到 IoTMate 仓库，后续构建不再依赖 Tibo 源码仓库。
 - Caddy 配置将原站入口转到 IoTMate，区分网页会话和外部模型密钥请求。不存在的门户资源返回 404。
 
 - 将 IoTMate 自身的开源许可证从 MIT License 改为 GNU Lesser General Public License v3.0 only（LGPL-3.0-only）。

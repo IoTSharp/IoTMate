@@ -2,6 +2,8 @@
 
 ## 产品分层
 
+IoTMate Client 是物联网工程的主工作区。Online 负责问答、写作、作图和简单网页业务。Admin 负责平台账户、领域分类、知识资产和审核。
+
 ```text
 IoTMate Client
     ├── AtomUI/Avalonia 原生跨平台 UI
@@ -43,6 +45,8 @@ IoTMate Client is the primary engineering environment. The portal does not repla
 AtomUI on Avalonia is the only desktop UI path. IoTMate uses C# UI code, AtomUI desktop controls and Avalonia native windows across the supported platforms. IoTMate does not introduce a second UI component system or a Vue, React, Blazor or Electron frontend.
 
 ## Runtime boundaries
+
+平台按领域感知的检索增强生成处理在线和客户端助手请求。知识资料按领域、项目类型、用途和可见范围管理，只有已审核内容进入服务端 SonnetDB RAG stream。检索时把用户允许访问的分块 ID 传给 SonnetDB，模型收到有界参考片段和领域系统指令。
 
 ```text
 IoTMate Agent

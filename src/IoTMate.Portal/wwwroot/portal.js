@@ -29,7 +29,7 @@ async function showSession() {
   const enter = document.querySelector("[data-enter]");
   if (enter) {
     enter.textContent = signedIn ? "打开工作台" : "去登录";
-    document.querySelector("[data-detail]").textContent = signedIn ? "继续你的对话和图片创作" : "登录后即可对话和生成图片";
+    document.querySelector("[data-detail]").textContent = signedIn ? "继续你的对话、图片创作和网页阅读" : "登录后即可对话、创作图片和阅读网页";
   }
 }
 window.addEventListener("pageshow", showSession);
@@ -48,7 +48,7 @@ if (form) {
     });
     const image = next === "image";
     document.querySelector("#prompt-title").textContent = image ? "描述一张你想看到的图片" : "你想从哪里开始？";
-    document.querySelector("#mode-label").textContent = (image ? "图片" : "文字") + "模式 · IoTMate 在线版";
+    document.querySelector("#mode-label").textContent = (image ? "图片" : "文字") + "模式 · IoTMate 在线工作台";
     input.placeholder = image ? "画一张极简风格的产品海报" : "帮我把这个想法整理成一页产品方案";
   }
   modes.forEach(button => button.addEventListener("click", () => choose(button.dataset.mode)));

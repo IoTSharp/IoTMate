@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-i18n-title="sidepanelTitle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoTMate Web Assistant - Side Panel</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="sidepanel-body">
+  <div class="container">
+    <div class="sidepanel-topbar">
+      <div class="sidepanel-brand">
+        <h1 class="iotmate-extension-brand"><img src="icons/icon128.png" alt=""> <span data-i18n="sidepanelHeading">IoTMate 浏览器助手</span></h1>
+        <div class="sidepanel-subtitle-row" aria-live="polite">
+          <div class="sidepanel-status-pills">
+            <span class="sidepanel-status-pill provider" id="sidepanel-provider-pill"></span>
+            <span class="sidepanel-status-pill mode" id="sidepanel-provider-mode-pill"></span>
+            <span class="sidepanel-status-pill model" id="sidepanel-model-pill"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="tibo-auth-card" class="tibo-auth-card" aria-live="polite">
+      <div>
+        <strong id="tibo-auth-title">正在检查 IoTMate 登录状态</strong>
+        <p id="tibo-auth-message">登录后默认使用 IoTMate 模型。其他在线模型和本地模型可作为备选。</p>
+      </div>
+      <div class="tibo-auth-actions">
+        <button id="tibo-login-btn" type="button">登录或注册</button>
+        <button id="tibo-recheck-btn" class="secondary" type="button">重新检查</button>
+      </div>
+    </section>
+
+    <section class="sidepanel-config-card">
+      <div class="sidepanel-actions-row">
+        <button id="summarize-btn" data-i18n="sidepanelSummarizeButton">🔄 Summarize current page</button>
+        <button id="toggle-config-btn" class="sidepanel-toggle-btn" type="button" aria-expanded="false" title="More options">
+          <svg class="sidepanel-toggle-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="M3.5 5h13" />
+            <path d="M3.5 10h13" />
+            <path d="M3.5 15h13" />
+            <circle cx="7" cy="5" r="1.8" />
+            <circle cx="12.5" cy="10" r="1.8" />
+            <circle cx="9" cy="15" r="1.8" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidepanel-controls hidden" id="sidepanel-advanced-controls">
+        <div class="provider-select">
+          <label for="provider" data-i18n="sidepanelProviderLabel">AI model:</label>
+          <select id="provider">
+            <option value="tibo" data-i18n="providerTibo">IoTMate（已登录）</option>
+            <option value="deepseek" data-i18n="providerDeepSeek">DeepSeek</option>
+            <option value="openai" data-i18n="providerOpenAI">OpenAI GPT</option>
+            <option value="gemini" data-i18n="providerGemini">Google Gemini</option>
+            <option value="anthropic" data-i18n="providerAnthropic">Anthropic Claude</option>
+            <option value="aitdee" data-i18n="providerAiTdEe">Sub2API AI 网关平台</option>
+            <option value="githubcopilot" data-i18n="providerGitHubCopilot">GitHub Copilot</option>
+            <option value="doubao" data-i18n="providerDoubao">Doubao</option>
+            <option value="ollama" data-i18n="providerOllamaLocal">Ollama (local)</option>
+            <option value="dockerai" data-i18n="providerDockerAI">Docker Desktop AI</option>
+            <option value="foundrylocal" data-i18n="providerFoundryLocal">Foundry Local</option>
+            <option value="koboldcpp" data-i18n="providerKoboldCppLocal">KoboldCpp (local)</option>
+            <option value="giteeai" data-i18n="providerGiteeAI">Gitee AI</option>
+          </select>
+        </div>
+
+        <div class="provider-select quick-style-select">
+          <label for="summary-style-quick" data-i18n="sidepanelSummaryStyleLabel">Summary style:</label>
+          <select id="summary-style-quick">
+            <option value="compact" data-i18n="optionsSummaryStyleCompact">Compact</option>
+            <option value="standard" data-i18n="optionsSummaryStyleStandard">Standard</option>
+            <option value="detailed" data-i18n="optionsSummaryStyleDetailed">Detailed</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div id="loading" class="hidden">
+      <div class="spinner"></div>
+      <span data-i18n="sidepanelLoadingText">Reading and summarizing the page...</span>
+    </div>
+
+    <div id="result" class="hidden">
+      <div class="result-head">
+        <h2 data-i18n="sidepanelResultHeading">Summary</h2>
+        <div class="result-meta">
+          <span id="summary-timer"></span>
+          <button id="copy-btn" data-i18n="sidepanelCopyButton">📋 Copy</button>
+        </div>
+      </div>
+      <div id="summary-content"></div>
+    </div>
+
+    <div id="error" class="hidden">
+      <p id="error-message"></p>
+    </div>
+
+    <!-- 对话历史区域 -->
+    <div id="chat-messages" class="hidden"></div>
+
+    <!-- 底部对话输入框 -->
+    <div class="chat-input-area">
+      <div class="chat-input-row">
+        <textarea id="chat-input" data-i18n-placeholder="sidepanelChatPlaceholder" placeholder="Ask about the page content..." rows="1"></textarea>
+        <button id="chat-send-btn" data-i18n-title="sidepanelChatSendTitle" title="Send">➤</button>
+      </div>
+      <div class="chat-footer-row">
+        <a href="#" id="open-options" class="sidepanel-settings-link" data-i18n="sidepanelOpenOptionsLink">⚙️ Settings</a>
+        <span id="chat-hint" data-i18n="sidepanelChatHint">Enter to send · Shift+Enter for newline</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="iotmate-config.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

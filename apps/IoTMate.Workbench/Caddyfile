@@ -1,0 +1,32 @@
+:8080 {
+  root * /srv
+  encode gzip zstd
+
+  header {
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    Content-Security-Policy "frame-ancestors https://sonnet.vip https://sonnet.click"
+  }
+
+  @externalGateway {
+    path /v1/*
+    header Authorization "Bearer *"
+  }
+  handle @externalGateway {
+    reverse_proxy sub2api:8080
+  }
+
+  handle /api/sonnet/* {
+    reverse_proxy iotmate-online-api:8080
+  }
+
+  @api path /api/v1/* /v1/* /api/tibo/*
+  handle @api {
+    reverse_proxy iotmate-online-api:8080
+  }
+
+  handle {
+    try_files {path} /index.html
+    file_server
+  }
+}

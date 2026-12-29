@@ -1,0 +1,776 @@
+{
+  "extName": {
+    "message": "IoTMate 浏览器助手"
+  },
+  "extDescription": {
+    "message": "在 IoTMate 中一键总结当前网页或选中文本，并继续提问。"
+  },
+  "providerTibo": {
+    "message": "IoTMate（已登录）"
+  },
+  "popupTitle": {
+    "message": "IoTMate 浏览器助手"
+  },
+  "popupHeading": {
+    "message": "📄 IoTMate 浏览器助手"
+  },
+  "popupProviderLabel": {
+    "message": "选择 AI 模型："
+  },
+  "providerDeepSeek": {
+    "message": "DeepSeek"
+  },
+  "providerOpenAI": {
+    "message": "OpenAI GPT"
+  },
+  "providerGemini": {
+    "message": "Google Gemini"
+  },
+  "providerAnthropic": {
+    "message": "Anthropic Claude"
+  },
+  "providerAiTdEe": {
+    "message": "Sub2API AI 网关平台"
+  },
+  "providerGitHubCopilot": {
+    "message": "GitHub Copilot"
+  },
+  "providerDoubao": {
+    "message": "豆包"
+  },
+  "providerOllamaLocal": {
+    "message": "Ollama（本地）"
+  },
+  "providerDockerAI": {
+    "message": "Docker Desktop AI"
+  },
+  "providerFoundryLocal": {
+    "message": "Foundry Local"
+  },
+  "providerKoboldCppLocal": {
+    "message": "KoboldCpp（本地）"
+  },
+  "providerGiteeAI": {
+    "message": "Gitee AI"
+  },
+  "popupOpenSidePanelButton": {
+    "message": "在侧边栏总结当前页面"
+  },
+  "popupOpenOptionsLink": {
+    "message": "⚙️ 设置 API Key"
+  },
+  "popupErrorCannotGetPageUrl": {
+    "message": "无法获取当前页面地址。请切换到一个普通网页后重试。"
+  },
+  "popupErrorRestrictedPageCannotSend": {
+    "message": "当前是受限页面，无法发送。请在普通网页中使用该功能。"
+  },
+  "popupErrorPrepareSidePanelFailed": {
+    "message": "准备侧边栏失败"
+  },
+  "popupReadyMessage": {
+    "message": "✅ 准备完成！请关闭此弹窗，然后再次点击工具栏上的扩展图标，侧边栏将自动打开并总结当前页面。"
+  },
+  "popupErrorOpenSidePanelFailed": {
+    "message": "打开侧边栏失败"
+  },
+  "sidepanelTitle": {
+    "message": "IoTMate 浏览器助手 - 侧边栏"
+  },
+  "sidepanelHeading": {
+    "message": "📄 IoTMate 浏览器助手"
+  },
+  "sidepanelSubtitleStatus": {
+    "message": "当前配置"
+  },
+  "sidepanelProviderModeLocal": {
+    "message": "本地"
+  },
+  "sidepanelProviderModeOnline": {
+    "message": "在线"
+  },
+  "sidepanelProviderLabel": {
+    "message": "选择 AI 模型："
+  },
+  "sidepanelSummarizeButton": {
+    "message": "🔄 总结当前页面"
+  },
+  "sidepanelExpandControlsTitle": {
+    "message": "展开模型和风格选项"
+  },
+  "sidepanelCollapseControlsTitle": {
+    "message": "折叠模型和风格选项"
+  },
+  "sidepanelLoadingText": {
+    "message": "正在读取页面并总结..."
+  },
+  "sidepanelResultHeading": {
+    "message": "总结结果"
+  },
+  "sidepanelCopyButton": {
+    "message": "📋 复制"
+  },
+  "sidepanelCopySuccessButton": {
+    "message": "✅ 已复制"
+  },
+  "sidepanelChatPlaceholder": {
+    "message": "对页面内容提问..."
+  },
+  "sidepanelChatSendTitle": {
+    "message": "发送"
+  },
+  "sidepanelOpenOptionsLink": {
+    "message": "⚙️ 设置"
+  },
+  "sidepanelSummaryStyleLabel": {
+    "message": "总结风格："
+  },
+  "sidepanelChatHint": {
+    "message": "Enter 发送 · Shift+Enter 换行"
+  },
+  "sidepanelPromptSummarizeFirst": {
+    "message": "请先点击“总结当前页面”后再提问。"
+  },
+  "sidepanelReplyFailed": {
+    "message": "回复失败"
+  },
+  "sidepanelOllamaConnectShort": {
+    "message": "无法连接 Ollama 服务，请检查 Ollama 是否已启动。"
+  },
+  "sidepanelCannotGetPageInfo": {
+    "message": "无法获取当前页面信息。请切换到一个普通网页后重试。"
+  },
+  "sidepanelRestrictedPageCannotRead": {
+    "message": "当前是受限页面，无法读取内容。请在普通网页中使用。"
+  },
+  "sidepanelCannotExtractContent": {
+    "message": "无法提取页面内容。请确认当前页面有可读文本。"
+  },
+  "sidepanelContentTruncated": {
+    "message": "[内容过长，已截断...]"
+  },
+  "sidepanelSummaryDuration": {
+    "message": "耗时 $1 秒"
+  },
+  "sidepanelSummaryFailed": {
+    "message": "总结失败"
+  },
+  "sidepanelOllamaConnectLong": {
+    "message": "无法连接 Ollama 服务。请检查：\n1. Ollama 是否已启动（ollama serve）\n2. 启动前设置环境变量 OLLAMA_ORIGINS=*\n   Windows: set OLLAMA_ORIGINS=* 然后 ollama serve\n   Mac/Linux: OLLAMA_ORIGINS=* ollama serve"
+  },
+  "sidepanelSummaryModeSystemPrompt": {
+    "message": "你是一个专业的内容分析助手，擅长快速总结网页内容的核心要点。请始终使用当前界面语言（简体中文）输出。"
+  },
+  "sidepanelSummaryModeUserPrompt": {
+    "message": "请始终使用当前界面语言（简体中文）总结以下网页，要求：\n1. 先准确提炼主旨，不要偏离原文\n2. 重要数据、结论、时间、对象名称要保留\n3. 除非原文专有名词必须保留，否则不要切换到其他语言\n4. 严格遵循下面的输出结构要求，不要额外发挥：$4\n\n网页标题：$1\n网页地址：$2\n\n网页内容：\n$3"
+  },
+  "sidepanelSummaryStyleCompact": {
+    "message": "使用简洁风格，并严格采用固定结构：第 1 行只写 1 句主旨；然后只输出 3 个要点，每个要点 1 句话；不要写背景、过程、延伸分析或总结性结尾。"
+  },
+  "sidepanelSummaryStyleStandard": {
+    "message": "使用标准风格，并严格采用固定结构：先写 1 句主旨；再输出 4 个要点，每个要点 1-2 句话；如果存在关键数据或结论，在对应要点中直接标出；不要额外增加分段。"
+  },
+  "sidepanelSummaryStyleDetailed": {
+    "message": "使用详细风格，并严格采用固定结构：依次输出【主旨】【背景】【关键信息】【风险/限制】【结论】5 个分段；每段 1-3 句话；如果原文没有风险或限制，明确写“原文未提及明显风险/限制”。"
+  },
+  "sidepanelFollowupPageSystemPrompt": {
+    "message": "你是一个专业的内容分析助手。用户正在浏览一个网页，你已经帮他总结了内容。现在用户会对这个页面内容提出进一步的问题，请基于以下网页内容回答，并始终使用当前界面语言（简体中文）。如果问题超出页面内容范围，你也可以结合自己的知识回答，但要说明哪些是页面内容中的信息，哪些是你的补充。\n\n网页标题：$1\n网页地址：$2\n\n网页内容：\n$3"
+  },
+  "sidepanelFollowupSelectionSystemPrompt": {
+    "message": "你是一个专业的内容分析助手。用户选中了网页的一段文字，你已经帮他总结了内容。现在用户会对这段内容提出进一步的问题，请基于以下内容回答，并始终使用当前界面语言（简体中文）。如果问题超出内容范围，你也可以结合自己的知识回答，但要说明哪些是内容中的信息，哪些是你的补充。\n\n网页标题：$1\n网页地址：$2\n\n选中内容：\n$3"
+  },
+  "commonUnavailable": {
+    "message": "未获取"
+  },
+  "commonNetworkRequestFailed": {
+    "message": "网络请求失败"
+  },
+  "backgroundCannotReachGitHubModels": {
+    "message": "无法连接 GitHub Models 服务（models.github.ai）。请检查当前网络、DNS、系统防火墙或运营商链路是否拦截了该域名。"
+  },
+  "backgroundCannotReachRemoteHost": {
+    "message": "无法连接远程主机：$1"
+  },
+  "backgroundRequestTimedOut": {
+    "message": "请求超时：$1"
+  },
+  "commonUnknownError": {
+    "message": "未知错误"
+  },
+  "sidepanelNoSummaryResult": {
+    "message": "未能获取总结结果"
+  },
+  "sidepanelNoReplyResult": {
+    "message": "未能获取回复"
+  },
+  "sidepanelApiKeyMissing": {
+    "message": "请先在设置页面中配置 $1 的 API Key"
+  },
+  "sidepanelApiRequestFailed": {
+    "message": "API 请求失败（$1）：$2"
+  },
+  "githubModelsNoAccessModel": {
+    "message": "当前 GitHub Models 令牌无权访问模型 $1。请改用 $2，或先在 GitHub Models 中确认该账号已开通对应模型权限。"
+  },
+  "githubModelsNoAccessibleModels": {
+    "message": "当前 GitHub Models 令牌未检测到任何可访问模型。请检查 PAT 是否包含 models:read 权限，并确认账号已开通 GitHub Models。"
+  },
+  "sidepanelBackgroundDisconnected": {
+    "message": "后台连接已断开，请重试"
+  },
+  "sidepanelCannotConnectBackground": {
+    "message": "无法连接后台服务"
+  },
+  "optionsTitle": {
+    "message": "IoTMate 浏览器助手 - 设置"
+  },
+  "optionsHeading": {
+    "message": "⚙️ IoTMate 浏览器助手 - 设置"
+  },
+  "optionsPageDescription": {
+    "message": "使用选项卡、分组卡片和折叠面板，更高效地管理本地模型、在线模型与诊断信息。"
+  },
+  "optionsSummaryStyleTitle": {
+    "message": "总结风格"
+  },
+  "optionsSummaryStyleLabel": {
+    "message": "总结档位"
+  },
+  "optionsSummaryStyleHint": {
+    "message": "三档现在是固定模板：简洁 = 1 句主旨 + 3 点；标准 = 1 句主旨 + 4 点；详细 = 主旨/背景/关键信息/风险或限制/结论 五段。"
+  },
+  "optionsSummaryStyleCompact": {
+    "message": "简洁"
+  },
+  "optionsSummaryStyleCompactHint": {
+    "message": "1 句主旨 + 3 个要点，适合快速扫读。"
+  },
+  "optionsSummaryStyleStandard": {
+    "message": "标准"
+  },
+  "optionsSummaryStyleStandardHint": {
+    "message": "1 句主旨 + 4 个要点，信息完整、节奏均衡。"
+  },
+  "optionsSummaryStyleDetailed": {
+    "message": "详细"
+  },
+  "optionsSummaryStyleDetailedHint": {
+    "message": "主旨 / 背景 / 关键信息 / 风险或限制 / 结论 五段结构。"
+  },
+  "optionsTabAll": {
+    "message": "全部"
+  },
+  "optionsTabLocal": {
+    "message": "本地模型"
+  },
+  "optionsTabOnline": {
+    "message": "在线模型"
+  },
+  "optionsTabSummaryStyle": {
+    "message": "总结风格"
+  },
+  "optionsTabAbout": {
+    "message": "关于"
+  },
+  "optionsGroupLocal": {
+    "message": "🖥️ 本地模型"
+  },
+  "optionsGroupLocalHint": {
+    "message": "管理运行在本机或局域网服务上的模型。"
+  },
+  "optionsGroupOnline": {
+    "message": "☁️ 在线模型"
+  },
+  "optionsGroupOnlineHint": {
+    "message": "统一管理云端模型的 API Key 和模型名称。"
+  },
+  "optionsCollapse": {
+    "message": "折叠"
+  },
+  "optionsExpand": {
+    "message": "展开"
+  },
+  "optionsSearchPlaceholder": {
+    "message": "搜索模型、服务商或设置项"
+  },
+  "optionsClearSearch": {
+    "message": "清除"
+  },
+  "optionsEmptyState": {
+    "message": "没有找到匹配的服务商或设置项。"
+  },
+  "optionsBadgeLocal": {
+    "message": "本地"
+  },
+  "optionsBadgeOnline": {
+    "message": "API"
+  },
+  "optionsBadgeNet": {
+    "message": "NET"
+  },
+  "optionsBadgeStyle": {
+    "message": "风格"
+  },
+  "optionsBadgeInfo": {
+    "message": "信息"
+  },
+  "optionsStateUntested": {
+    "message": "未测试"
+  },
+  "optionsStateNeedsConfig": {
+    "message": "待配置"
+  },
+  "optionsStateConfigured": {
+    "message": "已配置"
+  },
+  "optionsStateLocalService": {
+    "message": "本地服务"
+  },
+  "optionsStateConnected": {
+    "message": "已连接"
+  },
+  "optionsStateFailed": {
+    "message": "连接失败"
+  },
+  "optionsStateTesting": {
+    "message": "测试中"
+  },
+  "optionsTestConnection": {
+    "message": "测试连接"
+  },
+  "optionsTestingConnection": {
+    "message": "⏳ 正在测试连接..."
+  },
+  "optionsNetworkDiagnosticsButton": {
+    "message": "网络诊断"
+  },
+  "optionsNetworkDiagnosticsTitle": {
+    "message": "网络诊断"
+  },
+  "optionsNetworkDiagnosticsHint": {
+    "message": "诊断会沿用浏览器当前的网络路径与代理设置，对各 provider 做可达性检查。"
+  },
+  "optionsNetworkDiagnosticsIdle": {
+    "message": "点击“网络诊断”开始检查。"
+  },
+  "optionsNetworkDiagnosticsPendingBadge": {
+    "message": "待诊断"
+  },
+  "optionsNetworkDiagnosticsPending": {
+    "message": "等待开始诊断。"
+  },
+  "optionsNetworkDiagnosticsProgress": {
+    "message": "正在诊断第 $1 / $2 个 provider..."
+  },
+  "optionsNetworkDiagnosticsRunning": {
+    "message": "⏳ 正在检查各 provider 的网络可达性..."
+  },
+  "optionsNetworkDiagnosticsSummary": {
+    "message": "本轮诊断中，$1 个 provider 可达，$2 个 provider 不可达。"
+  },
+  "optionsNetworkDiagnosticsReachableBadge": {
+    "message": "可达"
+  },
+  "optionsNetworkDiagnosticsUnreachableBadge": {
+    "message": "不可达"
+  },
+  "optionsNetworkDiagnosticsReachableStatus": {
+    "message": "网络可达，HTTP 状态：$1"
+  },
+  "optionsNetworkDiagnosticsUnreachable": {
+    "message": "无法通过当前浏览器网络路径连接该端点。"
+  },
+  "optionsNetworkDiagnosticsInvalidUrl": {
+    "message": "地址格式无效，请先检查当前配置。"
+  },
+  "optionsAboutTitle": {
+    "message": "关于这个项目"
+  },
+  "optionsAboutSubtitle": {
+    "message": "查看 1.1.0 版本的仓库地址、当前版本、项目说明、使用帮助和最新变更摘要。"
+  },
+  "optionsAboutIntroTitle": {
+    "message": "项目介绍"
+  },
+  "optionsAboutIntroItem1": {
+    "message": "支持网页全文总结、选中文本总结和侧边栏多轮追问。"
+  },
+  "optionsAboutIntroItem2": {
+    "message": "兼容在线模型和本地模型，可按使用场景灵活切换。"
+  },
+  "optionsAboutIntroItem3": {
+    "message": "设置页内置连接测试、模型刷新与网络诊断能力。"
+  },
+  "optionsAboutHelpTitle": {
+    "message": "反馈入口 / 使用帮助"
+  },
+  "optionsAboutQuickStartTitle": {
+    "message": "快速上手"
+  },
+  "optionsAboutQuickStartItem1": {
+    "message": "先在“本地模型”或“在线模型”页面完成配置并保存。"
+  },
+  "optionsAboutQuickStartItem2": {
+    "message": "打开侧边栏后，点击“总结当前页面”开始生成摘要。"
+  },
+  "optionsAboutQuickStartItem3": {
+    "message": "如遇到连通性问题，先到“网络诊断”页检查 provider 状态。"
+  },
+  "optionsAboutHelpGithubIssues": {
+    "message": "GitHub Issues：问题反馈与功能建议"
+  },
+  "optionsAboutHelpGiteeIssues": {
+    "message": "Gitee Issues：国内访问反馈入口"
+  },
+  "optionsAboutHelpItem1": {
+    "message": "首次使用建议先在设置页完成模型配置，再打开侧边栏执行总结。"
+  },
+  "optionsAboutHelpItem2": {
+    "message": "如遇到连接问题，可先使用“网络诊断”检查本地和在线 provider 可达性。"
+  },
+  "optionsAboutCommunityTitle": {
+    "message": "微信群沟通"
+  },
+  "optionsAboutCommunityHint": {
+    "message": "如遇到使用问题，欢迎扫码加入微信群，随时沟通反馈。"
+  },
+  "optionsAboutLinksTitle": {
+    "message": "仓库地址"
+  },
+  "optionsAboutMetaTitle": {
+    "message": "版本信息"
+  },
+  "optionsAboutVersionLabel": {
+    "message": "当前版本"
+  },
+  "optionsAboutPlatformsLabel": {
+    "message": "支持平台"
+  },
+  "optionsAboutPlatformsValue": {
+    "message": "Edge / Chrome 扩展"
+  },
+  "optionsAboutLicenseLabel": {
+    "message": "许可证"
+  },
+  "optionsAboutDescriptionTitle": {
+    "message": "项目说明"
+  },
+  "optionsAboutDescriptionBody": {
+    "message": "IoTMate 浏览器助手支持网页全文总结、选中文本总结和侧边栏多轮追问，兼容 DeepSeek、OpenAI、Gemini、Anthropic、ai.td.ee、GitHub Copilot、豆包、Gitee AI 等在线模型，以及 Ollama、Docker Desktop AI、Foundry Local、KoboldCpp 等本地模型。1.1.0 版本重点补齐了统一设置页、网络诊断、侧边栏快捷配置和状态提示。"
+  },
+  "optionsAboutChangelogTitle": {
+    "message": "变更记录"
+  },
+  "optionsAboutChangelogItem1": {
+    "message": "1.1.0：设置页统一为本地模型、在线模型、网络诊断、总结风格和关于五类内容，并统一标题区、按钮区和卡片容器风格。"
+  },
+  "optionsAboutChangelogItem2": {
+    "message": "1.1.0：网络诊断补齐逐项状态展示和失败兜底处理，避免未捕获请求异常直接打断设置页。"
+  },
+  "optionsAboutChangelogItem3": {
+    "message": "1.1.0：侧边栏增加折叠式快捷配置、模型状态胶囊和可用性配色；1.0.0 为首个公开版本。"
+  },
+  "optionsTestHintLocal": {
+    "message": "测试本地服务是否可访问，以及模型列表是否能正常获取。"
+  },
+  "optionsTestHintOnline": {
+    "message": "验证当前 API Key 和模型配置是否可以访问远程服务。"
+  },
+  "optionsTestSuccess": {
+    "message": "✅ 连接成功"
+  },
+  "optionsTestSuccessWithCount": {
+    "message": "✅ 连接成功，发现 $1 个模型"
+  },
+  "optionsTestSuccessModel": {
+    "message": "✅ 连接成功，当前模型：$1"
+  },
+  "optionsTestMissingConfig": {
+    "message": "请先填写完整的 API Key 和模型信息后再测试。"
+  },
+  "optionsSectionDeepSeek": {
+    "message": "🤖 DeepSeek"
+  },
+  "optionsSectionOpenAI": {
+    "message": "🟢 OpenAI GPT"
+  },
+  "optionsSectionGemini": {
+    "message": "✨ Google Gemini"
+  },
+  "optionsSectionAnthropic": {
+    "message": "🟠 Anthropic Claude"
+  },
+  "optionsSectionAiTdEe": {
+    "message": "🧩 Sub2API AI 网关平台"
+  },
+  "optionsSectionGiteeAI": {
+    "message": "🐱 Gitee AI"
+  },
+  "optionsSectionGitHubCopilot": {
+    "message": "🐙 GitHub Copilot / Models"
+  },
+  "optionsSectionDoubao": {
+    "message": "🔥 豆包（Doubao）"
+  },
+  "optionsSectionOllama": {
+    "message": "🦙 Ollama（本地模型）"
+  },
+  "optionsSectionDockerAI": {
+    "message": "🐳 Docker Desktop AI"
+  },
+  "optionsSectionFoundryLocal": {
+    "message": "🪟 Foundry Local"
+  },
+  "optionsSectionKoboldCpp": {
+    "message": "🦄 KoboldCpp（本地模型）"
+  },
+  "optionsLabelApiKey": {
+    "message": "API Key"
+  },
+  "optionsLabelModel": {
+    "message": "模型"
+  },
+  "optionsLabelEndpoint": {
+    "message": "模型 / 推理接入点（Endpoint ID）"
+  },
+  "optionsLabelServerUrl": {
+    "message": "服务器地址"
+  },
+  "optionsLabelApiUrl": {
+    "message": "API 地址"
+  },
+  "optionsSelectModel": {
+    "message": "选择模型"
+  },
+  "optionsPlaceholderDeepSeekKey": {
+    "message": "sk-xxxxxxxxxxxxxxxx"
+  },
+  "optionsPlaceholderOpenAIKey": {
+    "message": "sk-xxxxxxxxxxxxxxxx"
+  },
+  "optionsHintOpenAIHtml": {
+    "message": "在 <a href=\"https://platform.openai.com/api-keys\" target=\"_blank\">OpenAI 控制台</a> 获取"
+  },
+  "optionsPlaceholderOpenAIModel": {
+    "message": "gpt-4.1-mini"
+  },
+  "optionsHintOpenAIModel": {
+    "message": "从下拉框选择 GPT 模型，例如 gpt-4.1-mini"
+  },
+  "optionsPlaceholderGeminiKey": {
+    "message": "AIza..."
+  },
+  "optionsHintGeminiHtml": {
+    "message": "在 <a href=\"https://aistudio.google.com/app/apikey\" target=\"_blank\">Google AI Studio</a> 获取"
+  },
+  "optionsPlaceholderGeminiModel": {
+    "message": "gemini-2.0-flash"
+  },
+  "optionsHintGeminiModel": {
+    "message": "从下拉框选择 Gemini 模型，例如 gemini-2.0-flash"
+  },
+  "optionsPlaceholderAnthropicKey": {
+    "message": "sk-ant-..."
+  },
+  "optionsHintAnthropicHtml": {
+    "message": "在 <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\">Anthropic Console</a> 获取"
+  },
+  "optionsPlaceholderAnthropicModel": {
+    "message": "claude-3-5-sonnet-latest"
+  },
+  "optionsHintAnthropicModel": {
+    "message": "从下拉框选择 Claude 模型，例如 claude-3-5-sonnet-latest"
+  },
+  "optionsPlaceholderAiTdEeKey": {
+    "message": "sk-xxxxxxxxxxxxxxxx"
+  },
+  "optionsHintAiTdEeHtml": {
+    "message": "在 <a href=\"https://github.com/Wei-Shaw/sub2api/\" target=\"_blank\">Sub2API 项目文档</a> 或兼容网关控制台获取"
+  },
+  "optionsPlaceholderAiTdEeUrl": {
+    "message": "https://ai.td.ee"
+  },
+  "optionsHintAiTdEeUrl": {
+    "message": "支持 OpenAI 兼容接口，可从下拉中选择 https://ai.td.ee / https://shop.pincc.ai，也可以填写你自己的网关地址。"
+  },
+  "optionsCustomApiUrl": {
+    "message": "自定义地址"
+  },
+  "optionsHintAiTdEeModel": {
+    "message": "输入 API Key 后点击“刷新”，即可从当前 Sub2API 网关拉取可用模型 ID。"
+  },
+  "optionsHintDeepSeekHtml": {
+    "message": "在 <a href=\"https://platform.deepseek.com/api_keys\" target=\"_blank\">DeepSeek 开放平台</a> 获取"
+  },
+  "optionsPlaceholderGiteeKey": {
+    "message": "your-gitee-ai-key"
+  },
+  "optionsHintGiteeKeyHtml": {
+    "message": "在 <a href=\"https://ai.gitee.com/console/apikeys\" target=\"_blank\">Gitee AI 控制台</a> 获取"
+  },
+  "optionsPlaceholderGiteeModel": {
+    "message": "Qwen3-8B"
+  },
+  "optionsHintGiteeModel": {
+    "message": "从下拉框选择模型，如 Qwen3-8B"
+  },
+  "optionsPlaceholderDoubaoKey": {
+    "message": "your-ark-api-key"
+  },
+  "optionsPlaceholderGitHubCopilotKey": {
+    "message": "github_pat_xxx"
+  },
+  "optionsHintGitHubCopilotHtml": {
+    "message": "通过 <a href=\"https://github.com/settings/personal-access-tokens\" target=\"_blank\">GitHub Personal Access Token</a> 调用 GitHub Models 兼容接口"
+  },
+  "optionsHintGitHubCopilotShort": {
+    "message": "使用 GitHub PAT 调用 GitHub Models 兼容推理接口。"
+  },
+  "optionsPlaceholderGitHubCopilotModel": {
+    "message": "openai/gpt-4.1-mini"
+  },
+  "optionsHintGitHubCopilotModel": {
+    "message": "点击刷新后，只会显示当前 GitHub Models 令牌已验证可访问的模型；首次建议先刷新一次。"
+  },
+  "optionsHintDoubaoHtml": {
+    "message": "在 <a href=\"https://console.volcengine.com/ark\" target=\"_blank\">火山引擎 Ark 控制台</a> 获取"
+  },
+  "optionsPlaceholderDoubaoModel": {
+    "message": "doubao-pro-256k 或你的 endpoint id"
+  },
+  "optionsHintDoubaoModel": {
+    "message": "从下拉框选择模型或推理接入点 ID"
+  },
+  "optionsPlaceholderOllamaUrl": {
+    "message": "http://localhost:11434"
+  },
+  "optionsHintOllamaUrlHtml": {
+    "message": "Ollama 默认运行在 <code>http://localhost:11434</code>，修改地址后点击“刷新”重新获取模型列表"
+  },
+  "optionsClickRefreshModels": {
+    "message": "点击“刷新”获取模型列表"
+  },
+  "optionsRefreshButton": {
+    "message": "🔄 刷新"
+  },
+  "optionsFetchingCurrentModelVersion": {
+    "message": "⏳ 正在获取当前模型和版本..."
+  },
+  "optionsCurrentModelLabel": {
+    "message": "当前模型："
+  },
+  "optionsVersionLabel": {
+    "message": "版本："
+  },
+  "optionsPlaceholderKoboldUrl": {
+    "message": "http://localhost:5001"
+  },
+  "optionsHintKoboldUrlHtml": {
+    "message": "KoboldCpp 默认运行在 <code>http://localhost:5001</code>，如有自定义端口请修改"
+  },
+  "optionsPlaceholderFoundryLocalUrl": {
+    "message": "http://127.0.0.1:55928/"
+  },
+  "optionsHintFoundryLocalUrlHtml": {
+    "message": "Foundry Local 默认运行在 <code>http://127.0.0.1:55928/</code>，修改地址后，请点击“刷新”重新加载模型列表。"
+  },
+  "optionsPlaceholderDockerUrl": {
+    "message": "http://localhost:12434"
+  },
+  "optionsHintDockerUrlHtml": {
+    "message": "Docker Desktop AI 默认运行在 <code>http://localhost:12434</code>，修改地址后点击“刷新”重新获取模型列表"
+  },
+  "optionsLoadedRemoteModels": {
+    "message": "✅ 已加载 $1 个可选模型"
+  },
+  "optionsLoadedPresetModels": {
+    "message": "✅ 已加载 $1 个推荐模型"
+  },
+  "optionsModelListUnavailable": {
+    "message": "ℹ️ 当前服务商未提供公开模型列表，已为你提供推荐模型。"
+  },
+  "optionsModelListFallbackPresets": {
+    "message": "ℹ️ 获取远程模型列表失败，已改为加载 $1 个推荐模型。"
+  },
+  "optionsNoLocalModels": {
+    "message": "暂无本地模型"
+  },
+  "optionsNoModels": {
+    "message": "暂无模型"
+  },
+  "optionsSaveButton": {
+    "message": "保存设置"
+  },
+  "optionsStatusSaved": {
+    "message": "✅ 设置已保存！"
+  },
+  "optionsFetchingLocalModels": {
+    "message": "⏳ 正在获取本地模型列表..."
+  },
+  "optionsCannotConnectBackground": {
+    "message": "❌ 无法连接后台服务：$1"
+  },
+  "optionsCannotConnectOllama": {
+    "message": "❌ 无法连接 Ollama：$1"
+  },
+  "optionsOllamaEnsureRunning": {
+    "message": "请确认 Ollama 已启动"
+  },
+  "optionsFoundLocalModels": {
+    "message": "✅ 找到 $1 个本地模型"
+  },
+  "optionsAutoPullingModel": {
+    "message": "⏳ 未找到本地模型，正在自动拉取 $1，请耐心等待..."
+  },
+  "optionsPullFailed": {
+    "message": "❌ 拉取失败：$1"
+  },
+  "optionsPullCompleted": {
+    "message": "✅ $1 拉取完成！"
+  },
+  "optionsFetchingDockerModels": {
+    "message": "⏳ 正在获取 Docker Desktop AI 模型列表..."
+  },
+  "optionsFetchingFoundryLocalModels": {
+    "message": "⏳ 正在获取 Foundry Local 模型列表..."
+  },
+  "optionsFetchDockerModelsFailed": {
+    "message": "❌ 获取模型失败"
+  },
+  "optionsFetchFoundryLocalModelsFailed": {
+    "message": "❌ 获取 Foundry Local 模型列表失败"
+  },
+  "optionsFoundDockerModels": {
+    "message": "✅ 找到 $1 个模型"
+  },
+  "optionsCannotConnectDockerAI": {
+    "message": "❌ 无法连接 Docker Desktop AI：$1"
+  },
+  "optionsCannotConnectFoundryLocal": {
+    "message": "❌ 无法连接 Foundry Local：$1"
+  },
+  "optionsCurrentModelStatus": {
+    "message": "✅ 当前模型：$1"
+  },
+  "optionsCannotGetModelName": {
+    "message": "❌ 未获取到模型名称"
+  },
+  "optionsFetchModelNameFailed": {
+    "message": "❌ 获取模型名称失败：$1"
+  },
+  "backgroundInstalledLog": {
+    "message": "IoTMate 浏览器助手已安装"
+  },
+  "backgroundContextMenuTitle": {
+    "message": "AI 总结选中内容"
+  },
+  "backgroundCannotConnectOllama": {
+    "message": "无法连接 Ollama"
+  },
+  "backgroundPullModelFailed": {
+    "message": "拉取模型失败"
+  },
+  "backgroundOllamaRuleWarning": {
+    "message": "设置 Ollama 请求头规则失败："
+  }
+}

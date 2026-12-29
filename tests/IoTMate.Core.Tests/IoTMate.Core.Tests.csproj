@@ -12,6 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\src\IoTMate.Portal\IoTMate.Portal.csproj" />
     <ProjectReference Include="..\..\src\IoTMate.Core\IoTMate.Core.csproj" />
   </ItemGroup>
 </Project>

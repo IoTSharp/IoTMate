@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-i18n-title="popupTitle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoTMate Web Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="iotmate-extension-brand"><img src="icons/icon128.png" alt=""> <span data-i18n="popupHeading">IoTMate 浏览器助手</span></h1>
+
+    <div class="provider-select">
+      <label for="provider" data-i18n="popupProviderLabel">AI model:</label>
+      <select id="provider">
+        <option value="tibo" data-i18n="providerTibo">IoTMate（已登录）</option>
+        <option value="deepseek" data-i18n="providerDeepSeek">DeepSeek</option>
+        <option value="openai" data-i18n="providerOpenAI">OpenAI GPT</option>
+        <option value="gemini" data-i18n="providerGemini">Google Gemini</option>
+        <option value="anthropic" data-i18n="providerAnthropic">Anthropic Claude</option>
+        <option value="aitdee" data-i18n="providerAiTdEe">Sub2API AI 网关平台</option>
+        <option value="githubcopilot" data-i18n="providerGitHubCopilot">GitHub Copilot</option>
+        <option value="doubao" data-i18n="providerDoubao">Doubao</option>
+        <option value="foundrylocal" data-i18n="providerFoundryLocal">Foundry Local</option>
+      </select>
+    </div>
+
+    <button id="edge-discover-btn"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm2-.5a.5.5 0 0 0-.5.5v14a.5.5 0 0 0 .5.5h9V4.5H5Zm10.5 0v15H19a.5.5 0 0 0 .5-.5V5a.5.5 0 0 0-.5-.5h-3.5Z" fill="currentColor"/></svg> <span data-i18n="popupOpenSidePanelButton">Summarize current page in side panel</span></button>
+
+    <div id="action-status" class="hidden"></div>
+
+    <div id="error" class="hidden">
+      <p id="error-message"></p>
+    </div>
+
+    <div class="footer">
+      <a href="#" id="open-options" data-i18n="popupOpenOptionsLink">⚙️ Set API keys</a>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

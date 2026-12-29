@@ -1,0 +1,342 @@
+/* The sidebar and settings share the compact navigation shown in the reference. */
+.tibo-workbench {
+  --nav-ink: var(--tibo-theme-ink);
+  --nav-muted: color-mix(in srgb, var(--nav-ink) 72%, white);
+  --nav-hover: color-mix(in srgb, var(--tibo-theme-ink) 8%, transparent);
+  --nav-selected: color-mix(in srgb, var(--tibo-theme-ink) 11%, transparent);
+  --nav-line: color-mix(in srgb, var(--tibo-theme-ink) 12%, transparent);
+  --nav-background: color-mix(in srgb, var(--tibo-theme-canvas) 65%, #f7f6fa);
+  font-family: "DM Sans", "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+.tibo-workbench :is(button, a, input, select):focus-visible {
+  outline: 2px solid var(--tibo-theme-accent-strong);
+  outline-offset: 2px;
+}
+
+.tibo-workbench .workbench-sidebar {
+  width: 292px;
+  flex-basis: 292px;
+  padding: 20px 10px 10px;
+  color: var(--nav-ink);
+  background: var(--nav-background);
+  border-right: 1px solid var(--nav-line);
+}
+
+.tibo-workbench .workbench-brand-row { padding: 0 12px 18px; }
+.tibo-workbench .workbench-brand { color: var(--nav-ink); font: 600 22px/1 "DM Sans", "Segoe UI", sans-serif; letter-spacing: -.03em; }
+.tibo-workbench .workbench-brand-symbol { width: 34px; height: 34px; filter: none; }
+.tibo-workbench .workbench-brand > span:last-child > span { color: var(--tibo-theme-accent-strong); }
+.tibo-workbench .workbench-new-chat,
+.tibo-workbench .workbench-nav-item {
+  min-height: 40px;
+  gap: 12px;
+  padding: 0 12px;
+  color: var(--nav-ink);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 400;
+  transform: none;
+}
+.tibo-workbench .workbench-nav { gap: 1px; padding: 0 0 18px; }
+.tibo-workbench .workbench-nav-item svg { width: 19px; height: 19px; color: inherit; }
+.tibo-workbench .workbench-nav-item.is-active svg { color: inherit; box-shadow: none; }
+.tibo-workbench .workbench-new-chat:hover,
+.tibo-workbench .workbench-nav-item:hover,
+.tibo-workbench .workbench-nav-item.is-active { background: var(--nav-hover); }
+
+.studio-catalog {
+  --studio-catalog-line: color-mix(in srgb, var(--tibo-theme-ink) 16%, transparent);
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 32px clamp(18px, 4vw, 54px) 72px;
+}
+.studio-catalog-heading { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; margin-bottom: 28px; }
+.studio-catalog-heading h1 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 38px); letter-spacing: -.025em; }
+.studio-catalog-heading p { max-width: 680px; margin: 0; color: var(--tibo-theme-muted); line-height: 1.7; }
+.studio-catalog-heading-actions { display: flex; gap: 8px; align-items: center; }
+.studio-catalog-heading-actions button { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; color: var(--tibo-theme-ink); background: var(--tibo-theme-surface); border: 1px solid var(--studio-catalog-line); border-radius: 9px; white-space: nowrap; }
+.studio-catalog-heading-actions button:first-child { width: 36px; justify-content: center; padding: 9px; }
+.studio-catalog-search { width: min(420px, 100%); margin-bottom: 12px; padding: 10px 12px; color: var(--tibo-theme-ink); background: var(--tibo-theme-surface); border: 1px solid var(--studio-catalog-line); border-radius: 8px; }
+.studio-catalog-filters { display: flex; flex-wrap: wrap; gap: 4px 7px; margin-bottom: 18px; border-bottom: 1px solid var(--studio-catalog-line); }
+.studio-catalog-filters button { padding: 9px 12px 11px; color: var(--tibo-theme-muted); background: transparent; border-bottom: 2px solid transparent; }
+.studio-catalog-filters button.is-active { color: var(--tibo-theme-ink); border-bottom-color: var(--tibo-theme-accent); }
+.studio-catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.studio-catalog-card { display: flex; flex-direction: column; min-width: 0; padding: 17px; background: var(--tibo-theme-surface); border: 1px solid var(--studio-catalog-line); border-radius: 12px; overflow-wrap: anywhere; }
+.studio-catalog-card h2 { margin: 13px 0 3px; font-size: 17px; letter-spacing: -.02em; }
+.studio-catalog-card-top, .studio-catalog-evidence, .studio-catalog-card footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.studio-catalog-status, .studio-catalog-kind, .studio-catalog-tags span { padding: 4px 7px; border-radius: 99px; font-size: 10px; }
+.studio-catalog-status { color: #6b655f; background: #f0ece6; }
+.studio-catalog-status.is-built_in { color: #236553; background: #e3f3ed; }
+.studio-catalog-status.is-online { color: #355d98; background: #e7effc; }
+.studio-catalog-status.is-research_only, .studio-catalog-status.is-preview { color: #876225; background: #fbf0d9; }
+.studio-catalog-kind { color: var(--tibo-theme-muted); border: 1px solid var(--studio-catalog-line); }
+.studio-catalog-provider { margin: 0 0 10px; color: var(--tibo-theme-muted); font-size: 12px; }
+.studio-catalog-summary { margin: 0 0 12px; font-size: 13px; line-height: 1.6; }
+.studio-catalog-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 15px; }
+.studio-catalog-tags span { color: var(--tibo-theme-ink); background: var(--tibo-theme-accent-soft); }
+.studio-catalog-evidence { margin-top: auto; padding-top: 11px; color: var(--tibo-theme-muted); font-size: 11px; border-top: 1px solid var(--studio-catalog-line); }
+.studio-catalog-card footer { flex-wrap: wrap; margin-top: 14px; }
+.studio-catalog-card footer button, .studio-catalog-card footer a { display: inline-flex; align-items: center; gap: 5px; padding: 7px 9px; color: var(--tibo-theme-ink); background: transparent; border: 1px solid var(--studio-catalog-line); border-radius: 8px; font-size: 12px; text-decoration: none; }
+.studio-catalog-card footer button[aria-pressed="true"] { color: var(--tibo-theme-accent-strong); background: var(--tibo-theme-accent-soft); }
+.studio-catalog-save { margin-inline-start: auto; }
+.studio-catalog-error, .studio-catalog-empty { padding: 24px; background: var(--tibo-theme-surface); border: 1px solid var(--studio-catalog-line); border-radius: 12px; }
+@media (max-width: 700px) { .studio-catalog { padding: 22px 16px 48px; }.studio-catalog-heading { flex-direction: column; }.studio-catalog-heading-actions { width: 100%; justify-content: flex-end; } }
+.workbench-session-scroll { min-height: 0; flex: 1; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--nav-line) transparent; }
+.workbench-project-tree { margin-bottom: 24px; }
+.workbench-tree-heading { display: flex; align-items: center; gap: 2px; min-height: 38px; padding: 0 4px 3px 10px; }
+.workbench-section-toggle { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; margin-right: auto; padding: 0; color: var(--nav-muted); background: transparent; font-size: 12px; text-align: left; }
+.workbench-section-toggle svg { transition: transform .16s ease; }
+.workbench-section-toggle .is-collapsed { transform: rotate(-90deg); }
+.tibo-workbench .workbench-row-menu { display: grid; flex: 0 0 28px; width: 28px; height: 28px; color: var(--nav-muted); background: transparent; border-radius: 6px; }
+.tibo-workbench .workbench-row-menu:hover { color: var(--nav-ink); background: var(--nav-hover); }
+.workbench-project-group { border-radius: 8px; }
+.workbench-project-group:has(.workbench-project-row:hover) { background: transparent; }
+.workbench-project-row,
+.workbench-conversation-row { display: flex; align-items: center; min-width: 0; min-height: 34px; margin: 1px 0; padding-right: 4px; border-radius: 8px; }
+.workbench-project-row:hover,
+.workbench-conversation-row:hover { background: var(--nav-hover); }
+.workbench-project-row.is-active,
+.workbench-conversation-row.is-active { background: var(--nav-selected); }
+.workbench-project-toggle,
+.workbench-conversation-link { display: flex; align-items: center; flex: 1; gap: 10px; min-width: 0; min-height: 34px; padding: 7px 0 7px 12px; color: var(--nav-ink); background: transparent; font-size: 13px; line-height: 20px; text-align: left; }
+.workbench-project-toggle > svg,
+.workbench-conversation-link > svg { flex: 0 0 auto; }
+.workbench-project-toggle > span,
+.workbench-conversation-link > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workbench-project-row > .workbench-row-menu,
+.workbench-conversation-row > .workbench-row-menu { opacity: 0; }
+:is(.workbench-project-row, .workbench-conversation-row):is(:hover, :focus-within, .is-active) > .workbench-row-menu { opacity: 1; }
+.workbench-conversation-row.is-nested .workbench-conversation-link { padding-left: 40px; }
+.workbench-show-more,
+.workbench-project-empty { display: block; max-width: 100%; min-height: 32px; margin: 0; padding: 6px 12px 6px 40px; color: var(--nav-muted); background: transparent; font-size: 12px; line-height: 20px; text-align: left; }
+.workbench-show-more:hover,
+button.workbench-project-empty:hover { color: var(--nav-ink); text-decoration: underline; text-underline-offset: 3px; }
+.workbench-recent-list .workbench-project-empty { padding-left: 12px; }
+.tibo-workbench .workbench-sidebar-bottom { flex-shrink: 0; padding-top: 10px; margin-top: 0; }
+.tibo-workbench .workbench-account-trigger { min-height: 42px; padding: 8px 12px; gap: 11px; color: var(--nav-ink); background: var(--nav-hover); border: 0; border-radius: 9px; box-shadow: none; }
+.tibo-workbench .workbench-account-trigger:hover,
+.tibo-workbench .workbench-account-menu.is-open .workbench-account-trigger { background: var(--nav-selected); border: 0; }
+.tibo-workbench .workbench-account-trigger > svg,
+.tibo-workbench .workbench-account-menu.is-open .workbench-account-trigger > svg { color: var(--nav-ink); transform: none; }
+.tibo-workbench .workbench-account-trigger > svg:last-child { width: 14px; margin-left: auto; color: var(--nav-muted); }
+.tibo-workbench .workbench-user-copy strong { color: inherit; font-size: 14px; font-weight: 400; }
+.tibo-workbench .workbench-account-submenu { z-index: 30; padding: 6px; color: var(--nav-ink); background: #fff; border: 1px solid var(--nav-line); border-radius: 16px; box-shadow: 0 12px 32px #16212e1a; }
+.workbench-menu-identity { display: grid; gap: 3px; margin: 0 6px 5px; padding: 10px 5px 12px; border-bottom: 1px solid var(--nav-line); }
+.workbench-menu-identity strong { overflow: hidden; font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.workbench-menu-identity > span { overflow: hidden; color: var(--nav-muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.tibo-workbench .workbench-account-links { gap: 2px; padding: 0; }
+.tibo-workbench .workbench-account-links button { display: flex; align-items: center; min-height: 38px; padding: 8px 10px; gap: 9px; color: var(--nav-ink); background: transparent; border-radius: 9px; font-size: 13px; }
+.tibo-workbench .workbench-account-links button:hover,
+.tibo-workbench .workbench-account-links button:focus-visible { background: var(--nav-hover); }
+.tibo-workbench .workbench-account-links button > svg { color: inherit; }
+.tibo-workbench .workbench-account-links button > span { display: block; flex: 1; color: inherit; }
+.workbench-account-links kbd { color: var(--nav-muted); font: inherit; font-size: 11px; }
+.workbench-help-arrow { transform: rotate(180deg); }
+.tibo-workbench .workbench-account-links button.is-danger { margin-top: 5px; color: #a13737; border-top: 1px solid var(--nav-line); border-radius: 0 0 9px 9px; }
+.tibo-workbench .workbench-account-links button.is-danger:hover { background: #fff2f0; }
+.tibo-workbench .workbench-mobile-close { color: var(--nav-muted); }
+.workbench-mobile-backdrop { position: fixed; inset: 0; z-index: 19; background: #17213050; border-radius: 0; }
+.tibo-workbench .workbench-context-menu { color: var(--nav-ink); background: #fff; border: 1px solid var(--nav-line); box-shadow: 0 10px 28px #16212e1a; }
+.tibo-workbench .workbench-context-menu button { color: inherit; }
+.tibo-workbench .workbench-context-menu button:hover { background: var(--nav-hover); }
+.tibo-workbench .workbench-context-menu button.is-danger { color: #a13737; }
+
+.workbench-settings-page {
+  display: grid;
+  grid-template-columns: 292px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  min-height: 0;
+  color: var(--nav-ink);
+  background: #fff;
+}
+.settings-navigation { display: flex; flex-direction: column; min-height: 0; padding: 18px 12px 16px; overflow-y: auto; background: var(--nav-background); border-right: 1px solid var(--nav-line); }
+.settings-back { display: flex; align-items: center; min-height: 34px; gap: 9px; padding: 0 9px; margin-bottom: 18px; color: var(--nav-muted); background: transparent; font-size: 12px; }
+.settings-back:hover { color: var(--nav-ink); }
+.settings-search { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 38px; padding: 0 12px; color: var(--nav-muted); background: var(--nav-hover); border-radius: 9px; }
+.settings-search input { min-width: 0; width: 100%; padding: 8px 0; color: var(--nav-ink); background: transparent; border: 0; outline: none; font: inherit; font-size: 13px; }
+.settings-search input::placeholder { color: var(--nav-muted); }
+.settings-search:focus-within { outline: 2px solid var(--tibo-theme-accent-strong); outline-offset: 2px; }
+.settings-search input:focus-visible { outline: none; }
+.settings-search > svg { flex-shrink: 0; }
+.settings-search > button { display: grid; place-items: center; padding: 0; color: inherit; background: transparent; }
+.settings-navigation-group { margin-top: 25px; }
+.settings-navigation-group h2 { margin: 0 9px 8px; color: var(--nav-muted); font-size: 12px; font-weight: 500; }
+.settings-navigation-group button { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 38px; padding: 8px 10px; margin: 2px 0; color: var(--nav-ink); background: transparent; border-radius: 8px; font-size: 13px; text-align: left; }
+.settings-navigation-group button:hover { background: var(--nav-hover); }
+.settings-navigation-group button[aria-current="page"] { background: var(--nav-selected); }
+.settings-search-empty { padding: 14px 10px; color: var(--nav-muted); font-size: 12px; line-height: 1.7; }
+.settings-navigation-footer { display: grid; gap: 4px; padding: 32px 10px 0; margin-top: auto; font-size: 14px; font-weight: 600; }
+.settings-navigation-footer span { overflow: hidden; color: var(--nav-muted); font-size: 11px; font-weight: 400; text-overflow: ellipsis; }
+.settings-content-scroll { min-width: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.settings-content { width: min(100%, 1080px); padding: 40px 56px 64px; margin: 0 auto; }
+.settings-content-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 48px; }
+.settings-content-heading h1 { margin: 0; color: var(--nav-ink); font-size: 25px; line-height: 1.4; font-weight: 500; letter-spacing: -.02em; }
+.settings-content-heading > button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; color: var(--nav-muted); background: transparent; border-radius: 8px; }
+.settings-content-heading > button:hover { background: var(--nav-hover); }
+.settings-section { margin-bottom: 40px; }
+.settings-section > h2 { margin: 0 0 17px; font-size: 14px; font-weight: 600; }
+.settings-group { overflow: hidden; padding: 0 20px; border: 1px solid var(--nav-line); border-radius: 14px; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-width: 0; min-height: 82px; padding: 18px 0; }
+.settings-row + .settings-row { border-top: 1px solid var(--nav-line); }
+.settings-row-copy { min-width: 0; }
+.settings-row-copy strong { display: block; color: var(--nav-ink); overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; font-weight: 500; }
+.settings-row-copy p,
+.settings-description { margin: 5px 0 0; color: var(--nav-muted); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.settings-row-control { flex-shrink: 0; max-width: 48%; color: var(--nav-muted); font-size: 12px; }
+.settings-row-control :is(button, a),
+.settings-row-control select { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; max-width: 100%; padding: 6px 10px; color: var(--nav-ink); background: #f8f8f9; border: 1px solid var(--nav-line); border-radius: 8px; font: inherit; font-size: 12px; text-decoration: none; }
+.settings-row-control :is(button, a):hover { background: var(--nav-hover); }
+.settings-row-control .settings-disabled-control,
+.settings-row-control .settings-disabled-control:hover,
+.settings-row-control .settings-disabled-control:disabled { color: var(--nav-muted); background: var(--nav-background); border-style: dashed; cursor: not-allowed; opacity: .72; }
+.settings-row-control select { width: 204px; text-overflow: ellipsis; }
+.settings-description { margin: -7px 0 22px; }
+.settings-theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 18px; }
+.settings-theme { min-width: 0; padding: 0; color: var(--nav-ink); background: transparent; text-align: left; }
+.settings-theme-preview { display: grid; place-items: center; height: 118px; padding: 18px; overflow: hidden; border-radius: 11px; }
+.settings-theme-preview > span { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 80%; height: 70px; padding: 14px; border-radius: 6px; box-shadow: 0 4px 14px #1523341f; }
+.settings-theme-preview > span > span { width: 28px; height: 8px; border-radius: 4px; }
+.settings-theme-name { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 1px 4px; font-size: 13px; }
+.settings-theme-name strong { font-weight: 500; }
+.settings-theme-name > svg { color: var(--tibo-theme-accent-strong); }
+.settings-theme small { display: block; margin: 0 1px; color: var(--nav-muted); font-size: 11px; line-height: 1.6; }
+.settings-theme.is-selected .settings-theme-preview { outline: 2px solid var(--tibo-theme-accent-strong); outline-offset: 3px; }
+.settings-theme:hover .settings-theme-name strong { text-decoration: underline; text-underline-offset: 3px; }
+.settings-archive-search { width: min(100%, 360px); margin-bottom: 20px; }
+.settings-empty { display: flex; flex-direction: column; align-items: center; padding: 56px 20px; color: var(--nav-muted); text-align: center; }
+.settings-empty h3 { margin: 18px 0 6px; color: var(--nav-ink); font-size: 14px; font-weight: 500; }
+.settings-empty p { max-width: 380px; margin: 0; font-size: 12px; line-height: 1.8; }
+.settings-wordmark { color: var(--nav-ink); font-size: 16px; font-weight: 600; }
+.settings-endpoint { margin-top: 15px; }
+
+.settings-manual { max-width: 74ch; font-size: 13px; line-height: 1.85; }
+.settings-manual-toc { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 22px; margin-bottom: 28px; border-bottom: 1px solid var(--nav-line); }
+.settings-manual-toc button { padding: 7px 11px; color: var(--tibo-theme-accent-strong); background: var(--nav-background); border-radius: 7px; font-size: 12px; }
+.settings-manual-toc button:hover { background: var(--nav-hover); }
+.settings-manual section { margin-bottom: 34px; }
+.settings-manual h2 { margin: 0 0 14px; color: var(--nav-ink); font: 600 17px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif; scroll-margin-top: 24px; }
+.settings-manual h2:focus { outline: none; }
+.settings-manual h2:focus-visible { outline: 2px solid var(--tibo-theme-accent-strong); outline-offset: 5px; }
+.settings-manual h3 { margin: 20px 0 6px; font-size: 13px; font-weight: 600; }
+.settings-manual p, .settings-manual li { color: var(--nav-muted); }
+.settings-manual p { margin: 0 0 12px; }
+.settings-manual ol { padding-left: 22px; margin: 0 0 14px; }
+.settings-manual li + li { margin-top: 5px; }
+.settings-manual-endpoint { overflow-wrap: anywhere; }
+.settings-manual code { color: var(--nav-ink); font-size: 12px; }
+.settings-manual-action { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 7px 12px; color: var(--nav-ink); background: var(--nav-background); border: 1px solid var(--nav-line); border-radius: 7px; font-size: 12px; }
+.settings-manual-action:hover { background: var(--nav-hover); }
+.settings-shortcuts { margin: 0 0 18px; }
+.settings-shortcuts > div { display: flex; align-items: center; gap: 20px; padding: 9px 0; }
+.settings-shortcuts dt { width: 150px; flex-shrink: 0; }
+.settings-shortcuts dd { margin: 0; color: var(--nav-muted); }
+.settings-shortcuts kbd { padding: 5px 7px; color: var(--nav-ink); background: var(--nav-background); border: 1px solid var(--nav-line); border-radius: 5px; font-size: 12px; }
+.settings-about-product { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 36px; }
+.settings-about-product > img { width: 48px; height: 48px; flex-shrink: 0; }
+.settings-about-product h2 { margin: 0 0 8px; font-size: 25px; font-weight: 600; }
+.settings-about-product p { max-width: 60ch; margin: 0; font-size: 13px; line-height: 1.8; color: var(--nav-muted); }
+.settings-build-details { margin: 0 0 20px; border-top: 1px solid var(--nav-line); }
+.settings-build-details > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 24px; align-items: start; padding: 15px 0; border-bottom: 1px solid var(--nav-line); font-size: 13px; }
+.settings-build-details dt { color: var(--nav-muted); }
+.settings-build-details dd { margin: 0; overflow-wrap: anywhere; }
+.settings-build-details a { display: inline-flex; align-items: center; gap: 5px; color: var(--tibo-theme-accent-strong); text-underline-offset: 3px; }
+.settings-copy-status { min-height: 18px; margin: 8px 0 16px; color: var(--nav-muted); font-size: 12px; }
+.settings-about-links { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+.settings-about-links a { display: inline-flex; align-items: center; gap: 5px; color: var(--tibo-theme-accent-strong); font-size: 13px; text-underline-offset: 3px; }
+.settings-private-source { color: var(--nav-muted); font-size: 13px; }
+
+/* The native client keeps About in the account menu as a focused dialog. The
+   web workbench still uses the full settings page for the same component. */
+.workbench-about-dialog-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background: rgb(12 17 20 / 62%); backdrop-filter: blur(8px); }
+.workbench-about-dialog { width: min(720px, 100%); max-height: min(820px, calc(100dvh - 48px)); overflow: hidden; color: var(--nav-ink); background: var(--nav-surface, #fbfcfd); border: 1px solid var(--nav-line); border-radius: 16px; box-shadow: 0 28px 90px rgb(0 0 0 / 28%); }
+.workbench-about-dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 22px 24px 18px; border-bottom: 1px solid var(--nav-line); }
+.workbench-about-dialog-heading h2 { margin: 6px 0 0; color: var(--nav-ink); font-size: 22px; font-weight: 600; }
+.workbench-about-dialog-heading > button { display: grid; place-items: center; width: 32px; height: 32px; color: var(--nav-muted); background: transparent; border-radius: 7px; }
+.workbench-about-dialog-heading > button:hover { color: var(--nav-ink); background: var(--nav-hover); }
+.workbench-about-dialog-content { max-height: calc(100dvh - 140px); overflow: auto; padding: 24px; }
+.workbench-about-dialog-content .settings-about-product { margin-bottom: 28px; }
+.workbench-about-dialog-content .settings-section { margin-bottom: 24px; }
+@media (max-width: 600px) {
+  .workbench-about-dialog-backdrop { padding: 12px; }
+  .workbench-about-dialog-heading { padding: 18px 18px 15px; }
+  .workbench-about-dialog-content { max-height: calc(100dvh - 112px); padding: 18px; }
+}
+@media (max-width: 600px) {
+  .settings-manual-toc { gap: 6px; }
+  .settings-build-details > div { grid-template-columns: 82px minmax(0, 1fr); gap: 12px; font-size: 12px; }
+  .settings-shortcuts > div { gap: 12px; }
+  .settings-shortcuts dt { width: 140px; }
+}
+
+/* Reuse the live account controls inside the two-column settings page. */
+.account-settings-content { color: var(--nav-ink); }
+.account-settings-content .account-content { padding: 0; }
+.account-settings-content .account-summary { flex-wrap: wrap; padding: 0 0 20px; border-bottom: 1px solid var(--nav-line); }
+.account-settings-content .account-summary > div:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+.account-settings-content .account-avatar { overflow: hidden; background: var(--tibo-theme-accent-soft); color: var(--nav-ink); }
+.account-settings-content .account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account-settings-content .account-summary :is(strong, span) { color: var(--nav-ink); }
+.account-settings-content .balance-card { margin: 24px 0; padding: 20px; color: var(--nav-ink); background: var(--nav-background); border: 1px solid var(--nav-line); border-radius: 12px; }
+.account-settings-content .balance-card :is(strong, span, small) { color: var(--nav-ink); }
+.account-settings-content .balance-card strong { font-family: inherit; font-size: 28px; }
+.account-settings-content .account-actions { display: grid; gap: 24px; }
+.account-settings-content .account-action-block { padding: 20px; color: var(--nav-ink); background: #fff; border: 1px solid var(--nav-line); border-radius: 12px; }
+.account-settings-content :is(h3, .account-section-heading h3, .recharge-card-heading h3) { color: var(--nav-ink); font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: normal; }
+.account-settings-content :is(.account-form, .account-action-block) label { color: var(--nav-ink); }
+.account-settings-content :is(input, select) { max-width: 100%; color: var(--nav-ink); border-color: var(--nav-line); border-radius: 7px; }
+.account-settings-content .account-form input:not([type="checkbox"]) { min-height: 38px; }
+.account-settings-content .action-copy { color: var(--nav-muted); overflow-wrap: anywhere; }
+.account-settings-content :is(button, a) { font-size: 12px; }
+.account-settings-content .account-card-kicker { display: none; }
+.account-settings-content .account-secret { overflow-wrap: anywhere; }
+.account-settings-content .account-list-row { flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 1100px) {
+  .settings-content { padding: 32px 30px 48px; }
+  .settings-row { gap: 16px; }
+}
+@media (max-width: 880px) {
+  .tibo-workbench .workbench-sidebar { width: min(310px, 86vw); }
+  .workbench-settings-page { grid-template-columns: 220px minmax(0, 1fr); }
+  .settings-content { padding: 30px 24px 40px; }
+  .settings-row { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .settings-row-control { max-width: 100%; }
+  .settings-theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .workbench-settings-page { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .settings-navigation { padding: 10px 14px 0; overflow: visible; border-right: 0; border-bottom: 1px solid var(--nav-line); }
+  .settings-back { min-height: 32px; padding: 0; margin: 0 0 8px; }
+  .settings-navigation > .settings-search { min-height: 34px; }
+  .settings-navigation nav { display: flex; gap: 4px; max-height: 56px; overflow-x: auto; padding: 8px 0; scrollbar-width: thin; }
+  .settings-navigation-group { display: flex; flex: 0 0 auto; gap: 3px; margin: 0; }
+  .settings-navigation-group h2,
+  .settings-navigation-footer { display: none; }
+  .settings-navigation-group button { min-height: 32px; gap: 6px; padding: 6px 9px; margin: 0; white-space: nowrap; font-size: 12px; }
+  .settings-navigation-group button svg { width: 15px; height: 15px; }
+  .settings-search-empty { margin: 0; padding: 5px; }
+  .settings-content { padding: 24px 18px 36px; }
+  .settings-content-heading { margin-bottom: 30px; }
+  .settings-content-heading h1 { font-size: 22px; }
+  .settings-group { padding: 0 16px; }
+  .settings-section { margin-bottom: 30px; }
+  .settings-theme-preview { height: 98px; padding: 12px; }
+  .settings-theme-preview > span { width: 90%; }
+  .account-settings-content .balance-card { align-items: flex-start; flex-wrap: wrap; gap: 16px; }
+  .account-settings-content .account-action-block { padding: 16px; }
+}
+@media (hover: none) {
+  .workbench-project-row > .workbench-row-menu,
+  .workbench-conversation-row > .workbench-row-menu { opacity: 1; }
+  .tibo-workbench .workbench-row-menu { width: 32px; height: 34px; flex-basis: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tibo-workbench .workbench-sidebar,
+  .workbench-section-toggle svg,
+  .tibo-workbench .workbench-account-submenu { transition: none; animation: none; }
+}

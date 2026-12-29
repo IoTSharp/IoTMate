@@ -69,6 +69,19 @@ M2 已开始
 - M2 工作区页面已接入 hash-protected 文本编辑器、Git diff 展示、commit preview、构建、测试、诊断、C# Script blocked 回执和任务回执列表。
 - 当前核心测试为 16/16。后续继续补充完整 diff 编辑体验和受限 C# Script 合同。
 
+## 平台管理与领域知识切片
+
+状态 `in-progress`
+
+- IoTMate Client、Online 和 Admin 三层产品边界
+- IoTMate 本地账户、sub2api 身份映射和同域会话桥接
+- 默认行业、临时行业和客户端项目类型
+- 提示词、范文、模板、规范、技能、Git 资料、文档和样图审核
+- SonnetDB 服务端 approved stream、权限过滤和领域感知 RAG
+- 仍需真实平台配置、真实模型质量、部署回读和管理员初始化验收
+
+本地切片已完成账户与审核接口、管理员页面、客户端项目界面、19 个核心回归测试、Portal/Client Release build 和 AOT 分析。生产服务尚未由本轮变更。
+
 ## M3 Couplet 代码知识
 
 状态 `in-progress`
@@ -151,7 +164,7 @@ M2 已开始
 
 状态 `in-progress`
 
-- 原账号登录和历史记录、图片生成、流式对话、浏览器扩展及嵌入入口验收
+- 原账号登录和历史记录、图片生成、流式对话、IoTMate 浏览器助手及嵌入入口验收
 - IoTMate Client 安装、签名、校验清单和桌面发布回执
 
 ## M10 生态和发布

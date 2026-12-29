@@ -6,6 +6,9 @@
     <Project Path="src/IoTMate.Client/IoTMate.Client.csproj" />
     <Project Path="src/IoTMate.Portal/IoTMate.Portal.csproj" />
   </Folder>
+  <Folder Name="/apps/">
+    <Project Path="apps/IoTMate.OnlineApi/IoTMate.OnlineApi.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/IoTMate.Core.Tests/IoTMate.Core.Tests.csproj" />
   </Folder>

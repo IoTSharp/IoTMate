@@ -10,6 +10,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="IoTMate.Core.Tests" />
+    <PackageReference Include="SonnetDB.Core" />
     <ProjectReference Include="..\IoTMate.Contracts\IoTMate.Contracts.csproj" />
     <ProjectReference Include="..\IoTMate.Core\IoTMate.Core.csproj" />
   </ItemGroup>

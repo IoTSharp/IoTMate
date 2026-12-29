@@ -54,6 +54,19 @@ System.Reactive 6.1.0              MIT
 Tmds.DBus.Protocol 0.94.1          MIT
 ```
 
+## Portal knowledge dependencies
+
+The Portal now references SonnetDB.Core for the reviewed knowledge stream and domain-aware RAG. This is a server-side dependency and is separate from the desktop UI graph.
+
+| Package | Version | License | AOT and release review |
+|---|---:|---|---|
+| SonnetDB.Core | 5.3.0 | MIT | Used by IoTMate.Portal for RagIngestionWriter and RagGenerationSearch. Portal Windows Native AOT publish passed for the current graph. |
+| SonnetDB.Protocol | 5.3.0 | MIT | Transitive dependency of SonnetDB.Core. Preserve the SonnetDB attribution and review the resolved graph before a release update. |
+| System.IO.Hashing | 10.0.14 | MIT | Transitive dependency. Keep the package license with the server release inventory. |
+| System.Numerics.Tensors | 10.0.14 | MIT | Transitive dependency. Keep the package license with the server release inventory. |
+
+The exact transitive package inventory must be regenerated from the restored Portal project before a production release. The current feature uses a single pinned SonnetDB.Core version and does not add a second vector database.
+
 ## Release gate
 
 - Keep the complete package license files with the published client.

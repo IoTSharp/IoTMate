@@ -19,6 +19,16 @@ public sealed record ClientPreferences
 
     /// <summary>OS bookmark for the last selected workspace, when the platform provides one.</summary>
     public string? WorkspaceBookmark { get; init; }
+
+    /// <summary>Local engineering projects, never included in cloud requests.</summary>
+    public EngineeringProject[] Projects
+    {
+        get;
+        init => field = value is { Length: > 0 } ? value : [];
+    } = [];
+
+    /// <summary>Preferred industry for new projects and offline use.</summary>
+    public string DefaultDomain { get; init; } = "general";
 }
 
 /// <summary>
